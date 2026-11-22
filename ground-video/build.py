@@ -56,4 +56,5 @@ tail = tail.replace(bag, "body.add(at(rbox(1.5, 1.5, 0.6, { fab: 'fleece', c: '#
 world = '\n'.join(old[:17]) + "\nawait document.fonts.load('900 40px Cap');\n" + tail + '\n' + open('newworld.js').read() + '\n' + open('actors.js').read() + '\n' + open('gprops.js').read() + '\n' + open('collide.js').read()
 open('scene.js', 'w').write(base + '\n' + world + '\n' + open('shots.js').read())
 print('built', len(base.split('\n')))
+import os
 if os.path.exists('thumbpose.js'): open('scene_thumb.js', 'w').write(open('scene.js').read() + open('thumbpose.js').read())
