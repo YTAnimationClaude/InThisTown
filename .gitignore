@@ -5,3 +5,4 @@ node_modules/
 sheets*/
 scene.js
 scene_*.js
+!character-preview/scene.js
