@@ -217,7 +217,7 @@ function caption(t) {
 }
 // whoever is speaking nods on each word and opens their mouth
 // whoever is speaking nods on each word and opens their mouth
-const SPK = { mailman: () => mail, mochi: () => mochi, gran: () => gran, milo: () => milo, pell: () => t1 }, MILO_TALKS = new Set([11]), MOUTH = { gran: 'shock', milo: 'talk', pell: 'talk', mailman: 'stachetalk' };
+const SPK = { mailman: () => mail, mochi: () => mochi, gran: () => gran, milo: () => milo, pell: () => t1 }, MILO_TALKS = new Set([11]), MOUTH = { gran: 'shock', milo: 'talk', pell: 'talk', mailman: 'stachetalk', mochi: 'happy' };
 function speak(t) { const l = LINES.find(l => t >= l.start - 0.02 && t <= l.end + 0.05); if (!l || (l.spk === 'milo' && !MILO_TALKS.has(l.id))) return; const c = SPK[l.spk](); if (!cast.includes(c)) return;
   let k = 0, open = false; for (const w of l.words) { const dur = Math.max(0.12, w.e - w.s); k += pulse(t, w.s - 0.02, Math.min(0.32, dur + 0.06)); if (t >= w.s && t < w.s + dur * 0.55) open = true; }
   c.neck.rotation.x -= (l.spk === 'mochi' ? 0.2 : 0.09) * k; if (l.spk === 'mochi') c.neck.rotation.z += 0.12 * k; const mf = MOUTH[l.spk]; if (mf && open) { if (c.faces[mf]) setFace(c, mf); else face(c, mf); } }
