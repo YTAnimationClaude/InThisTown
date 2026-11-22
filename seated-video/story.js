@@ -28,7 +28,7 @@ function mkChair(col, kind = 'kid') { const g = new THREE.Group(), FAB = { fab: 
   if (kind === 'kid') { rb(1.9, 1.62, 0.22, FAB, 0, 1.49, -0.7, g, 0.1); rb(0.3, 0.4, 0.12, DK, 0, 0.55, -0.66, g, 0.04); }
   if (kind === 'mail') { rb(0.3, 0.14, 1.1, DK, 0, 0.42, -0.95, g, 0.05); rb(0.22, 1.5, 0.14, DK, 0, 1.1, -1.42, g, 0.05); rb(1.7, 1.0, 0.2, FAB, 0, 2.1, -1.42, g, 0.1); }
   return g; }
-const CH = { milo: mkChair('#ff8a1f'), zara: mkChair('#b06ad9'), dash: mkChair('#2a74f0'), mom: mkChair('#22b8a8'), k1: mkChair('#2f9d55'), k2: mkChair('#ff6f91'), t2: mkChair('#d9a441'), painter: mkChair('#e03131'), mail: mkChair('#3a3d4d', 'mail'), gran: mkChair('#a86b3c', 'rocker') };
+const CH = { milo: mkChair('#ff8a1f'), zara: mkChair('#b06ad9', 'stool'), dash: mkChair('#2a74f0', 'stool'), mom: mkChair('#22b8a8'), k1: mkChair('#2f9d55'), k2: mkChair('#ff6f91'), t2: mkChair('#d9a441'), painter: mkChair('#e03131'), mail: mkChair('#3a3d4d', 'mail'), gran: mkChair('#a86b3c', 'rocker') };
 // Mochi's wagon: floor top at 0.5, she sits with her legs straight out
 const WAGON = new THREE.Group(); scene.add(WAGON); { const R = M('#e03131', { roughness: 0.4 }), DK = M('#2b2d42', { roughness: 0.5 });
   rb(2.5, 0.2, 3.6, R, 0, 0.4, 0.9, WAGON, 0.06); for (const s of [-1, 1]) rb(0.14, 0.5, 3.6, R, s * 1.25, 0.74, 0.9, WAGON, 0.05); for (const z of [-0.9, 2.7]) rb(2.64, 0.5, 0.14, R, 0, 0.74, z, WAGON, 0.05);
@@ -102,6 +102,7 @@ const POND = { x: 150, z: -23.5 }; { const w = cyl(9, 0.08, M('#3fa7e0', { rough
 clearTufts((x, z) => Math.hypot(x - POND.x, z - POND.z) < 11);
 const POND_SIGN = sign('THE POND', 3.2, 1.2, { fg: '#2a74f0' }); POND_SIGN.position.set(POND.x - 10.5, 2.4, POND.z + 8.5); scene.add(POND_SIGN); box(0.25, 2.0, 0.25, WOOD, POND.x - 10.5, 1.0, POND.z + 8.44);
 const SASHH = new THREE.Group(); { const h = mkSash(1.8, 0.44); h.rotation.z = PI / 2; h.position.y = -0.9; SASHH.add(h); } SASHH.position.set(0, -1.05, 0.1); milo.aR.el.add(SASHH); SASHH.visible = false;
+const ZSKIRT = zara.body.children.find(o => o.isMesh && Math.abs(o.position.y - 0.06) < 0.01);   // pleated skirt: tucked in a little when she sits
 const DYNP = [...Object.values(CH), WAGON, KITE, BALL, GOOSE, SASHG, PODIUM, DESK, PILE, ...FLY, LET_PELL, LET_MOCHI, PCARD, ...NOSTAND, ...OKSTAND];
 [milo, mail].forEach(registerColliders);
-function storyReset() { for (const o of [...Object.values(CH), WAGON, KITE, BALL, GOOSE, SASHG, PODIUM, DESK, PILE, ...FLY, LET_PELL, LET_MOCHI, PCARD, ...OKSTAND]) o.visible = false; NOSTAND.forEach(s => s.visible = true); PUFFS.forEach(p => p.visible = false); MSASH.visible = false; SASHH.visible = false; SASHH.rotation.x = 0; HANDL.visible = false; SUNF.userData.hd.rotation.x = 0.5; renderer.domElement.style.filter = ''; }
+function storyReset() { for (const o of [...Object.values(CH), WAGON, KITE, BALL, GOOSE, SASHG, PODIUM, DESK, PILE, ...FLY, LET_PELL, LET_MOCHI, PCARD, ...OKSTAND]) o.visible = false; NOSTAND.forEach(s => s.visible = true); PUFFS.forEach(p => p.visible = false); MSASH.visible = false; SASHH.visible = false; SASHH.rotation.x = 0; ZSKIRT.scale.z = 1; HANDL.visible = false; SUNF.userData.hd.rotation.x = 0.5; renderer.domElement.style.filter = ''; }

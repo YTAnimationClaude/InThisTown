@@ -19,10 +19,11 @@ function Sit(c, x, z, ry = 0, gy = SWY, o = {}) { c.root.visible = true; c.float
   const k = o.legs ?? 1; for (const l of [c.lR, c.lL]) { l.sh.rotation.x = -PI / 2; l.el.rotation.x = PI / 2 * k; }
   if (o.paddle) { const s = sin(_T * o.paddle); c.lR.el.rotation.x = PI / 2 - Math.max(0, s) * 0.5; c.lL.el.rotation.x = PI / 2 - Math.max(0, -s) * 0.5; }
   for (const l of [c.lR, c.lL]) if (l.el.rotation.x > 1) l.ft.rotation.x = PI / 2 - l.el.rotation.x;
+  if (c === zara) ZSKIRT.scale.z = 0.78;
   const ch = o.chair === undefined ? CH[c.o.name] : o.chair; if (ch) { ch.visible = true; ch.position.set(x, gy, z); ch.rotation.set(0, ry, 0); } return c; }
 function SitWagon(c, x, z, ry = 0, gy = SWY) { c.root.visible = true; c.floating = true; cast.push(c); idleP(c, _T); c.body.position.y = 2; c.root.rotation.set(0, ry, 0); c.root.position.set(x, gy + 0.5 + 0.48 - 2, z); for (const l of [c.lR, c.lL]) { l.sh.rotation.x = -PI / 2; l.el.rotation.x = 0; } c.aR.sh.rotation.x = c.aL.sh.rotation.x = -0.6;
   if (c.body.userData.tail) c.body.userData.tail.visible = false; WAGON.visible = true; WAGON.position.set(x, gy, z); WAGON.rotation.set(0, ry, 0); return c; }
-const CRP = 1.327;
+const CRP = 1.28;
 function Crawl(c, x, z, ry = 0, gy = SWY, ph = 0, look = -0.85) { c.root.visible = true; c.floating = true; cast.push(c); c.body.position.y = 2; const s = sin(ph); c.root.rotation.set(CRP, ry, 0); const off = new THREE.Vector3(0, 2, 0).applyEuler(c.root.rotation); c.root.position.set(x - off.x, gy + 1.5 - off.y, z - off.z);
   c.aR.sh.rotation.set(-CRP + s * 0.32, 0, 0.03); c.aL.sh.rotation.set(-CRP - s * 0.32, 0, -0.03); c.aR.el.rotation.x = c.aL.el.rotation.x = -0.02;
   for (const [l, q, sd] of [[c.lR, -s, 1], [c.lL, s, -1]]) { l.sh.rotation.x = -CRP + q * 0.22; l.el.rotation.x = PI / 2 - q * 0.22; l.ft.rotation.set(0, sd * PI / 2, 0); } c.neck.rotation.x = look; return c; }
@@ -66,9 +67,9 @@ S(7, (t, d) => { mood('day'); wagon(t, 'happy'); mochi.aR.sh.rotation.set(0, 0, 
 S(8, (t, d) => { mood('day'); wagon(t, 'cat'); mochi.neck.rotation.x = 0.45 * (1 - ramp(t, 0.35, 0.3)); cu(mochi, t, d, { dist: 8, yaw: 0.1, ty: -0.4 }); });
 // 9 Our school has no stairs. Our basketball hoop is on the ground. The tallest thing in town is a sunflower, and we're all a little bit scared of it.
 S(9, (t, d) => { mood('day'); shadowHalf = 40; Sit(k1, 82.4, -12 - t * 1.6, PI, 0.2, { paddle: 8 }); Sit(k2, 85.8, -9.4 - t * 1.6, PI, -9.4 - t * 1.6 < -10.7 ? 0.2 : SWY, { paddle: 8 }); cam(mixv([86.5, 5.6, 5.5, 84, 6.4, -22, 52], [86, 5.4, 4, 84, 6.4, -22, 52], sm(t / d))); });
-S(9, (t, d) => { mood('day'); Sit(dash, 109.8, -23.5, PI / 2, RDY); const k = ramp(t, 0.5, 0.5); dash.aR.sh.rotation.set(-1.5, 0, 0); dash.aL.sh.rotation.set(-1.5, 0, 0); BALL.visible = true; BALL.position.set(113, lerp(3.6, 0.85, k * k), -23.55 + 0.0); cam(mixv([114.6, 3.2, -14.4, 112.2, 2, -23.6, 44], [114.2, 3, -15.2, 112.2, 2, -23.6, 44], sm(t / d))); }, 'Our', 1);
+S(9, (t, d) => { mood('day'); Sit(dash, 109.2, -23.5, PI / 2, RDY); const k = ramp(t, 0.5, 0.5); dash.aR.sh.rotation.set(-1.5, 0, 0); dash.aL.sh.rotation.set(-1.5, 0, 0); BALL.visible = true; BALL.position.set(113, lerp(3.6, 0.85, k * k), -23.55 + 0.0); cam(mixv([113.6, 3.4, -13.4, 111.3, 2.1, -23.6, 46], [113.2, 3.2, -14.2, 111.3, 2.1, -23.6, 46], sm(t / d))); }, 'Our', 1);
 S(9, (t, d) => { mood('day'); SUNF.userData.hd.rotation.x = 0.5 + sin(t * 1.6) * 0.06; cam(mixv([118.1, 1.4, -12, 119, 6.4, -21, 56], [118.3, 1.3, -13.2, 119, 6.8, -21, 56], sm(t / d))); }, 'the', 1);
-S(9, (t, d) => { mood('day'); for (const [c, x, z] of [[zara, 117.4, -15.8], [k1, 120.6, -12.2]]) { Sit(c, x, z, PI + (119 - x) * 0.12, RDY); face(c, 'shock'); c.neck.rotation.x = -0.5; c.body.rotation.z = sin(t * 30 + x) * 0.012; } cam(mixv([119, 8.4, -19.4, 119, 3.2, -14.2, 66], [119, 8.1, -19.1, 119, 3.2, -14.2, 64], sm(t / d))); }, 'and');
+S(9, (t, d) => { mood('day'); for (const [c, x, z] of [[k2, 117.4, -15.8], [k1, 120.6, -12.2]]) { Sit(c, x, z, PI + (119 - x) * 0.12, RDY); face(c, 'shock'); c.neck.rotation.x = -0.5; c.body.rotation.z = sin(t * 30 + x) * 0.012; } cam(mixv([119, 8.4, -19.4, 119, 3.2, -14.2, 66], [119, 8.1, -19.1, 119, 3.2, -14.2, 64], sm(t / d))); }, 'and');
 // 10 Nobody remembers why. There's just a sign on every corner. No standing. Any time.
 S(10, (t, d) => { mood('day'); Sit(t2, 9, -8.9, 0.2); shrug(t2, t); face(t2, 'flat'); wide(t2, t, d, 11.5, { ty: -1.4 }); });
 const sgn = (a, b) => (t, d) => { mood('day'); Sit(t2, 9, -8.9, 0.2); shrug(t2, t); face(t2, 'flat'); cam(mixv(a, b, eo(t / d))); };
@@ -105,7 +106,7 @@ const MST = [MXK + 1, MZK];                                          // where Mi
 const CROWD = [[zara, -12.6, -3.4], [dash, -8.1, -2.4], [mom, -3.6, -3.6], [mail, -1.6, -8.5], [gran, -15.2, -7.6]];
 const kiteUp = () => { milo.aR.sh.rotation.set(-2.8, 0, 0.3); milo.aR.el.updateWorldMatrix(true, false); const p = milo.aR.el.localToWorld(new THREE.Vector3(0, -2.7, 0)); KITE.visible = true; KITE.position.copy(p); KITE.rotation.set(0, 0.4, 0.2); KITE.scale.setScalar(0.8); };
 const hush = (t, o = {}) => { A(milo, MST[0], MST[1], o.ry ?? 0.5, SWY); face(milo, o.mf || 'smile'); CH.milo.visible = true; CH.milo.position.set(MXK - 1.7, SWY, MZK); CH.milo.rotation.set(0, PI / 2, 0); milo.root.updateMatrixWorld(true); kiteUp();
-  for (const [c, x, z] of CROWD) { Sit(c, x, z, lookAtY(x, z, MST[0], MST[1]), z > -6 ? RDY : SWY); face(c, 'shock'); c.neck.rotation.x = -0.28; } HANDL.visible = false; };
+  for (const [c, x, z] of CROWD) { Sit(c, x, z, lookAtY(x, z, MST[0], MST[1]), z > -6 ? RDY : SWY); face(c, 'shock'); c.neck.rotation.x = c === zara ? 0 : -0.28; } HANDL.visible = false; };
 S(17, (t, d) => { mood('day'); shadowHalf = 36; hush(t); cam(mixv([-8.2, 15, 15.5, -8.3, 2.4, -6.2, 52], [-8.2, 14.2, 14.5, -8.3, 2.4, -6.2, 52], sm(t / d))); });
 // 18 Oh no. He's taller than her.
 S(18, (t, d) => { mood('day'); hush(t); for (let i = 0; i < 5; i++) { const k = Math.min(1, Math.max(0, (t - 0.1 - i * 0.12) / 0.6)), e = FLY[i]; e.visible = true; e.position.set(-4.3 + sin(i * 2) * 0.3, lerp(2.3, 0.34 + i * 0.03, k * k), -7.0 + sin(i * 3.1) * 0.22); e.rotation.set(k < 1 ? k * 5 + i : 0, i * 1.3, k < 1 ? k * 3 : 0); } mail.neck.rotation.y = 0.35; mail.aR.sh.rotation.set(-1.3, 0, 0.1); cu(mail, t, d, { dist: 7.6, yaw: 0.9, push: 0.5 }); });
