@@ -234,8 +234,9 @@ window.collisionsAt = (t) => { animate(t); return fullCollisions(); };
 window.faceIssuesAt = (t) => { animate(t); return cast.filter(c => Object.values(c.faces).filter(f => f.visible).length !== 1).map(c => c.o.name); };
 // thumbnail still: Milo on his feet in front of the sign, a seated friend staring up at him
 window.thumb = () => { animate(0); cast = []; ALL.forEach(c => { c.root.visible = false; resetPose(c); c.floating = false; }); storyReset(); mood('day'); _T = 0.4;
-  A(milo, 16.0, -8.3, -0.12, SWY); face(milo, 'happy'); armsUpP(milo, 1); milo.aR.sh.rotation.z = 0.5; milo.aL.sh.rotation.z = -0.5;
-  Sit(zara, 11.3, -6.9, 0.55, SWY); face(zara, 'shock'); zara.neck.rotation.set(-0.3, 0.25, 0);
-  cast.forEach(c => { if (!c.floating) ground(c); }); capEl.style.display = 'none'; shadowHalf = 30; cam([13.2, 2.0, 2.6, 13.9, 4.5, -9, 50]); renderer.render(scene, camera); return 'ok'; };
+  A(milo, 14.9, -8.8, -0.1, SWY); face(milo, 'happy'); armsUpP(milo, 1); milo.aR.sh.rotation.z = 0.22; milo.aL.sh.rotation.z = -0.22;
+  Sit(zara, 11.7, -5.6, 0.85, SWY); face(zara, 'shock'); zara.neck.rotation.set(-0.3, 0.1, 0);
+  NOSTAND[1].position.x = 12.2; NOSTAND[1].position.z = -11.6; NOSTAND[1].position.y += 5.0;
+  cast.forEach(c => { if (!c.floating) ground(c); }); capEl.style.display = 'none'; shadowHalf = 30; cam([13.3, 2.4, 4.8, 13.3, 4.7, -9, 50]); renderer.render(scene, camera); return 'ok'; };
 window.renderAt(0);
 window.__ready = true;
