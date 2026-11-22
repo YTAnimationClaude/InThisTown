@@ -74,3 +74,8 @@ const MATHP = new THREE.Group(); scene.add(MATHP); box(4.4, 0.04, 5.4, '#fffdf2'
 const onHand = (c, o, arm = 'aR', lift = 0.58) => { c[arm].el.updateWorldMatrix(true, false); const p = c[arm].el.localToWorld(new THREE.Vector3(0, -0.85, 0)); o.visible = true; o.position.set(p.x, p.y + lift, p.z); return o; };
 const STEPP = [GSHOES, WAGON, WH, WG, BUS, CUP, MATHP, ...LETTERS]; DYNP.push(...STEPP);
 function stepsReset() { STEPP.forEach(o => { o.visible = false; o.rotation.set(0, 0, 0); o.scale.setScalar(1); }); WH.scale.set(1, 1, 1); BUS.visible = true; BUS.position.set(...BUSHOME); ctrDraw(GCTR, 212); for (const c of ALL) ctrDraw(CTR[c.o.name], CBASE[c.o.name] ?? 700000); lights(0); fillL.intensity = 0; porchL.intensity = 0; ZSKIRT.scale.z = 1; ZSKIRT.position.z = 0; }
+
+// far-away sets (Milo's hall, the classroom) are drawn only while the camera is inside them: from town they showed up as boxes on the horizon
+scene.updateMatrixWorld(true);
+for (const o of scene.children) { if (!(o.isMesh || o.isGroup) || ALL.some(c => c.root === o)) continue; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) continue; const cx = (bb.min.x + bb.max.x) / 2, L = cx > 330 && cx < 470 ? 1 : cx > 500 ? 2 : 0; if (L) o.traverse(m => m.layers.set(L)); }
+function farSets() { const x = camera.position.x; camera.layers.set(0); if (x > 330 && x < 470) camera.layers.enable(1); if (x > 500) camera.layers.enable(2); }

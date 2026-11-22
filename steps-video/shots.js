@@ -53,7 +53,7 @@ const ZN = 870000;
 const zaraWalk = (t) => { const z = -6.9 - t * 2.2; A(zara, 84, z, PI, WALK); walkP(zara, t, 5.6, 0.36); face(zara, 'smile'); zara.neck.rotation.x = 0.42; ctr(zara, ZN + 22 - nsteps(t, 5.6)); return z; };
 S(5, (t, d) => { mood('day'); const z = zaraWalk(t); cam([84 - 7.5, 4.3, z - 7.4, 84 - 0.4, 3.0, z - 0.6, 48]); }, 'Zara');
 // 6 School is four hundred and twelve. Exactly.
-const zaraDoor = (f = 'happy') => { A(zara, 84, -19.4, 0, WALK); face(zara, f); ctr(zara, ZN); };
+const zaraDoor = (f = 'happy') => { A(zara, 84, -16.9, 0, WALK); face(zara, f); ctr(zara, ZN); };
 S(6, (t, d) => { mood('day'); zaraDoor(); spread(zara, 0.4); cu(zara, t, d, { dist: 9.6, yaw: 0.2, fov: 40, ty: -0.3 }); });
 S(6, (t, d) => { mood('day'); zaraDoor(); shoeCam(zara, t, d, { dist: 4.0, yaw: 0.2 }); }, 'Exactly');
 // 7 The mailman never leaves the road. He just throws.
@@ -242,7 +242,7 @@ function animate(t) {
   let k = 0; while (k < shots.length - 1 && shots[k + 1].t <= t) k++;
   const sh = shots[k], end = k < shots.length - 1 ? shots[k + 1].t : DUR;
   sh.fn(t - sh.t, end - sh.t, (word, nth) => WT(sh.i, word, nth) - sh.t);
-  speak(t);
+  farSets(); board.visible = false; speak(t);
   cast.forEach(c => { if (!c.floating) ground(c); });
   drawRopes(); setRain(scene.background === MOODS.rain.sky, t); caption(t);
   return k;
@@ -251,6 +251,6 @@ window.DUR = DUR; window.SHOTS = shots.map(s => s.t);
 window.renderAt = (t) => { const k = animate(t); renderer.render(scene, camera); return k; };
 window.collisionsAt = (t) => { animate(t); return fullCollisions(); };
 window.faceIssuesAt = (t) => { animate(t); return cast.filter(c => Object.values(c.faces).filter(f => f.visible).length !== 1).map(c => c.o.name); };
-window.__probe = (code, t) => { animate(t); const r = code ? eval(code) : null; cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return r; };   // dev tool (probe.js)
+window.__probe = (code, t) => { animate(t); const r = code ? eval(code) : null; farSets(); cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return r; };   // dev tool (probe.js)
 window.renderAt(0);
 window.__ready = true;
