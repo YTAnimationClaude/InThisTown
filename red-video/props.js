@@ -32,7 +32,7 @@ const TRUCK = G(0, 0, 0); TRUCK.visible = false; DYNP.push(TRUCK);
 // ---------- the sign at town hall ----------
 const NOSIGN = G(TH, 0, -13.4);
 { for (const dx of [-3.4, 3.4]) box(0.4, 7.8, 0.4, DARKWOOD, dx, 3.9, 0, NOSIGN); box(7.8, 5.2, 0.3, DARKWOOD, 0, 5.5, 0.02, NOSIGN);
-  const a = label('NO RED', 7.2, 3.2, { bg: '#fffdf2', fg: '#1b1b22', border: '#1b1b22' }); a.position.set(0, 6.3, 0.19); NOSIGN.add(a);
+  const a = label('NO RED', 7.2, 3.2, { bg: '#fffdf2', fg: '#1b1b22', border: '#1b1b22', fs: 205 }); a.position.set(0, 6.3, 0.19); NOSIGN.add(a);
   const b = label('EVER.', 7.2, 1.3, { bg: '#1b1b22', fg: '#ffd43b' }); b.position.set(0, 3.85, 0.19); NOSIGN.add(b); }
 
 // ---------- Mister Pell's colour card (past his right hand; swatches only, so it reads at any angle) ----------

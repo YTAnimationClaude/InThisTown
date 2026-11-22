@@ -50,7 +50,7 @@ S(4, (t, d) => { mood('dawn'); A(pell, PX - 1.5, -3.4, 0.1, ROAD); face(pell, 'f
 // 5 Orange. Fine. Pink. Fine.
 const check = (who, x, k = 1, lift = -1.55) => { A(pell, x - 4.9, -3.4, PI / 2, ROAD); face(pell, 'flat'); cardP(k, lift, 0, PI / 2); pell.neck.rotation.x = 0.12; A(who, x, -3.4, -0.55, ROAD); };
 S(5, (t, d) => { mood('dawn'); check(milo, PX, ramp(t, 0, 0.3), -1.45); face(milo, 'smile'); milo.neck.rotation.y = -0.3; cam(mixv([PX - 1.2, 4.6, 9.1, PX - 2.2, 3.9, -3.4, 54], [PX - 1.9, 4.4, 8.4, PX - 2.2, 3.9, -3.4, 54], sm(t / d))); });
-S(5, (t, d) => { mood('dawn'); check(zara, PX, ramp(t, 0, 0.25), -2.05); face(zara, 'smile'); zara.neck.rotation.y = -0.3; cam(mixv([PX - 1.0, 5.6, 8.7, PX - 1.3, 5.0, -3.4, 50], [PX - 1.1, 5.5, 7.7, PX - 1.3, 5.0, -3.4, 50], sm(t / d))); }, 'Pink');
+S(5, (t, d) => { mood('dawn'); check(zara, PX, ramp(t, 0, 0.25), -2.05); face(zara, 'smile'); zara.neck.rotation.y = -0.1; cam(mixv([PX - 1.0, 5.6, 8.7, PX - 1.3, 5.0, -3.4, 50], [PX - 1.1, 5.5, 7.7, PX - 1.3, 5.0, -3.4, 50], sm(t / d))); }, 'Pink');
 // 6 Dash's hat gets checked twice a day.
 S(6, (t, d) => { mood('day'); check(dash, PX, 1, -2.0 + sin(t * 5) * 0.05); face(dash, 'flat'); pell.neck.rotation.set(-0.1, 0, 0); pell.body.rotation.x = 0.06; cam(mixv([PX - 0.8, 5.8, 8.9, PX - 1.2, 5.1, -3.4, 50], [PX - 0.9, 5.7, 7.5, PX - 1.2, 5.2, -3.4, 48], sm(t / d))); });
 // 7 It's tangerine.
@@ -237,6 +237,13 @@ function animate(t) {
 window.DUR = DUR; window.SHOTS = shots.map(s => s.t);
 window.renderAt = (t) => { const k = animate(t); renderer.render(scene, camera); return k; };
 window.collisionsAt = (t) => { animate(t); return fullCollisions(); };
+window.dbgActors = () => [...new Set(cast)].map(c => `${c.o.name} x=${c.root.position.x.toFixed(2)} y=${c.root.position.y.toFixed(2)} z=${c.root.position.z.toFixed(2)} ry=${c.root.rotation.y.toFixed(2)}`);
 window.faceIssuesAt = (t) => { animate(t); return cast.filter(c => Object.values(c.faces).filter(f => f.visible).length !== 1).map(c => c.o.name); };
+// thumbnail still (node thumb/shot.js): Mochi in the scarf under the sign, two grown-ups behind her
+window.thumb = () => { animate(0); cast = []; ALL.forEach(c => { c.root.visible = false; resetPose(c); c.floating = false; c.root.rotation.set(0, 0, 0); }); propsReset(); capEl.style.display = 'none'; mood('day'); shadowHalf = 30;
+  A(mochi, TH + 0.1, -7.7, 0.05); scarf(); face(mochi, 'happy'); mochi.neck.rotation.x = -0.14; mochi.aR.sh.rotation.set(0, 0, 0.55); mochi.aL.sh.rotation.set(0, 0, -0.55);
+  A(mail, TH - 5.0, -10.9, 0.5, 0.02); face(mail, 'shock'); mail.neck.rotation.x = -0.2; mail.aR.sh.rotation.set(-1.2, 0, 0.5); mail.aL.sh.rotation.set(-1.2, 0, -0.5);
+  A(pell, TH + 5.0, -10.9, -0.5, 0.02); face(pell, 'shock'); pell.neck.rotation.x = -0.2; pell.aL.sh.rotation.set(-1.2, 0, -0.5); pell.aR.sh.rotation.set(-1.2, 0, 0.5);
+  cast.forEach(c => ground(c)); cam([TH + 0.3, 9.6, 4.4, TH + 0.05, 4.9, -9.6, 50]); renderer.render(scene, camera); return 'ok'; };
 window.renderAt(0);
 window.__ready = true;

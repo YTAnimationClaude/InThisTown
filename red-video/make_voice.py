@@ -88,7 +88,12 @@ for i, spk, text, gap in L:
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'audio/raw_{i:03d}.mp3', '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,asetrate={SR * ratio:.0f},aresample={SR},atempo={tempo:.4f}', '-ac', '1', f'audio/line_{i:03d}.wav'], check=True)
     y, _ = sf.read(f'audio/line_{i:03d}.wav', dtype='float32')
     y = y / max(1e-6, np.sqrt(np.mean(y ** 2))) * 0.1
-    ws = [{'w': w, 's': round(t + s, 3), 'e': round(t + e, 3)} for w, s, e in align(librosa.resample(y, orig_sr=SR, target_sr=16000), text)]
+    cf = f'audio/align_{i:03d}.json'; al = None   # word alignment is slow: reuse it when the line's text and length are unchanged
+    if os.path.exists(cf):
+        c = json.load(open(cf)); al = c['words'] if c['text'] == text and abs(c['dur'] - len(y) / SR) < 0.02 else None
+    if al is None:
+        al = align(librosa.resample(y, orig_sr=SR, target_sr=16000), text); json.dump({'text': text, 'dur': len(y) / SR, 'words': al}, open(cf, 'w'))
+    ws = [{'w': w, 's': round(t + s, 3), 'e': round(t + e, 3)} for w, s, e in al]
     lines.append({'id': i, 'spk': spk, 'text': text, 'start': round(t, 3), 'end': round(t + len(y) / SR, 3), 'words': ws})
     voice = np.concatenate([voice, y, np.zeros(int(gap * GAPK * SR), np.float32)]); t = len(voice) / SR
     print(i, spk, f'{lines[-1]["start"]:.2f}-{lines[-1]["end"]:.2f}', len(ws), text[:40], flush=True)
