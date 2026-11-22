@@ -3,7 +3,7 @@ import json, subprocess, base64, os, re, sys
 import numpy as np, soundfile as sf
 SR = 44100; T = 1.0; GAPK = 1.2
 VOICES = {'milo': ('TX3LPaxmHKxFdv7VOQHJ', 5.5), 'zara': ('FGY2WhTYpPnrIDTdsKH5', 2.5), 'dash': ('bIHbv24MWmeRgasZH58o', 6.5), 'mochi': ('cgSgspJ2msm6clMCkdW9', 1.5), 'mailman': ('cjVigY5qzO86Huf0OWal', 3.5), 'gran': ('XrExE9yKIg1WjnnlVkGX', 0.5, 0.9),
-          'pell': ('pqHfZKP75CvOlQylNhV4', 1.0, 0.95), 'mom': ('EXAVITQu4vr4xnSDxMaL', 2.0)}
+          'pell': ('pqHfZKP75CvOlQylNhV4', 1.0, 0.95), 'mom': ('EXAVITQu4vr4xnSDxMaL', 1.5)}
 L = [  # id, speaker, text, gap after (s)
  (0, 'milo', 'In this town, nothing is allowed to be red.', 0.30),
  (1, 'milo', 'You see, our apples are green. Our stop signs are blue. And the fire truck is yellow.', 0.25),
