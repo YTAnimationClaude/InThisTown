@@ -23,6 +23,10 @@ Each video folder follows the same steps:
 5. `python3 make_audio.py` – builds the music bed and sound effects and mixes them with the voice.
 6. `bash render_all.sh` – renders all frames in three parallel segments and joins them with the audio.
 
+`character-preview/scene.js` is the hand-written base rig (rig, fabrics, faces) that every `build.py` reads; the per-video `scene.js` files are generated and not committed.
+
+The `build.py` scripts use absolute paths (`/home/user/character-preview/scene.js`, `/home/user/town-video/world.js`) and each video folder expects a `node_modules` folder (or a link to one) beside its scripts. Either check the repository out so those paths exist or adjust them.
+
 Needs Node with `three`, `playwright` and `@fontsource/nunito` installed, plus Python with numpy, soundfile, librosa and faster-whisper, and ffmpeg.
 
 Rendered videos, audio and generated files are not committed.

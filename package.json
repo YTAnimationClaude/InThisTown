@@ -1,0 +1,10 @@
+{
+  "name": "in-this-town",
+  "private": true,
+  "description": "Source for the In This Town animated story videos",
+  "dependencies": {
+    "@fontsource/nunito": "5.1.0",
+    "playwright": "*",
+    "three": "0.170.0"
+  }
+}
