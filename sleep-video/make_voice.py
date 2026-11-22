@@ -2,7 +2,7 @@
 import json, subprocess, base64, os, re, sys
 import numpy as np, soundfile as sf
 SR = 44100; T = 1.0; GAPK = 1.2
-VOICES = {'milo': ('TX3LPaxmHKxFdv7VOQHJ', 5.5), 'zara': ('FGY2WhTYpPnrIDTdsKH5', 2.5), 'dash': ('bIHbv24MWmeRgasZH58o', 6.5), 'mochi': ('cgSgspJ2msm6clMCkdW9', 1.5), 'mailman': ('cjVigY5qzO86Huf0OWal', 3.5), 'gran': ('XrExE9yKIg1WjnnlVkGX', 0.5, 0.9), 'mom': ('EXAVITQu4vr4xnSDxMaL', 1.0), 'pell': ('pqHfZKP75CvOlQylNhV4', -1.0, 0.95)}
+VOICES = {'milo': ('TX3LPaxmHKxFdv7VOQHJ', 5.5), 'zara': ('FGY2WhTYpPnrIDTdsKH5', 2.5), 'dash': ('bIHbv24MWmeRgasZH58o', 6.5), 'mochi': ('cgSgspJ2msm6clMCkdW9', 1.5), 'mailman': ('cjVigY5qzO86Huf0OWal', 3.5), 'gran': ('XrExE9yKIg1WjnnlVkGX', 0.5, 0.9), 'mom': ('EXAVITQu4vr4xnSDxMaL', 1.5), 'pell': ('pqHfZKP75CvOlQylNhV4', 1.0, 0.95)}
 L = [  # id, speaker, text, gap after (s)
  (0, 'milo', 'In this town, nobody sleeps indoors.', 0.30),
  (1, 'milo', 'Every night, when the sun goes down, we carry our pillows to the town square. All of us. And we sleep there, together, under the stars.', 0.35),
