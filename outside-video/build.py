@@ -52,4 +52,6 @@ assert tail.count(bag) == 1
 tail = tail.replace(bag, "body.add(at(rbox(1.5, 1.5, 0.6, { fab: 'fleece', c: '#8a5a2b' }, 0.16), 0, 0.95, -0.83), at(rbox(1.56, 0.62, 0.66, { fab: 'fleece', c: '#a8703a' }, 0.14), 0, 1.42, -0.83), at(rbox(0.26, 0.3, 0.08, '#ffd43b', 0.03), 0, 1.12, -1.17), at(rbox(0.9, 0.5, 0.05, '#ffffff', 0.02), 0.1, 1.82, -0.8, 0, 0, 0.12), at(rbox(0.7, 0.4, 0.05, '#fff3c4', 0.02), -0.25, 1.8, -0.9, 0, 0, -0.1));")
 world = '\n'.join(old[:17]) + "\nawait document.fonts.load('900 40px Cap');\n" + tail + '\n' + open('newworld.js').read() + '\n' + open('actors.js').read() + '\n' + open('oprops.js').read() + '\n' + open('collide.js').read()
 open('scene.js', 'w').write(base + '\n' + world + '\n' + open('shots.js').read())
+import os
+if os.path.exists('thumbpose.js'): open('scene_thumb.js', 'w').write(open('scene.js').read() + open('thumbpose.js').read())
 print('built', len(base.split('\n')))
