@@ -62,5 +62,6 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 - **Publish only after the owner says yes in chat for that specific video.** Then run `publish/stage_media.sh <slug> <final.mp4>`, set `"approved": true`, commit and push to main. Never approve a video on your own.
 - `stage_media.sh` refuses files over 95 MB and full renders are about 100–125 MB, so re-encode a copy first (for example `ffmpeg -i in.mp4 -c:v libx264 -crf 21 -preset slow -c:a copy out.mp4`) and check the size.
 - Thumbnails next to `post.json` must be under 2 MB (the rendered PNGs are larger; convert to JPEG).
-- `publish/config.json` must hold this channel's YouTube `channel_id` (from the workflow's `verify` mode) before anything can post.
+- `publish/config.json` holds this channel's YouTube `channel_id` (`UCZvgsUEIG2ivHGGPNx05NSA`, "In This Town", confirmed by the workflow's `verify` mode on 2026-11-22); the script refuses to post to any other channel.
+- **Not made for kids** (owner's standing instruction, 2026-11-22): every `post.json` sets `"made_for_kids": false`. Other settings match the owner's other channels: `"synthetic_media": false`, YouTube only.
 - The hub cannot pin a comment; the owner does that in YouTube Studio.
