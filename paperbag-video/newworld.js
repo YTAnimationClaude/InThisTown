@@ -41,7 +41,7 @@ for (const [x, z, s] of [[-60, -14, 1.1], [-34, -36, 1.4], [42, -13.5, 1], [66, 
 
 // ---------- street furniture ----------
 function lamp(x, z) { cyl(0.3, 0.6, '#2b2d42', x, 0.6, z, scene, 10); cyl(0.16, 9.5, '#2b2d42', x, 5, z, scene, 10); box(0.18, 0.18, 2.2, '#2b2d42', x, 9.6, z + 1); box(1.0, 0.3, 1.3, '#2b2d42', x, 9.5, z + 2); box(0.8, 0.22, 1.0, LAMP, x, 9.3, z + 2); }
-for (const x of [-84, -58, -34, 18, 42, 68, 96]) lamp(x, -6.9);
+for (const x of [-84, -58, -34, 18, 42, 96]) lamp(x, -6.9);
 function hydrant(x, z) { cyl(0.42, 1.3, M('#e03131', { roughness: 0.35 }), x, 0.95, z, scene, 12); cyl(0.5, 0.25, M('#c92a2a'), x, 0.42, z, scene, 12); const c = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), M('#e03131', { roughness: 0.35 })); c.position.set(x, 1.6, z); scene.add(c); cyl(0.16, 1.2, M('#c92a2a'), x, 1.1, z, scene, 8).rotation.z = PI / 2; }
 hydrant(-30, -7); hydrant(60, -7);
 function mailbox(x, z, col = '#2a74f0') { box(0.35, 2.6, 0.35, WOOD, x, 1.3, z); rb(1.2, 1.1, 2.0, M(col, { roughness: 0.4 }), x, 3.0, z, scene, 0.3); box(0.12, 0.8, 0.4, '#ff3b3b', x + 0.66, 3.4, z + 0.4); }
