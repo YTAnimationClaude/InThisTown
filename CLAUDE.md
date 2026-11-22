@@ -54,3 +54,13 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 
 - Commit code only. Rendered videos, audio, review stills and `scene*.js` are ignored; videos exceed GitHub's file limit.
 - Never commit API keys.
+
+## Publishing
+
+- Videos go out through `publish/` (setup and details: `publish/README.md`), the same hub as the owner's other channel repositories. It runs on GitHub Actions and posts to this channel's YouTube only unless Instagram or TikTok are added to a video's `post.json`.
+- For each finished video write `videos/<slug>/post.json` with `"approved": false`: YouTube title, description, tags, `category_id` "1" (Film & Animation), `made_for_kids`, `synthetic_media`, optional `thumbnail`, and `publish_at` in Central European time. A `publish_at` in the past publishes at once. Then run `python3 publish/publish.py check`.
+- **Publish only after the owner says yes in chat for that specific video.** Then run `publish/stage_media.sh <slug> <final.mp4>`, set `"approved": true`, commit and push to main. Never approve a video on your own.
+- `stage_media.sh` refuses files over 95 MB and full renders are about 100–125 MB, so re-encode a copy first (for example `ffmpeg -i in.mp4 -c:v libx264 -crf 21 -preset slow -c:a copy out.mp4`) and check the size.
+- Thumbnails next to `post.json` must be under 2 MB (the rendered PNGs are larger; convert to JPEG).
+- `publish/config.json` must hold this channel's YouTube `channel_id` (from the workflow's `verify` mode) before anything can post.
+- The hub cannot pin a comment; the owner does that in YouTube Studio.

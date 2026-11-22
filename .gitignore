@@ -6,3 +6,4 @@ sheets*/
 scene.js
 scene_*.js
 !character-preview/scene.js
+__pycache__/

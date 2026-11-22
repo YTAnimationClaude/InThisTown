@@ -1,0 +1,17 @@
+{
+  "channel": "In This Town",
+  "timezone": "Europe/Berlin",
+  "language": "en",
+  "youtube": {
+    "channel_id": "",
+    "category_id": "1"
+  },
+  "instagram": {
+    "username": "",
+    "user_id": "",
+    "api_version": "v27.0"
+  },
+  "tiktok": {
+    "open_id": ""
+  }
+}
