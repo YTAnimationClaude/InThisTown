@@ -28,7 +28,7 @@ box(60, 0.1, 5, { fab: 'concrete', c: '#8a6f4d', bump: 1.5 }, -120, 0.05, 0);   
 // ---------- vegetation ----------
 const tuftGeo = new THREE.ConeGeometry(0.16, 0.9, 4), tufts = new THREE.InstancedMesh(tuftGeo, M('#3fb650', { roughness: 0.9 }), 5200); tufts.receiveShadow = true; scene.add(tufts);
 { const r = rng(7), m = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color(); let n = 0;
-  while (n < 5200) { const x = -110 + r() * 250, z = r() > 0.25 ? -11 - r() * 34 : 11 + r() * 16; if ((x > 98 && x < 134 && z < -8 && z > -36) || (x > -4 && x < 40 && z > -21)) continue; const s = 0.35 + r() * 0.5; q.setFromEuler(new THREE.Euler((r() - 0.5) * 0.5, r() * 6, (r() - 0.5) * 0.5));
+  while (n < 5200) { const x = -110 + r() * 250, z = r() > 0.25 ? -11 - r() * 34 : 11 + r() * 16; if ((x > 98 && x < 134 && z < -8 && z > -36) || (x > -4 && x < 40 && z > -21) || (x > 79.4 && x < 88.6 && z < -10.8 && z > -23)) continue; const s = 0.35 + r() * 0.5; q.setFromEuler(new THREE.Euler((r() - 0.5) * 0.5, r() * 6, (r() - 0.5) * 0.5));
     m.compose(new THREE.Vector3(x, 0.4 * s, z), q, new THREE.Vector3(s, s, s)); tufts.setMatrixAt(n, m); col.setHSL(0.32 + r() * 0.05, 0.55, 0.3 + r() * 0.2); tufts.setColorAt(n, col); n++; } }
 function bush(x, z, s = 1, col = '#2c8f4a') { for (const [dx, dy, dz, r] of [[0, 0.9, 0, 1.2], [0.9, 0.7, 0.2, 0.9], [-0.8, 0.75, -0.1, 0.95]]) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 1), M(col, { flatShading: true })); m.position.set(x + dx * s, dy * s, z + dz * s); m.castShadow = true; scene.add(m); } }
 function flowers(x, z, w, col) { const r = rng(Math.floor(x * 7 + z * 13)); for (let i = 0; i < Math.round(w * 2.2); i++) { const fx = x + (r() - 0.5) * w, fz = z + (r() - 0.5) * 0.9; box(0.07, 0.7, 0.07, '#2f8f3f', fx, 0.35, fz).castShadow = false; const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.26, 0), M(col[i % col.length])); b.position.set(fx, 0.8, fz); scene.add(b); } }
@@ -54,11 +54,12 @@ const picketSpots = []; function fence(x0, x1, z) { for (let x = x0; x <= x1; x 
 
 // ---------- houses ----------
 function house(x, o = {}) {
-  const w = o.w || 17, h = o.h || 10, d = o.d || 12, z = -26, g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); const fz = d / 2, trim = o.trim || WHITE, dx = o.doorX ?? 0;
+  const w = o.w || 17, h = o.h || 10, d = o.d || 12, SD = o.south ? -1 : 1, z = -26 * SD, g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = o.south ? PI : 0; scene.add(g); const fz = d / 2, trim = o.trim || WHITE, dx = o.doorX ?? 0;
   box(w, h, d, o.wall, 0, h / 2 + 0.6, 0, g); box(w + 0.4, 0.8, d + 0.4, { fab: 'concrete', c: '#9a9da8' }, 0, 0.4, 0, g);        // walls on a foundation
   const rh = o.roofH || 6.5, half = w / 2 + 1, sl = Math.hypot(half, rh), ang = Math.atan2(rh, half), roofM = { fab: 'roof', c: o.roof || '#7a4a3a', bump: 2.2 };
   for (const s of [-1, 1]) { const r = box(sl + 0.3, 0.5, d + 2, roofM, s * half / 2, h + 0.6 + rh / 2, 0, g); r.rotation.z = -s * ang; }
-  for (const s of [-1, 1]) { const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, rh * (w / 2) / half); sh.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), fabricMat(o.wall, 4, 4)); m.material.side = THREE.DoubleSide; m.position.set(0, h + 0.6, s * (fz + 0.01)); g.add(m);
+  const under = 0.25 * sl / half, ev = rh / half - under; box(w, ev, d, o.wall, 0, h + 0.6 + ev / 2, 0, g);                              // wall carried up to the underside of the eaves
+  for (const s of [-1, 1]) { const sh = new THREE.Shape(); sh.moveTo(-w / 2, ev); sh.lineTo(w / 2, ev); sh.lineTo(0, rh - under); sh.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), fabricMat(o.wall, 4, 4)); m.material.side = THREE.DoubleSide; m.position.set(0, h + 0.6, s * (fz + 0.01)); g.add(m);
     box(1.6, 1.6, 0.2, trim, 0, h + 2.4, s * (fz + 0.06), g); box(1.2, 1.2, 0.22, WIN, 0, h + 2.4, s * (fz + 0.1), g); }
   if (o.chimney !== false) { box(1.8, 5, 1.8, TX.brick, w * 0.28, h + rh * 0.75, -1.5, g); box(2.2, 0.4, 2.2, '#8d93a8', w * 0.28, h + rh * 0.75 + 2.6, -1.5, g); }
   // porch
@@ -79,16 +80,24 @@ function house(x, o = {}) {
     box(3.3, 0.6, 0.7, DARKWOOD, wx, wy - 2.7, fz + 0.45, g); for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 0), M(['#ff5d8f', '#ffd43b', '#ff8a1f'][k % 3])); b.position.set(wx - 1.3 + k * 0.52, wy - 2.25, fz + 0.5); g.add(b); } }
   if (o.number) { const n = label(String(o.number), 1.1, 0.7, { bg: '#1b1b22', fg: '#ffd43b' }); n.position.set(dx - 3, 6.9, fz + 0.36); g.add(n); }
   // yard: stone path, bushes, flowers, fence, mailbox
-  for (let k = 0; k < 4; k++) rb(2.4, 0.16, 1.2, { fab: 'concrete', c: '#c9c2b2' }, x + dx + (k % 2 ? 0.25 : -0.25), 0.08, z + fz + 6.6 + k * 1.6, scene, 0.06);
-  bush(x - w / 2 + 1.5, z + fz + 1.6, 1.1); bush(x + w / 2 - 1.5, z + fz + 1.6, 1.0, '#2a8a52'); flowers(x - w / 2 + 4.6, z + fz + 1.2, 3.4, o.flowers || ['#ff5d8f', '#ffffff', '#ffd43b']); flowers(x + w / 2 - 4.6, z + fz + 1.2, 3.4, o.flowers || ['#b39dff', '#ffffff', '#ff8a1f']);
-  if (o.fence !== false) { fence(x - w / 2 - 2, x + dx - 2.2, -11.4); fence(x + dx + 2.2, x + w / 2 + 2, -11.4); }
-  mailbox(x + dx + 4.4, -10.9, o.box || '#2a74f0');
-  return { g, door, sign: sg, fz: z + fz, x: x + dx };
+  for (let k = 0; k < 4; k++) rb(2.4, 0.16, 1.2, { fab: 'concrete', c: '#c9c2b2' }, x + dx + (k % 2 ? 0.25 : -0.25), 0.08, z + SD * (fz + 6.6 + k * 1.6), scene, 0.06);
+  bush(x - w / 2 + 1.5, z + SD * (fz + 1.6), 1.1); bush(x + w / 2 - 1.5, z + SD * (fz + 1.6), 1.0, '#2a8a52'); flowers(x - w / 2 + 4.6, z + SD * (fz + 1.2), 3.4, o.flowers || ['#ff5d8f', '#ffffff', '#ffd43b']); flowers(x + w / 2 - 4.6, z + SD * (fz + 1.2), 3.4, o.flowers || ['#b39dff', '#ffffff', '#ff8a1f']);
+  if (o.fence !== false) { fence(x - w / 2 - 2, x + dx - 2.2, -11.4 * SD); fence(x + dx + 2.2, x + w / 2 + 2, -11.4 * SD); }
+  mailbox(x + dx + 4.4, -10.9 * SD, o.box || '#2a74f0');
+  return { g, door, sign: sg, fz: z + SD * fz, x: x + dx };
 }
 const H_PELL = house(-74, { wall: { fab: 'planks', c: '#e9d8a6', bump: 1.5 }, roof: '#5b4a8a', door: '#3f7d5a', shutter: '#3f7d5a', sign: 'GO AWAY', number: 3 });
 const H_B = house(-50, { wall: { fab: 'planks', c: '#9fc5e8', bump: 1.5 }, roof: '#4a5568', door: '#f4f1e8', shutter: '#27496d', number: 5, box: '#e03131', sign: 'WELCOME' });
 const H_MILO = house(-24, { wall: { fab: 'planks', c: '#f6e7c8', bump: 1.5 }, roof: '#3f66b8', door: '#ff8a1f', shutter: '#3f66b8', number: 7, sign: null, box: '#ff8a1f', porchW: 12.4 });
 const H_C = house(170, { wall: TX.brick, roof: '#3b3f49', door: '#27496d', shutter: '#f4f1e8', number: 13, flowers: ['#ffffff', '#ff5d8f'] });
+// south side of the street (it used to be an empty field in every shot that looked that way)
+house(-62, { south: true, wall: { fab: 'planks', c: '#f2c6c0', bump: 1.5 }, roof: '#6b4a3a', door: '#2f6b8a', shutter: '#2f6b8a', number: 4, sign: null, box: '#2f9d55' });
+house(-22, { south: true, wall: { fab: 'planks', c: '#cfe3c0', bump: 1.5 }, roof: '#7a3f3f', door: '#f4f1e8', shutter: '#7a3f3f', number: 6, sign: null, box: '#ffd43b' });
+house(66, { south: true, wall: { fab: 'planks', c: '#e6d3f0', bump: 1.5 }, roof: '#4a5568', door: '#8a3fd1', shutter: '#5b4a8a', number: 10, sign: null, box: '#8a3fd1' });
+house(108, { south: true, wall: { fab: 'planks', c: '#ffe2a8', bump: 1.5 }, roof: '#3f7d5a', door: '#c0392b', shutter: '#3f7d5a', number: 12, sign: null, box: '#c0392b' });
+for (const [x, z, s] of [[12, 27, 1.3], [30, 25, 1.1], [-42, 30, 1.2], [88, 30, 1.2], [128, 22, 1.3], [-86, 30, 1.2]]) tree(x, z, s);
+for (const [x, z, s] of [[6, 21, 1.2], [22, 22, 1.0], [38, 23, 1.3], [48, 27, 1.1]]) bush(x, z, s, '#2a8a52');
+{ const r = rng(51); for (let i = 0; i < 46; i++) pine(-100 + i * 5.2 + r() * 2.4, 46 + r() * 18, 1.1 + r() * 0.9, r() > 0.5 ? '#1f6b45' : '#236f4c'); }
 const miloSign = sign('NO\nMONSTERS', 2.3, 1.5); scene.add(miloSign);                                                               // Milo's door sign is free-flying
 const MILO_DOOR = new THREE.Vector3(-24, 6.1, -19.62);
 { const m = new THREE.Matrix4(), ps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 1.9, 0.1), M('#f4f1e8', { roughness: 0.8 }), picketSpots.length); ps.castShadow = true;
@@ -106,9 +115,22 @@ const donuts = Array.from({ length: 8 }, (_, i) => { const m = new THREE.Mesh(ne
 box(6.4, 0.2, 0.9, WOOD, 2.6, 2.4, -19.6); box(6.4, 0.2, 0.9, WOOD, 2.6, 4.0, -19.6);
 for (let i = 0; i < 5; i++) { const s = sign(['FOR SALE', 'WET PAINT', 'BEWARE', 'STOP', 'CLOSED'][i], 2.2, 1.4); s.position.set(23.6 + (i % 3) * 2.5, 3 + Math.floor(i / 3) * 1.8, -19.5); s.scale.setScalar(0.8); scene.add(s); }
 // school + recess yard
-{ const g = new THREE.Group(); g.position.set(84, 0, -28); scene.add(g); box(30, 14, 12, TX.brick, 0, 7, 0, g); box(31, 1, 13, '#d7dbe6', 0, 14.5, 0, g); box(5, 7.4, 0.4, { fab: 'planks', c: '#2a74f0' }, 0, 3.7, 6.1, g); box(6, 0.8, 1.6, '#d7dbe6', 0, 8, 6.6, g);
-  for (const wx of [-11, -6, 6, 11]) for (const wy of [4.5, 10]) { box(3.6, 3.4, 0.3, WHITE, wx, wy, 6.02, g); box(3, 2.8, 0.2, WIN, wx, wy, 6.15, g); }
-  const s = label('SCHOOL', 9, 2.2, { bg: '#ffffff', fg: '#2a74f0', border: '#2a74f0' }); s.position.set(0, 11.6, 6.3); g.add(s); const ds = sign('SCHOOL', 2.3, 1.5); ds.position.set(0, 5, 6.4); g.add(ds); box(8, 0.2, 11, TX.walk, 0, 0.1, 11, g); }
+{ const g = new THREE.Group(); g.position.set(84, 0, -28); scene.add(g); const CAP = '#d7dbe6', F = 6, BLUE = { fab: 'planks', c: '#2a74f0', bump: 1.2 }, CONC = { fab: 'concrete', c: '#b9bcc6', bump: 1 };
+  box(30, 14, 12, TX.brick, 0, 7, 0, g); box(30.6, 0.8, 12.6, { fab: 'concrete', c: '#9a9da8' }, 0, 0.4, 0, g); box(31, 1, 13, CAP, 0, 14.5, 0, g);
+  // classroom windows: three per wing on two floors, white frames, sills, glazing bars
+  for (const wx of [-13, -9.5, -6, 6, 9.5, 13]) for (const wy of [4.7, 10.3]) { box(2.8, 3.9, 0.3, WHITE, wx, wy, F + 0.02, g); box(2.2, 3.3, 0.2, WIN, wx, wy, F + 0.14, g); box(0.14, 3.3, 0.14, WHITE, wx, wy, F + 0.24, g); box(2.2, 0.14, 0.14, WHITE, wx, wy, F + 0.24, g); box(3.1, 0.26, 0.7, CAP, wx, wy - 2.06, F + 0.3, g); }
+  for (const sx of [-1, 1]) for (const wz of [-3.2, 0.3, 3.8]) for (const wy of [4.7, 10.3]) { box(0.3, 3.9, 2.8, WHITE, sx * 15.02, wy, wz, g); box(0.2, 3.3, 2.2, WIN, sx * 15.14, wy, wz, g); box(0.14, 3.3, 0.14, WHITE, sx * 15.24, wy, wz, g); box(0.14, 0.14, 2.2, WHITE, sx * 15.24, wy, wz, g); box(0.7, 0.26, 3.1, CAP, sx * 15.3, wy - 2.06, wz, g); }   // side windows
+  // entrance tower with steps, double doors, the name, a clock and a pointed roof
+  box(7.4, 21, 7, TX.brick, 0, 10.5, F - 2.2, g); box(8.2, 0.7, 7.8, CAP, 0, 21.35, F - 2.2, g); const TF = F + 1.3;
+  { const rf = new THREE.Mesh(new THREE.ConeGeometry(5.5, 4.6, 4), M('#3b5ea8', { roughness: 0.6, flatShading: true })); rf.rotation.y = PI / 4; rf.position.set(0, 24.0, F - 2.2); rf.castShadow = true; g.add(rf); cyl(0.08, 1.6, '#8d93a8', 0, 27.0, F - 2.2, g, 6); const bl = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), M('#ffd43b', { metalness: 0.7, roughness: 0.3 })); bl.position.set(0, 27.9, F - 2.2); g.add(bl); }
+  box(7.6, 0.8, 1.6, CONC, 0, 0.4, TF + 0.8, g); box(8.6, 0.4, 1.2, CONC, 0, 0.2, TF + 2.1, g);
+  box(5.6, 7.4, 0.24, '#1b2a4a', 0, 4.5, TF + 0.02, g); for (const sx of [-1, 1]) { box(2.5, 7.0, 0.3, BLUE, sx * 1.32, 4.3, TF + 0.14, g); box(1.5, 2.3, 0.1, WIN, sx * 1.32, 6.0, TF + 0.3, g); rb(0.24, 0.9, 0.24, M('#ffd43b', { metalness: 0.7, roughness: 0.3 }), sx * 0.36, 4.0, TF + 0.38, g, 0.1); box(0.5, 7.9, 0.7, WHITE, sx * 3.05, 4.75, TF + 0.2, g); }
+  box(6.6, 0.6, 0.7, WHITE, 0, 8.4, TF + 0.2, g); box(6.9, 0.5, 2.6, CAP, 0, 9.0, TF + 1.1, g);
+  box(6.6, 2.0, 0.2, WHITE, 0, 11.4, TF + 0.06, g); { const sl = label('SCHOOL', 6.2, 1.6, { bg: '#ffffff', fg: '#2a74f0', border: '#2a74f0' }); sl.position.set(0, 11.4, TF + 0.18); g.add(sl); }
+  { const ck = new THREE.Group(); ck.position.set(0, 16.9, TF + 0.02); g.add(ck); const f = cyl(1.5, 0.2, '#fffdf2', 0, 0, 0, ck, 28); f.rotation.x = PI / 2; const rim = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.14, 8, 28), M('#2a74f0')); rim.position.z = 0.06; ck.add(rim); box(0.12, 1.1, 0.06, '#1b1b22', 0, 0.5, 0.14, ck); const hh = box(0.16, 0.8, 0.06, '#1b1b22', 0.28, 0.28, 0.16, ck); hh.rotation.z = -PI / 4; }
+  // flagpole on the lawn, path to the street
+  cyl(0.13, 13, M('#c9cbd2', { metalness: 0.5, roughness: 0.4 }), 9.6, 6.5, 14.2, g, 10); cyl(0.5, 0.3, CONC, 9.6, 0.15, 14.2, g, 12); box(2.6, 1.6, 0.08, M('#e03131', { roughness: 0.7 }), 11.0, 11.8, 14.2, g); { const bl = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 8), M('#ffd43b', { metalness: 0.7, roughness: 0.3 })); bl.position.set(9.6, 13.1, 14.2); g.add(bl); }
+  box(8, 0.2, 11, TX.walk, 0, 0.1, 11, g); }
 const YARD = { x: 116, z: -22 };
 box(34, 0.12, 26, { fab: 'concrete', c: '#d9b98a', bump: 1 }, YARD.x, 0.06, YARD.z); fence(100, 133, -8.9);
 { const hop = canvasTex(256, 512, (g) => { g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.fillStyle = '#ffffff'; g.font = '900 60px sans-serif'; g.textAlign = 'center'; [[64, 400], [64, 300], [0, 200], [128, 200], [64, 100], [0, 0], [128, 0]].forEach(([x, y], i) => { g.strokeRect(x + 6, y + 6, 116, 92); g.fillText(String(i + 1), x + 64, y + 72); }); });

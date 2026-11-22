@@ -12,7 +12,7 @@ const spread = (c, a = 1.45) => { c.aR.sh.rotation.set(0, 0, a); c.aL.sh.rotatio
 const headP = (c) => { const h = wpos(c.neck); h.y += 0.75 - (c.body.position.y - 2); return h; };
 function cu(c, t, d, o = {}) { const h = headP(c), ry = c.root.rotation.y + (o.yaw ?? 0.15), D = (o.dist ?? 7.5) - eo(t / d) * (o.push ?? 0.8); cam([h.x + sin(ry) * D, h.y + (o.up ?? 0.1), h.z + cos(ry) * D, h.x + (o.tx ?? 0), h.y + (o.ty ?? 0), h.z + (o.tz ?? 0), o.fov ?? 36]); }
 const wide = (c, t, d, dist = 12, o = {}) => cu(c, t, d, { dist, fov: 46, ty: -1.2, up: -0.6, ...o });
-const MX = -24, ROAD = 0.13, WALK = 0.3, YRD = 0.12, SCH = 0.5;
+const MX = -24, ROAD = 0.13, WALK = 0.3, YRD = 0.12, SCH = 0.2;
 const shake = (c, t, f = 9, a = 0.4) => { c.neck.rotation.y = sin(t * f) * a; };
 // ---------- the classroom ----------
 const KIDS = ['mochi', 'dash', 'zara', 'milo', 'k1', 'k2'];
@@ -103,11 +103,12 @@ S(116, (t, d) => { cls(); klass('shock', 0, ['dash']); dashDown(t); face(mochi, 
 const YM = [116, -14.6];
 const yard = () => { mood('day'); shadowHalf = 40; };
 const pupil = (f = 'smile', x = YM[0], ry = 0) => { A(mochi, x, YM[1], ry, YRD); face(mochi, f); return mochi; };
-S(17, (t, d) => { yard(); pupil('smile', YM[0], 0); mochi.root.position.z = -16.4; A(milo, 111.9, -13.2, 0.75, YRD); A(dash, 120.1, -13.2, -0.75, YRD); [milo, dash].forEach((c, i) => { face(c, 'flat'); reachP(c, 0.5, sin(t * 6 + i) * 0.15); }); cam(mixv([125.4, 9.2, 0.2, 115.6, 3.2, -14.4, 54], [124.6, 8.8, -0.6, 115.6, 3.2, -14.4, 54], sm(t / d))); });
-const duo = (c, f = 'flat') => { A(c, 113.6, YM[1], 0.3, YRD); face(c, f); pupil('smile', 118.4, -0.3); };
-S(17, (t, d) => { yard(); duo(milo); milo.aR.sh.rotation.set(-1.25, 0, 0.5); milo.aR.el.rotation.set(-0.5, 0, 0); const p = handOf(milo, 'aR'); CARD.visible = true; CARD.position.set(p.x, p.y + 1.24, p.z + 0.06); CARD.rotation.set(0, 0.15, sin(t * 7) * 0.05); mochi.neck.rotation.y = -0.3; shake(mochi, t, 7, 0.3); cam(mixv([117.4, 5.2, -2.6, 116, 4.8, -14.6, 58], [117.0, 5.2, -3.4, 116, 4.8, -14.6, 58], sm(t / d))); }, 'Flash');
-S(17, (t, d) => { yard(); duo(dash, 'smile'); dash.aR.sh.rotation.set(-1.3, 0, 0.45); dash.aR.el.rotation.set(-0.3, 0, 0); const p = handOf(dash, 'aR'); LOLLY.visible = true; LOLLY.position.set(p.x, p.y + 0.1, p.z + 0.62); LOLLY.rotation.set(0, 0, sin(t * 6) * 0.2); shake(mochi, t, 7, 0.3); cam(mixv([117.2, 5.2, -2.8, 116, 4.8, -14.6, 58], [116.8, 5.2, -3.6, 116, 4.8, -14.6, 58], sm(t / d))); }, 'Bribes');
-S(17, (t, d) => { yard(); A(zara, 119.9, -19.4, -0.1, YRD); face(zara, 'happy'); zara.aL.sh.rotation.set(-0.15, 0, -1.3); cam(mixv([115.6, 6.4, -3.4, 115.2, 5.0, -21.4, 50], [115.4, 6.2, -4.6, 115.0, 5.0, -21.4, 50], sm(t / d))); }, 'Zara');
+S(17, (t, d) => { yard(); A(mochi, 116, -17.6, 0, YRD); face(mochi, 'smile'); mochi.neck.rotation.y = sin(t * 2.4) * 0.45; A(milo, 111.6, -20.2, 0.5, YRD); A(dash, 120.4, -20.2, -0.5, YRD); [milo, dash].forEach((c, i) => { face(c, 'flat'); reachP(c, 0.5, sin(t * 6 + i) * 0.15); }); A(zara, 121.6, -22.6, -0.2, YRD); face(zara, 'smile'); zara.aL.sh.rotation.set(-0.15, 0, -1.3);
+  cam(mixv([123.4, 10.4, -3.6, 117.3, 3.6, -20.4, 56], [122.6, 10.0, -4.4, 117.3, 3.6, -20.4, 56], sm(t / d))); });
+const duo = (c, f = 'flat') => { A(c, 113.6, -17.6, 0.3, YRD); face(c, f); A(mochi, 118.4, -17.6, -0.3, YRD); face(mochi, 'smile'); };
+S(17, (t, d) => { yard(); duo(milo); milo.aR.sh.rotation.set(-1.25, 0, 0.5); milo.aR.el.rotation.set(-0.5, 0, 0); const p = handOf(milo, 'aR'); CARD.visible = true; CARD.position.set(p.x, p.y + 1.24, p.z + 0.06); CARD.rotation.set(0, 0.15, sin(t * 7) * 0.05); mochi.neck.rotation.y = -0.3; shake(mochi, t, 7, 0.3); cam(mixv([116.6, 5.0, -5.4, 116, 5.0, -17.6, 58], [116.4, 5.0, -6.2, 116, 5.0, -17.6, 58], sm(t / d))); }, 'Flash');
+S(17, (t, d) => { yard(); duo(dash, 'smile'); dash.aR.sh.rotation.set(-1.3, 0, 0.45); dash.aR.el.rotation.set(-0.3, 0, 0); const p = handOf(dash, 'aR'); LOLLY.visible = true; LOLLY.position.set(p.x, p.y + 0.1, p.z + 0.62); LOLLY.rotation.set(0, 0, sin(t * 6) * 0.2); shake(mochi, t, 7, 0.3); cam(mixv([115.6, 5.0, -5.4, 116, 5.0, -17.6, 58], [115.8, 5.0, -6.2, 116, 5.0, -17.6, 58], sm(t / d))); }, 'Bribes');
+S(17, (t, d) => { yard(); A(zara, 119.3, -22.2, -0.15, YRD); face(zara, 'happy'); zara.aL.sh.rotation.set(-0.15, 0, -1.3); cam(mixv([117.0, 6.0, -8.2, 117.0, 5.4, -25, 50], [117.0, 6.0, -9.4, 117.0, 5.5, -25, 50], sm(t / d))); }, 'Zara');
 // 18 Say purple.
 S(18, (t, d) => { yard(); duo(dash, 'smile'); dash.neck.rotation.y = 0.35; cu(dash, t, d, { yaw: 0.3, push: 0.5 }); }, undefined, 0, -0.15);
 // 19 But it's four.
@@ -116,7 +117,7 @@ S(19, (t, d) => { yard(); duo(dash, 'shock'); mochi.neck.rotation.z = -0.12; cu(
 S(20, (t, d) => { cls(30); chalk([['FRIDAY', '#ffe27a', 1]], { cx: 0.44, w: 0.66 }); klass('flat'); atBoard(t, 'flat'); boardCam(t, d, { fov: 46 }); });
 S(20, (t, d) => { cls(); chalk([['FRIDAY', '#ffe27a', 1]], { cx: 0.44, w: 0.66 }); klass('flat'); for (const k of ['mochi', 'dash']) paper(k, 'blank', ''); const z = 3.4 - t * 2.2, c = pell('flat', 620, z, PI); walkP(c, t, 5, 0.3); c.aL.sh.rotation.z = -0.02; c.aR.sh.rotation.set(-0.9, 0, 0.02); c.aR.el.rotation.set(-0.5, 0, 0); const p = handOf(c, 'aR'); const m = paper(MK[0], 'blank', ''); m.position.set(p.x, p.y + 0.12, p.z - 0.5); m.rotation.set(0, PI, 0); cam(mixv([620.9, 6.6, -16.5, 620, 3.6, -1.0, 46], [620.7, 6.2, -15.5, 620, 3.6, -1.0, 46], sm(t / d))); }, 'Mister', 0, 0.2);
 S(20, (t, d) => { cls(); klass('flat'); allPapers('blank'); paper('milo', 'blank', ''); deskCam('milo', t, d); }, 'Ten');
-const windowCam = (t, d) => cam(mixv([612.4, 5.6, -3.0, 600, 5.8, -3.5, 50], [611.4, 5.6, -3.2, 600, 5.8, -3.5, 50], sm(t / d)));
+const windowCam = (t, d) => cam(mixv([611.6, 8.6, -3.2, 588, 3.6, -3.6, 46], [610.6, 8.4, -3.3, 588, 3.6, -3.6, 46], sm(t / d)));
 S(20, (t, d) => { cls(); klass("flat", -0.4); allPapers('blank'); busOutside(-30 + 26.5 * eo(t / Math.max(1.2, d * 0.8))); windowCam(t, d); }, 'And');
 // 21 Mochi finished in one minute. Every answer right. Mister Pell was already writing her name on the list.
 const test = (t, done = ['mochi']) => { klass('flat'); KIDS.forEach((k, i) => { if (!done.includes(k)) writing(KID[k](), t, i); paper(k, done.includes(k) ? 'right' : 'blank', done.includes(k) ? undefined : (k === 'milo' ? '' : undefined)); }); };
@@ -231,7 +232,7 @@ function animate(t) {
   let k = 0; while (k < shots.length - 1 && shots[k + 1].t <= t) k++;
   const sh = shots[k], end = k < shots.length - 1 ? shots[k + 1].t : DUR;
   sh.fn(t - sh.t, end - sh.t, (word, nth) => WT(sh.i, word, nth) - sh.t);
-  speak(t); smartPost();
+  farSets(); board.visible = false; speak(t); smartPost();
   cast.forEach(c => { if (!c.floating) ground(c); });
   drawRopes(); setRain(scene.background === MOODS.rain.sky, t); caption(t);
   return k;
@@ -240,6 +241,6 @@ window.DUR = DUR; window.SHOTS = shots.map(s => s.t);
 window.renderAt = (t) => { const k = animate(t); renderer.render(scene, camera); return k; };
 window.collisionsAt = (t) => { animate(t); return fullCollisions(); };
 window.faceIssuesAt = (t) => { animate(t); return cast.filter(c => Object.values(c.faces).filter(f => f.visible).length !== 1).map(c => c.o.name); };
-window.__probe = (code, t) => { animate(t); const r = code ? eval(code) : null; smartPost(); cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return r; };   // dev tool (probe.js)
+window.__probe = (code, t) => { animate(t); const r = code ? eval(code) : null; farSets(); smartPost(); cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return r; };   // dev tool (probe.js)
 window.renderAt(0);
 window.__ready = true;

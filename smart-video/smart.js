@@ -42,7 +42,12 @@ nos(box(0.6, 4, 31.2, CREAM, 599.7, 2, -5, WW)); nos(box(0.6, 5, 31.2, CREAM, 59
 for (const [za, zb] of [[-20.6, -16], [-9, -7], [0, 2], [9, 10.6]]) nos(box(0.6, 8, zb - za, CREAM, 599.7, 8, (za + zb) / 2, WW));
 for (const zc of [-12.5, -3.5, 5.5]) { box(0.9, 0.3, 7.4, WHITE, 599.7, 4.1, zc, WW); box(0.9, 0.3, 7.4, WHITE, 599.7, 11.9, zc, WW); box(0.24, 7.6, 0.24, WHITE, 599.7, 8, zc, WW); box(0.24, 0.24, 7, WHITE, 599.7, 8, zc, WW); for (const s of [-1, 1]) box(0.9, 7.6, 0.3, WHITE, 599.7, 8, zc + s * 3.55, WW); }
 // outside the windows: grass, the road the bus comes down, trees
-nos(box(84, 0.4, 150, TX.grass, 557.6, -0.6, -5)); nos(box(11, 0.1, 150, TX.asphalt, 587, -0.36, -5)); for (const [x, z, s] of [[575, -22, 1.3], [572, -2, 1.1], [576, 16, 1.2], [560, 8, 1.4], [556, -16, 1.2]]) tree(x, z, s);
+nos(box(300, 0.4, 420, TX.grass, 449.6, -0.6, -5)); nos(box(11, 0.1, 420, TX.asphalt, 587, -0.36, -5));
+for (let z = -200; z < 200; z += 8) nos(box(0.4, 0.02, 3.4, '#ffd43b', 587, -0.3, z)); for (const dx of [-5.1, 5.1]) nos(box(0.25, 0.02, 420, '#f1f1f1', 587 + dx, -0.3, -5));
+for (const dx of [-6.6, 6.6]) box(1.6, 0.14, 420, TX.walk, 587 + dx * 1.06, -0.34, -5);
+for (const [x, z, s] of [[572, -24, 1.3], [570, -6, 1.1], [573, 14, 1.2], [561, 4, 1.4], [558, -16, 1.2], [566, 30, 1.3], [564, -40, 1.2]]) tree(x, z, s);
+for (const [x, z, s] of [[576, -14, 1.0], [575.4, 5, 1.2], [577, 22, 0.9]]) bush(x, z, s, '#2a8a52');
+{ const r = rng(91); for (let i = 0; i < 64; i++) pine(538 + (i % 2) * 7 + r() * 3, -150 + i * 4.6 + r() * 2, 1.2 + r() * 0.9, r() > 0.5 ? '#1f6b45' : '#236f4c'); }
 // teacher's desk
 box(6, 0.25, 2.6, DARKWOOD, 607.5, 2.6, 5.5); box(6, 2.4, 0.16, DARKWOOD, 607.5, 1.25, 4.34); for (const s of [-1, 1]) box(0.16, 2.48, 2.4, DARKWOOD, 607.5 + s * 2.9, 1.24, 5.5);
 { const a = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 12), M('#e03131', { roughness: 0.3 })); a.position.set(609.8, 3.06, 5.0); a.castShadow = true; scene.add(a); cyl(0.04, 0.2, '#5a3a22', 609.8, 3.46, 5.0, scene, 6); }
@@ -89,7 +94,7 @@ function mkRead(c) { const g = new THREE.Group(); scene.add(g); for (const s of 
 const READS = [mkRead('#e03131'), mkRead('#2a74f0'), mkRead('#2f9d55'), mkRead('#8a3fd1'), mkRead('#ff8a1f')];
 function reading(c, i, t = 0) { for (const [l, s] of [[c.aR, 1], [c.aL, -1]]) { l.sh.rotation.set(-0.75, 0, s * 0.02); l.el.rotation.set(-0.7, 0, 0); } c.neck.rotation.x = 0.3; c.root.updateWorldMatrix(true, false); const b = READS[i], ry = c.root.rotation.y, p = c.body.localToWorld(new THREE.Vector3(0, 1.62, 2.32)); b.visible = true; b.position.copy(p); b.rotation.set(-0.5, ry + PI, 0, 'YXZ'); return b; }
 // easel with Zara's diagram (schoolyard)
-const EASEL = new THREE.Group(); EASEL.position.set(113.5, 0.12, -21.4); scene.add(EASEL); for (const s of [-1, 1]) { const l = box(0.22, 8.4, 0.22, WOOD, s * 2.3, 4.1, 0.0, EASEL); l.rotation.z = -s * 0.12; } { const b = box(0.22, 8.2, 0.22, WOOD, 0, 4.0, -1.5, EASEL); b.rotation.x = -0.36; }
+const EASEL = new THREE.Group(); EASEL.position.set(116, 0.12, -25.4); EASEL.scale.setScalar(1.1); scene.add(EASEL); for (const s of [-1, 1]) { const l = box(0.22, 8.4, 0.22, WOOD, s * 2.3, 4.1, 0.0, EASEL); l.rotation.z = -s * 0.12; } { const b = box(0.22, 8.2, 0.22, WOOD, 0, 4.0, -1.5, EASEL); b.rotation.x = -0.36; }
 box(6.6, 4.8, 0.14, '#ffffff', 0, 5.2, 0.24, EASEL); box(6.8, 0.2, 0.5, WOOD, 0, 2.72, 0.34, EASEL);
 { const t = canvasTex(1024, 744, (g, W2, H2) => { g.fillStyle = '#fffdf6'; g.fillRect(0, 0, W2, H2); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1b1b22'; g.font = '900 74px Cap, sans-serif'; g.fillText('HOW TO BE WRONG', W2 / 2, 62);
     const bx = (x, y, w, h, c, txt, fs = 60) => { g.fillStyle = c; g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, 22); g.fill(); g.lineWidth = 8; g.strokeStyle = '#1b1b22'; g.stroke(); g.fillStyle = '#1b1b22'; g.font = `900 ${fs}px Cap, sans-serif`; g.fillText(txt, x, y + 4); };
@@ -131,3 +136,9 @@ function smartPost() { const p = camera.position; if (p.x < 560 || p.x > 680) re
 // sign by the school walk
 { const g = new THREE.Group(); g.position.set(78.4, 0.3, -12.6); scene.add(g); cyl(0.14, 4.4, '#8d93a8', 0, 2.2, 0, g, 10); const sg = sign('NO BEING\nSMART', 3.6, 2.4); sg.position.set(0, 5.4, 0.1); g.add(sg); }
 [PENCIL, NOTE, MK[0]].forEach(o => o.traverse(m => { m.userData.noCollide = true; }));
+
+// far-away sets (Milo's hall, the classroom) are drawn only while the camera is inside them, and the town is not drawn from inside the classroom
+scene.updateMatrixWorld(true);
+{ const moving = new Set([rain, ST.root, ...DYNP, ...ALL.map(c => c.root)]);
+  for (const o of scene.children) { if (!(o.isMesh || o.isGroup) || moving.has(o)) continue; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) continue; const cx = (bb.min.x + bb.max.x) / 2, L = cx > 330 && cx < 470 ? 1 : cx > 500 ? 2 : 3; o.traverse(m => m.layers.set(L)); } }
+function farSets() { const x = camera.position.x; camera.layers.set(0); if (x > 330 && x < 470) camera.layers.enable(1); if (x > 500) camera.layers.enable(2); else camera.layers.enable(3); }
