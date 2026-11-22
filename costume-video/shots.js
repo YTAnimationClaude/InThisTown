@@ -25,8 +25,10 @@ function unshadow() { SHADOWED.forEach(m => { m.material = m.userData.mat0; m.us
 const bare = (c) => { unmask(c); return c; };
 function thing(x, z, ry, y, t, walk = true, dark = true) { A(gran, x, z, ry, y); bare(gran); pail(gran); setFace(gran, 'granny'); if (walk) walkP(gran, t, 4.6, 0.32); if (dark) shadowy(gran); return gran; }
 // knocking on a door at (dx, dz): a close view of the fist and the door, never the face
-function knock(dx, dz, y, t, times, o = {}) { thing(dx + 0.9, dz + 2.6, PI, y, t, false, o.dark ?? true); let k = 0; for (const tk of times) k += pulse(t, tk - 0.1, 0.22); gran.aR.sh.rotation.set(-1.3, 0, 0); gran.aR.el.rotation.set(-0.6 + 0.45 * k, 0, 0);
-  const hy = y + 3.6, cx = o.cx ?? -4.6, fv = o.fov ?? 40; cam(mixv([dx + cx, hy + 0.5, dz + 1.3, dx - 0.4, hy + 0.1, dz + 0.5, fv], [dx + cx + 0.4, hy + 0.4, dz + 1.3, dx - 0.4, hy + 0.1, dz + 0.5, fv], sm(t / (o.d ?? 2)))); }
+function knock(dx, dz, y, t, times, o = {}) { thing(dx + (o.gx ?? 0.9), dz + (o.gz ?? 2.6), PI, y, t, false, o.dark ?? true); let k = 0; for (const tk of times) k = Math.max(k, pulse(t, tk - 0.16, 0.32)); k = Math.min(1, k * 1.25);
+  gran.aR.sh.rotation.set(-1.42, 0, 0); gran.aR.el.rotation.set(-1.0 + 0.92 * k, 0, 0);                                    // elbow back, then straight out: the knuckles stop on the door
+  // seen from behind her knocking arm: a dark shape against the lit door, the fist landing on it
+  const cx = o.cx ?? -2.4, fv = o.fov ?? 44, k2 = sm(t / (o.d ?? 2)), gx = o.gx ?? 0.9; cam(mixv([dx + cx, y + 4.3, dz + 13.8, dx + gx - 0.45, y + 3.7, dz + 0.4, fv], [dx + cx + 0.2, y + 4.3, dz + 12.8, dx + gx - 0.45, y + 3.7, dz + 0.4, fv], k2)); }
 const HB = [-50, -19.88], HP = [-74, -19.88], BK = [11, -19.88], TH_ = [56, -21.4];
 
 // 0 In this town, nobody takes their costume off. Ever.
@@ -66,8 +68,8 @@ const STARE = [[painter, 9, -7.9, -1.1], [k2, 14.5, -9.6, -0.9], [t2, 20.5, -7.9
 S(6, (t, d) => { dusk(); shadowHalf = 40; STARE.forEach(([c, x, z, ry], i) => { A(c, x, z, ry, WALK); pail(c); c.neck.rotation.y = 0.25 + sin(t * 1.2 + i) * 0.1; }); cam(mixv([-3.0, 6.3, -3.0, 15, 3.0, -8.7, 46], [-2.2, 6.0, -3.4, 15, 3.0, -8.7, 46], sm(t / d))); }, 'Nobody');
 // 7 That's the one rule. You never, ever show your real face.
 const NOTE = [74, -8.4];
-S(7, (t, d) => { dusk(); A(milo, NOTE[0] - 2.7, NOTE[1] - 0.2, PI - 0.3, WALK); milo.neck.rotation.x = -0.3; cam(mixv([74.6, 5.0, 3.4, 73.6, 6.0, -12.4, 46], [74.4, 5.2, 1.8, 73.6, 6.2, -12.4, 46], sm(t / d))); });
-S(7, (t, d) => { dusk(); A(milo, NOTE[0] - 2.7, NOTE[1] - 0.2, 0.1, WALK); pface('flat'); big(milo, t, d, { yaw: 0.1, push: 0.6 }); }, 'You');
+S(7, (t, d) => { dusk(); A(milo, NOTE[0] - 2.7, NOTE[1] - 0.2, PI - 0.3, WALK); milo.neck.rotation.x = -0.3; cam(mixv([74.5, 5.4, 1.6, 73.7, 6.5, -12.4, 44], [74.4, 5.6, 0.2, 73.7, 6.7, -12.4, 44], sm(t / d))); });
+S(7, (t, d) => { dusk(); A(milo, NOTE[0] - 2.7, NOTE[1] - 0.2, 0.1, WALK); pface('flat'); big(milo, t, d, { yaw: 0.1, push: 0.6 }); }, 'real', 0, -0.1);
 // 107 I don't even know what I look like. There are no mirrors in this town.
 const atMirror = (ry = PI) => { A(milo, 398.4, -2.0, ry, 0); };
 S(107, (t, d) => { mood('inside'); atMirror(PI + 0.35); milo.neck.rotation.z = sin(t * 2.2) * 0.12; cam(mixv([396.0, 5.6, 8.0, 397.4, 3.3, -7.4, 48], [396.2, 5.4, 7.0, 397.4, 3.3, -7.4, 48], sm(t / d))); });
@@ -83,7 +85,7 @@ S(9, (t, d) => { mood('inside'); breakfast(t); A(mom, 409.6, 2.4, -PI / 2 + 0.75
 S(10, (t, d) => { nite(-50, -14); shadowHalf = 44; porch(-50); A(k1, -51.2, -17.6, PI, PORCH); pail(k1); k1.air = Math.abs(sin(t * 7)) * 0.2; A(t2, -45.6, -8.6, PI - 0.3, WALK); pail(t2); A(painter, -55.4, -8.9, PI + 0.3, WALK); pail(painter); A(k2, -50.4, -12.6, PI, 0.2); pail(k2); cam(mixv([-45.5, 8.6, 3.5, -50.2, 3.6, -14.5, 50], [-46.5, 7.6, 1.5, -50.2, 3.8, -14.5, 50], sm(t / d))); });
 // 11 Then, last week, something new started knocking on doors.
 S(11, (t, d) => { nite(-66, -9, 30); fog(6, 46); thing(-60 - t * 1.4, -8.9, -PI / 2, WALK, t); cam(mixv([-43, 4.6, -6.6, -62, 3.6, -9.4, 44], [-44.5, 4.4, -6.8, -62, 3.6, -9.4, 44], sm(t / d))); });
-S(11, (t, d, W) => { nite(-74, -17, 30); porch(-74, 14); knock(HP[0], HP[1], PORCH, t, [0.25, 0.6, 0.95], { d }); }, 'knocking');
+S(11, (t, d, W) => { nite(-74, -17, 30); porch(-74, 32); knock(HP[0], HP[1], PORCH, t, [0.3, 0.72, 1.14], { d, gz: 2.28 }); }, 'knocking');
 // 12 Mister Pell saw it first. He said it had no costume at all. Just a face.
 const pellPorch = (t, k = 1) => { A(t1, HP[0] - 0.3, -13.4, 0, 0.2); spread(t1, 1.1 + sin(t * 24) * 0.12 * k); t1.air = Math.abs(sin(t * 11)) * 0.45 * k; };
 S(12, (t, d) => { nite(-74, -14); porch(-74); pellPorch(t); cam(mixv([-71.6, 4.8, -2.4, -74.3, 4.6, -13.4, 48], [-72.0, 4.8, -3.6, -74.3, 4.6, -13.4, 48], eo(t / d))); });
@@ -105,23 +107,23 @@ S(17, (t, d) => { nite(24, -2); zaraSays(t); cu(zara, t, d, { dist: 8.6, yaw: 0.
 S(17, (t, d) => { nite(24, -2); zaraSays(t); zara.neck.rotation.z = -0.12; cu(zara, t, d, { dist: 6.6, yaw: -0.1, ty: 0.1, up: 0.2, push: 0.5 }); }, 'Exactly');
 // 18 But it kept coming. Every night. One door after another.
 S(18, (t, d) => { nite(-30, -9, 30); fog(6, 44); thing(-22 - t * 1.4, -8.9, -PI / 2, WALK, t); cam(mixv([-11, 4.8, -5.4, -25, 3.6, -9.4, 44], [-12.5, 4.6, -5.6, -25, 3.6, -9.4, 44], sm(t / d))); });
-S(18, (t, d) => { nite(-50, -17, 30); porch(-50, 14); knock(HB[0], HB[1], PORCH, t, [0.2, 0.5], { d }); }, 'Every');
-S(18, (t, d) => { nite(11, -17, 30); knock(BK[0], BK[1] + 0.25, 0, t, [0.2, 0.5, 0.8], { d }); }, 'One');
+S(18, (t, d) => { nite(-50, -17, 30); porch(-50, 32); knock(HB[0], HB[1], PORCH, t, [0.22, 0.58], { d, gz: 2.28 }); }, 'Every');
+S(18, (t, d) => { nite(11, -17, 30); fill(11, 6, -15.5, 24, '#ffc27a'); knock(BK[0], BK[1] + 0.25, 0, t, [0.22, 0.58, 0.94], { d, gz: 2.04 }); }, 'One');
 // 19 So we made a plan. We'd wait up for it, on the spookiest night of the year. Which, here, is every night.
 const HUD = [38, 2.0];
 S(19, (t, d) => { nite(HUD[0], HUD[1], 90); const k = 0.25 + sin(t * 2) * 0.03; A(milo, HUD[0], HUD[1] + 3.1, PI, ROAD); A(zara, HUD[0] - 2.9, HUD[1] - 1.7, 1.05, ROAD); A(dash, HUD[0] + 2.9, HUD[1] - 1.7, -1.05, ROAD); for (const c of [milo, zara, dash]) c.neck.rotation.x = k; dash.body.position.y = 2; cam(mixv([HUD[0] + 0.5, 19, HUD[1] + 10.5, HUD[0], 3.2, HUD[1] + 0.6, 42], [HUD[0] + 0.5, 17.5, HUD[1] + 9.5, HUD[0], 3.2, HUD[1] + 0.6, 42], sm(t / d))); });
 const KIDS = [[zara, HEDGE.x - 4.4], [milo, HEDGE.x], [dash, HEDGE.x + 4.4]];
-const hiding = (t) => { KIDS.forEach(([c, x]) => { A(c, x, HEDGE.z + 2.0, PI, 0); }); dash.body.position.y = 2; pface('smile'); };
-const hedgeCam = (t, d) => cam(mixv([HEDGE.x - 8.5, 6.6, 0.4, HEDGE.x - 0.2, 4.8, HEDGE.z + 1.6, 50], [HEDGE.x - 7.9, 6.4, 0.9, HEDGE.x - 0.2, 4.8, HEDGE.z + 1.6, 50], sm(t / d)));
+const hiding = (t) => { KIDS.forEach(([c, x]) => { A(c, x, HEDGE.z + 2.3, PI, 0); }); dash.body.position.y = 2; pface('smile'); fill(HEDGE.x, 7, HEDGE.z - 5, 60, '#bcd0ff'); };
+const hedgeCam = (t, d) => cam(mixv([HEDGE.x - 6.0, 5.6, -1.6, HEDGE.x + 0.4, 4.2, HEDGE.z + 2.0, 54], [HEDGE.x - 5.4, 5.4, -1.0, HEDGE.x + 0.4, 4.2, HEDGE.z + 2.0, 54], sm(t / d)));
 S(19, (t, d) => { nite(HEDGE.x, 2, 90); hiding(t); hedgeCam(t, d); }, "We'd");
 S(19, (t, d) => { nite(HEDGE.x, 2, 90); hiding(t); pface('flat'); big(milo, t, d, { yaw: -0.25, dist: 8.2, ty: 0.5 }); }, 'Which');
 // 119 Zara brought a net. Dash brought a flashlight. I brought candy, in case it was hungry.
-S(119, (t, d) => { nite(HEDGE.x, 2, 90); hiding(t); const k = 1; zara.aR.sh.rotation.set(-1.7 * k, 0, 0.08); NET.visible = true; cam(mixv([HEDGE.x - 6.4, 6.4, -1.5, HEDGE.x - 3.4, 6.2, HEDGE.z + 2, 50], [HEDGE.x - 6.2, 6.4, -0.5, HEDGE.x - 3.4, 6.4, HEDGE.z + 2, 50], eo(t / d))); });
-S(119, (t, d) => { nite(HEDGE.x, 2, 90); hiding(t); const k = 1; dash.aR.sh.rotation.set(-1.7 * k, 0, 0.08); TORCH.visible = true; cam(mixv([HEDGE.x + 7.6, 5.4, 0.8, HEDGE.x + 4.6, 4.9, HEDGE.z + 2, 46], [HEDGE.x + 7.2, 5.4, 1.6, HEDGE.x + 4.6, 4.9, HEDGE.z + 2, 46], eo(t / d))); }, 'Dash');
+S(119, (t, d) => { nite(HEDGE.x, 2, 90); hiding(t); const k = 1; zara.aR.sh.rotation.set(-1.62 * k, 0, 0.08); zara.aR.sh.rotation.z += sin(t * 5) * 0.05; NET.visible = true; NET.rotation.z = -0.75; cam(mixv([HEDGE.x - 5.6, 5.6, -1.4, HEDGE.x - 3.9, 6.0, HEDGE.z + 1.0, 54], [HEDGE.x - 5.4, 5.6, -0.6, HEDGE.x - 3.9, 6.2, HEDGE.z + 1.0, 54], eo(t / d))); });
+S(119, (t, d) => { nite(HEDGE.x, 2, 90); hiding(t); const k = 1; dash.aL.sh.rotation.set(-2.5 + sin(t * 4) * 0.12, 0, -0.3); dash.aL.el.rotation.set(0, 0, 0); TORCH.visible = true; cam(mixv([HEDGE.x + 3.4, 5.2, -0.4, HEDGE.x + 5.2, 6.6, HEDGE.z + 2, 56], [HEDGE.x + 3.6, 5.2, 0.4, HEDGE.x + 5.2, 6.8, HEDGE.z + 2, 56], eo(t / d))); }, 'Dash');
 S(119, (t, d) => { nite(HEDGE.x, 2, 90); hiding(t); const k = 1; milo.aR.sh.rotation.set(-1.7 * k, 0, 0.1); LOLLY.visible = true; pface('happy'); cam(mixv([HEDGE.x - 2.0, 5.6, 0.6, HEDGE.x - 0.6, 5.4, HEDGE.z + 2, 46], [HEDGE.x - 1.8, 5.6, 1.4, HEDGE.x - 0.6, 5.4, HEDGE.z + 2, 46], eo(t / d))); }, 'I');
 // 20 At midnight, we heard it. Knock. Knock. Knock.
 S(20, (t, d) => { nite(HEDGE.x, 2, 80); hiding(t); pface('shock'); KIDS.forEach(([c], i) => { c.neck.rotation.y = -0.35 * ramp(t, 0.5 + i * 0.12, 0.3); }); hedgeCam(t, d); });
-S(20, (t, d, W) => { nite(56, -18, 30); knock(TH_[0], TH_[1] + 0.3, 0.6, t, [W('Knock', 0) + 0.1, W('Knock', 1) + 0.1, W('Knock', 2) + 0.1], { d, cx: -2.7, fov: 62 }); }, 'Knock');
+S(20, (t, d, W) => { nite(56, -18, 30); fill(56, 6.5, -17.5, 24, '#ffc27a'); knock(TH_[0], TH_[1] + 0.3, 0.6, t, [W('Knock', 0) + 0.1, W('Knock', 1) + 0.1, W('Knock', 2) + 0.1], { d, cx: -2.6, gz: 1.92, gx: 0 }); }, 'Knock');
 // 21 We followed it through the fog. Past the pumpkin patch. Past the bakery. All the way to my own front door.
 const follow = (t, x0, lead = 15) => { const x = x0 - t * 1.5; [[milo, 0, -9.3], [zara, 4.6, -9.3], [dash, 9.2, -9.3]].forEach(([c, dx, z], i) => { A(c, x + dx, z, -PI / 2, WALK); walkP(c, t + i * 0.8, 4.2, 0.2); c.neck.rotation.x = 0.12; }); dash.body.position.y = 2; pface('flat'); thing(x - lead, -9.3, -PI / 2, WALK, t); return x; };
 S(21, (t, d) => { nite(28, -4, 70); fog(8, 40); const x = follow(t, 26); cam(mixv([x + 20, 7.6, -3.6, x + 1, 3.4, -9.4, 46], [x + 19, 7.2, -3.8, x + 1, 3.4, -9.4, 46], sm(t / d))); });
@@ -143,7 +145,7 @@ const TRIO = [[zara, MX - 4.3], [milo, MX + 0.2], [dash, MX + 4.7]];
 const trio = (t) => { TRIO.forEach(([c, x]) => A(c, x, -8.6, PI, WALK)); dash.body.position.y = 2; pface('shock'); };
 S(23, (t, d) => { nite(MX + 4, -6, 60); fill(MX + 6, 7, -13, 90, '#ffd9a8'); trio(t); dash.neck.rotation.y = t * 15; dash.body.rotation.z = sin(t * 28) * 0.05; dash.air = Math.abs(sin(t * 12)) * 0.3; cam(mixv([MX + 9.6, 5.0, -16.0, MX + 4.7, 4.6, -8.6, 44], [MX + 9.2, 5.0, -15.2, MX + 4.7, 4.6, -8.6, 44], eo(t / d))); });
 // 123 Zara dropped the net.
-S(123, (t, d) => { nite(MX - 4, -6, 60); fill(MX - 3, 7, -13, 90, '#ffd9a8'); trio(t); const k = sm((t - 0.15) / 0.35); zara.aR.sh.rotation.set(-1.7 * (1 - k), 0, 0.08); NET.visible = true; cam(mixv([MX - 1.2, 5.6, -15.6, MX - 4.3, 4.9, -8.6, 46], [MX - 1.4, 5.5, -15.0, MX - 4.3, 4.9, -8.6, 46], sm(t / d))); });
+S(123, (t, d) => { nite(MX - 4, -6, 60); fill(MX - 3, 7, -13, 90, '#ffd9a8'); trio(t); const k = sm((t - 0.15) / 0.35); zara.aR.sh.rotation.set(-1.62 * (1 - k), 0, 0.08); NET.visible = true; netBag(k < 0.5); cam(mixv([MX - 1.2, 5.6, -15.6, MX - 4.3, 4.9, -8.6, 46], [MX - 1.4, 5.5, -15.0, MX - 4.3, 4.9, -8.6, 46], sm(t / d))); });
 // 24 And then it spoke.
 S(24, (t, d) => { nite(MX, -12, 40); gate(); revealed(t); cam(mixv([MX - 3.6, 6.6, -2.2, MX + 1.0, 4.4, -17.4, 44], [MX - 3.4, 6.4, -3.2, MX + 1.0, 4.4, -17.4, 44], sm(t / d))); });
 // 25 Trick or treat, dear.
@@ -226,7 +228,7 @@ function animate(t) {
   let k = 0; while (k < shots.length - 1 && shots[k + 1].t <= t) k++;
   const sh = shots[k], end = k < shots.length - 1 ? shots[k + 1].t : DUR;
   sh.fn(t - sh.t, end - sh.t, (word, nth) => WT(sh.i, word, nth) - sh.t);
-  speak(t);
+  farSets(); board.visible = false; speak(t);
   cast.forEach(c => { if (!c.floating) ground(c); });
   drawRopes(); setRain(scene.background === MOODS.rain.sky, t); caption(t);
   return k;
@@ -235,6 +237,6 @@ window.DUR = DUR; window.SHOTS = shots.map(s => s.t);
 window.renderAt = (t) => { const k = animate(t); renderer.render(scene, camera); return k; };
 window.collisionsAt = (t) => { animate(t); return fullCollisions(); };
 window.faceIssuesAt = (t) => { animate(t); return cast.filter(c => Object.values(c.faces).filter(f => f.visible).length !== 1).map(c => c.o.name); };
-window.__probe = (code, t) => { animate(t); const r = code ? eval(code) : null; cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return r; };   // dev tool (probe.js)
+window.__probe = (code, t) => { animate(t); const r = code ? eval(code) : null; farSets(); cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return r; };   // dev tool (probe.js)
 window.renderAt(0);
 window.__ready = true;

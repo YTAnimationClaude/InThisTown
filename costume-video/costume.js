@@ -47,9 +47,11 @@ for (const l of [gran.lR, gran.lL]) { l.ft.add(at(rbox(1.02, 0.44, 1.22, { fab: 
 { const WH = M('#f6f7fb', { roughness: 0.95 }), g = new THREE.Group(); gran.neck.add(g); const hood = new THREE.Mesh(new RoundedBoxGeometry(2.2, 2.56, 2.2, 4, 0.6), WH); hood.position.set(0, 1.3, -0.08); hood.castShadow = hood.receiveShadow = true; g.add(hood);
   const BK = new THREE.MeshBasicMaterial({ color: '#15151c' }); for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.CircleGeometry(0.2, 20), BK); e.scale.y = 1.35; e.position.set(s * 0.4, 1.3, 1.03); g.add(e); }
   const mo = new THREE.Mesh(new THREE.CircleGeometry(0.2, 20), BK); mo.position.set(0, 0.66, 1.03); mo.scale.set(1, 0.45, 1); g.add(mo);
-  const drape = new THREE.Group(); gran.body.add(drape); drape.add(at(rbox(1.9, 1.5, 0.14, WH, 0.06), 0, 1.22, 0.6), at(rbox(1.9, 1.5, 0.14, WH, 0.06), 0, 1.22, -0.6));
+  const drape = new THREE.Group(); gran.body.add(drape); drape.add(at(rbox(1.98, 1.5, 0.14, WH, 0.06), 0, 1.26, 0.6), at(rbox(1.98, 1.96, 0.14, WH, 0.06), 0, 1.0, -0.6), at(rbox(1.98, 0.12, 1.3, WH, 0.05), 0, 2.03, 0));
   const folded = at(rbox(1.08, 1.2, 1.08, WH, 0.25), 0, -0.42, 0); gran.aL.el.add(folded); folded.visible = false;                                // the sheet, carried over her arm when it is off
-  MASKS.gran = { parts: [g, drape], talk: (open) => { mo.scale.y = open ? 1.3 : 0.45; }, folded }; }
+  const SLEEVES = [gran.aR, gran.aL].flatMap(l => [l.sh.children.find(m => m.isMesh), ...l.el.children.filter(m => m.isMesh && m !== folded).filter((m, i) => i !== 1)]); SLEEVES.forEach(m => { m.userData.cardigan = m.material; });
+  const sheet = (on) => SLEEVES.forEach(m => { if (m.userData.mat0) return; m.material = on ? WH : m.userData.cardigan; });
+    MASKS.gran = { parts: [g, drape], talk: (open) => { mo.scale.y = open ? 1.3 : 0.45; }, folded, sheet }; }
 // ---------- mummy (the mailman) ----------
 { const BAND = { fab: 'stripes', c: '#efe6d0', c2: '#d6c9a8', n: 5 }, g = new THREE.Group(); mail.neck.add(g); g.add(at(rbox(1.56, 1.2, 1.54, BAND, 0.2), 0, 0.6, 0));
   const slit = pic(1.2, 0.3, (c, W2, H2) => { c.fillStyle = '#1b1b22'; c.beginPath(); c.roundRect(0, 0, W2, H2, 20); c.fill(); c.fillStyle = '#fff'; for (const x of [0.3, 0.7]) { c.beginPath(); c.ellipse(W2 * x, H2 * 0.5, 15, 15, 0, 0, 7); c.fill(); } c.fillStyle = '#1b1b22'; for (const x of [0.3, 0.7]) { c.beginPath(); c.arc(W2 * x, H2 * 0.5, 6, 0, 7); c.fill(); } }); slit.position.set(0, 0.86, 0.776); g.add(slit);
@@ -75,13 +77,20 @@ const PAILS = {}; { const PM = M('#ff8a1f', { roughness: 0.5 }); for (const c of
     for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.14, 0), M(['#ff5d8f', '#ffd43b', '#35e0ff', '#b6f59a', '#ffffff'][i])); s.position.set(Math.cos(i * 1.26) * 0.22, 0.24, Math.sin(i * 1.26) * 0.22); g.add(s); } g.visible = false; PAILS[c.o.name] = g; } }
 const pail = (...cs) => cs.forEach(c => { PAILS[c.o.name].visible = true; });
 ALL.forEach(reg);
-function unmask(c) { MASKS[c.o.name].parts.forEach(o => { o.visible = false; }); if (c === gran) MASKS.gran.folded.visible = true; }
+function unmask(c) { MASKS[c.o.name].parts.forEach(o => { o.visible = false; }); if (c === gran) { MASKS.gran.folded.visible = true; MASKS.gran.sheet(false); } }
 // ---------- things the trio brought ----------
-const NET = new THREE.Group(); NET.position.set(0, -0.85, 0); zara.aR.el.add(NET); { const hd = cyl(0.07, 2.6, '#8a5a34', 0, 0, 1.85, NET, 8); hd.rotation.x = PI / 2; const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.07, 8, 24), M('#f4f4f4', { roughness: 0.4 })); hoop.rotation.y = PI / 2; hoop.position.set(0, 0, 4.1); NET.add(hoop);
-  const bag = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.7, 12, 1, true), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.5, side: THREE.DoubleSide, wireframe: true })); bag.rotation.z = PI / 2; bag.position.set(0.85, 0, 4.1); NET.add(bag); noHit(bag); NET.visible = false; }
-const NETG = new THREE.Group(); scene.add(NETG); { const hd = cyl(0.06, 2.6, '#8a5a34', 0, 0.08, 0, NETG, 8); hd.rotation.z = PI / 2; const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.05, 8, 24), M('#d7dbe6', { metalness: 0.5 })); hoop.rotation.x = PI / 2; hoop.position.set(2.0, 0.08, 0); NETG.add(hoop); const web = new THREE.Mesh(new THREE.CircleGeometry(0.68, 20), new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.35 })); web.rotation.x = -PI / 2; web.position.set(2.0, 0.07, 0); NETG.add(web); }
-const TORCH = new THREE.Group(); TORCH.position.set(0, -1.02, 0); dash.aR.el.add(TORCH); { cyl(0.16, 0.7, '#3a3d4d', 0, -0.4, 0, TORCH, 12); cyl(0.26, 0.3, '#5b6478', 0, -0.88, 0, TORCH, 12, 0.18); const lens = cyl(0.24, 0.04, M('#fff6c9', { emissive: '#fff6c9', emissiveIntensity: 2 }), 0, -1.05, 0, TORCH, 12);
-  const beam = new THREE.Mesh(new THREE.ConeGeometry(1.5, 7, 18, 1, true), new THREE.MeshBasicMaterial({ color: '#fff3b0', transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide })); beam.position.y = -4.56; TORCH.add(beam); noHit(beam); TORCH.visible = false; }
+const NETTEX = canvasTex(256, 256, (g) => { g.clearRect(0, 0, 256, 256); g.strokeStyle = '#ffffff'; g.lineWidth = 7; for (let i = -256; i < 512; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 256, 256); g.stroke(); g.beginPath(); g.moveTo(i + 256, 0); g.lineTo(i, 256); g.stroke(); } }); NETTEX.wrapS = NETTEX.wrapT = THREE.RepeatWrapping; NETTEX.repeat.set(4, 2);
+const NETM = new THREE.MeshBasicMaterial({ map: NETTEX, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false, fog: false });
+const NET = new THREE.Group(); NET.position.set(0, -0.85, 0); zara.aR.el.add(NET); const NETBAG = new THREE.Group(); NETBAG.position.set(0, 0, 3.0); NET.add(NETBAG);
+{ const hd = cyl(0.09, 2.0, '#c98a4a', 0, 0, 1.0, NET, 8); hd.rotation.x = PI / 2; const hoop = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.09, 8, 28), M('#ffd43b', { roughness: 0.4 })); hoop.rotation.x = PI / 2; hoop.position.set(0, 0, 3.0); hoop.castShadow = true; NET.add(hoop);
+  const bag = new THREE.Mesh(new THREE.ConeGeometry(0.98, 2.2, 20, 1, true), NETM); bag.position.set(0, 1.1, 0); NETBAG.add(bag); noHit(bag); NET.visible = false; }
+const netBag = (up) => { NETBAG.rotation.x = up ? 0 : PI; };                                    // the bag trails behind the hoop when the net is held up, and hangs down when it is lowered
+const NETG = new THREE.Group(); scene.add(NETG); { const hd = cyl(0.06, 2.6, '#8a5a34', 0, 0.08, 0, NETG, 8); hd.rotation.z = PI / 2; const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.07, 8, 24), M('#ffd43b', { roughness: 0.4 })); hoop.rotation.x = PI / 2; hoop.position.set(2.0, 0.08, 0); NETG.add(hoop); const web = new THREE.Mesh(new THREE.CircleGeometry(0.68, 20), NETM); web.rotation.x = -PI / 2; web.position.set(2.0, 0.07, 0); NETG.add(web); }
+const TORCH = new THREE.Group(); TORCH.position.set(0, -1.02, 0); dash.aL.el.add(TORCH); { cyl(0.2, 1.2, M('#ffd43b', { roughness: 0.35 }), 0, -0.2, 0, TORCH, 14); cyl(0.38, 0.5, M('#e03131', { roughness: 0.35 }), 0, -0.98, 0, TORCH, 16, 0.22); box(0.14, 0.3, 0.1, '#1b1b22', 0, -0.1, 0.2, TORCH);
+  const lens = cyl(0.33, 0.06, new THREE.MeshBasicMaterial({ color: '#fffbe0', fog: false }), 0, -1.25, 0, TORCH, 16);
+  const bt = canvasTex(8, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,246,190,0.95)'); gr.addColorStop(0.5, 'rgba(255,246,190,0.45)'); gr.addColorStop(1, 'rgba(255,246,190,0)'); g.fillStyle = gr; g.fillRect(0, 0, 8, 256); });
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(2.4, 11, 24, 1, true), new THREE.MeshBasicMaterial({ map: bt, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide, fog: false, blending: THREE.AdditiveBlending })); beam.position.y = -6.75; TORCH.add(beam); noHit(beam);
+  const tl = new THREE.PointLight('#fff0b0', 30, 16, 1.4); tl.position.y = -2.2; TORCH.add(tl); TORCH.visible = false; }
 const LOLLY = new THREE.Group(); LOLLY.position.set(0, -0.85, 0); milo.aR.el.add(LOLLY); { const st = cyl(0.06, 1.0, '#ffffff', 0, 0, 1.05, LOLLY, 8); st.rotation.x = PI / 2; const d = cyl(0.6, 0.16, M('#ff5d8f', { emissive: '#ff5d8f', emissiveIntensity: 0.5 }), 0, 0, 2.1, LOLLY, 24); const sw = pic(1.14, 1.14, (c) => { c.strokeStyle = '#ffffff'; c.lineWidth = 16; c.beginPath(); for (let a = 0; a < 14; a += 0.2) c.lineTo(128 + Math.cos(a) * a * 8, 128 + Math.sin(a) * a * 8); c.stroke(); }, true); sw.rotation.x = PI / 2; sw.position.set(0, -0.085, 2.1); LOLLY.add(sw); LOLLY.visible = false; }
 [zara, dash, milo].forEach(reg);
 // Dash's drawing of what he saw
@@ -109,7 +118,10 @@ const PATCH = { x: 16, z: 14 }; { const rr = rng(31), SK = M('#f08a1c', { roughn
   const sg = sign('PUMPKIN\nPATCH', 3.4, 2.0); sg.position.set(PATCH.x - 6, 4.2, PATCH.z - 5.4); scene.add(sg); box(0.24, 3.4, 0.24, DARKWOOD, PATCH.x - 6, 1.7, PATCH.z - 5.5); }
 { const g = new THREE.Group(); g.position.set(74, 0, -12.4); scene.add(g); for (const dx of [-1.9, 1.9]) box(0.2, 6.3, 0.2, DARKWOOD, dx, 3.15, 0, g); box(5.0, 3.6, 0.3, DARKWOOD, 0, 7.5, 0, g); const l = label('TOWN RULES\nCOSTUMES ON\nNO REAL FACES\nEVER', 4.6, 3.2, { bg: '#fffdf2', fg: '#c81e1e', border: '#c81e1e' }); l.position.set(0, 7.5, 0.16); g.add(l); }
 // a hedge to hide behind, across the road from Milo's house
-const HEDGE = { x: 44, z: 9.6 }; box(15, 3.2, 1.3, { fab: 'grass', c: '#2c8f4a', bump: 2 }, HEDGE.x, 1.6, HEDGE.z);
+const HEDGE = { x: 57.2, z: 11.2 }; box(13.4, 2.5, 1.2, { fab: 'grass', c: '#1f6e3a', bump: 2 }, HEDGE.x, 1.25, HEDGE.z);
+{ const r = rng(77), cols = ['#2c8f4a', '#38a557', '#247a40', '#43b663'].map(c => M(c, { flatShading: true, roughness: 0.9 })); for (let i = 0; i < 150; i++) { const top = i % 3 === 0, x = HEDGE.x - 6.7 + r() * 13.4, y = top ? 2.45 + r() * 0.25 : 0.5 + r() * 1.9, z = HEDGE.z + (top ? (r() - 0.5) * 1.0 : (i % 2 ? 0.62 : -0.62) + (r() - 0.5) * 0.12);
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42 + r() * 0.22, 0), cols[i % 4]); m.position.set(x, y, z); m.rotation.set(r() * 6, r() * 6, r() * 6); m.castShadow = true; scene.add(m); }
+  for (let i = 0; i < 14; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), M(i % 2 ? '#ff8a1f' : '#ffd43b', { emissive: i % 2 ? '#ff8a1f' : '#ffd43b', emissiveIntensity: 0.5 })); b.position.set(HEDGE.x - 6.2 + r() * 12.4, 0.8 + r() * 1.7, HEDGE.z - 1.12); scene.add(b); } }
 // lights that follow the story around
 const fillL = new THREE.PointLight('#cfd8ff', 0, 50, 1.2); scene.add(fillL); const porchL = new THREE.PointLight('#ffc27a', 0, 40, 1.4); scene.add(porchL);
 const fill = (x, y, z, i = 40, col = '#cfd8ff') => { fillL.position.set(x, y, z); fillL.intensity = i; fillL.color.set(col); };
@@ -117,5 +129,10 @@ const porch = (x, i = 45) => { porchL.position.set(x + 2.4, 6.0, -18.2); porchL.
 const onHand = (c, o, arm = 'aR', lift = 0.58) => { c[arm].el.updateWorldMatrix(true, false); const p = c[arm].el.localToWorld(new THREE.Vector3(0, -0.85, 0)); o.visible = true; o.position.set(p.x, p.y + lift, p.z); return o; };
 const PUMPK = mkPumpkin(['smile']); scene.add(PUMPK);                                                                                              // Milo's pumpkin, when it is not on Milo
 const COSP = [NETG, DRAW, SACK, PUMPK, ...BOWLS]; DYNP.push(...COSP);
-function costumeReset() { COSP.forEach(o => { o.visible = false; o.rotation.set(0, 0, 0); o.scale.setScalar(1); }); FLY.forEach(s => { s.visible = false; }); for (const n in MASKS) { MASKS[n].parts.forEach(o => { o.visible = true; }); MASKS[n].talk(false); } MASKS.gran.folded.visible = false; pface('smile');
+function costumeReset() { COSP.forEach(o => { o.visible = false; o.rotation.set(0, 0, 0); o.scale.setScalar(1); }); FLY.forEach(s => { s.visible = false; }); for (const n in MASKS) { MASKS[n].parts.forEach(o => { o.visible = true; }); MASKS[n].talk(false); } MASKS.gran.folded.visible = false; MASKS.gran.sheet(true); netBag(true); NET.rotation.z = 0; pface('smile');
   for (const n in PAILS) PAILS[n].visible = false; NET.visible = TORCH.visible = LOLLY.visible = false; fillL.intensity = 0; porchL.intensity = 0; }
+
+// far-away sets (Milo's hall, the classroom) are drawn only while the camera is inside them: from town they showed up as boxes on the horizon
+scene.updateMatrixWorld(true);
+for (const o of scene.children) { if (!(o.isMesh || o.isGroup) || ALL.some(c => c.root === o)) continue; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) continue; const cx = (bb.min.x + bb.max.x) / 2, L = cx > 330 && cx < 470 ? 1 : cx > 500 ? 2 : 0; if (L) o.traverse(m => m.layers.set(L)); }
+function farSets() { const x = camera.position.x; camera.layers.set(0); if (x > 330 && x < 470) camera.layers.enable(1); if (x > 500) camera.layers.enable(2); }
