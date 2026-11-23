@@ -65,3 +65,9 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 - `publish/config.json` holds this channel's YouTube `channel_id` (`UCZvgsUEIG2ivHGGPNx05NSA`, "In This Town", confirmed by the workflow's `verify` mode on 2026-11-22); the script refuses to post to any other channel.
 - **Not made for kids** (owner's standing instruction, 2026-11-22): every `post.json` sets `"made_for_kids": false`. Other settings match the owner's other channels: `"synthetic_media": false`, YouTube only.
 - The hub cannot pin a comment; the owner does that in YouTube Studio.
+
+## Idea Board (owner's standing instruction, 2026-11-23)
+- This channel's episode ideas live on its Idea Board: [Idea Board In This Town](https://claude.ai/artifact/XPHg7v3okzHtiPhKtWRBxp). The owner keeps, stars or drops ideas there; sessions add ideas and make the kept ones.
+- For anything about ideas (adding or generating them, making the next episodes, updating where an idea stands), use the `idea-board` skill and `ideas/IDEA_BOARD.md`. New episodes come from kept ideas on the board, unless the owner asks for a specific story.
+- Only the owner keeps, stars, drops or restores ideas. Sessions never delete ideas, and keep each idea's status current as they work.
+- **Every idea is unambiguous and new:** each card carries a `summary` that explains the idea on its own (a title is never enough), and nothing already published comes back: check the board, the episodes already made and the channel's real YouTube upload list (`ideas/youtube_uploads.sh`) before adding ideas and again before making one.
