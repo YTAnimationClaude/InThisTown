@@ -137,8 +137,10 @@ function smartPost() { const p = camera.position; if (p.x < 560 || p.x > 680) re
 { const g = new THREE.Group(); g.position.set(78.4, 0.3, -12.6); scene.add(g); cyl(0.14, 4.4, '#8d93a8', 0, 2.2, 0, g, 10); const sg = sign('NO BEING\nSMART', 3.6, 2.4); sg.position.set(0, 5.4, 0.1); g.add(sg); }
 [PENCIL, NOTE, MK[0]].forEach(o => o.traverse(m => { m.userData.noCollide = true; }));
 
+// the yard floor was one 34 x 26 polygon and dropped out for a frame at one camera position; it is now tiled
+{ const pad = scene.children.find(o => o.isMesh && Math.abs(o.position.x - YARD.x) < 0.01 && Math.abs(o.position.z - YARD.z) < 0.01 && Math.abs(o.position.y - 0.06) < 0.01); pad.geometry = new THREE.BoxGeometry(34, 0.12, 26, 17, 1, 13); }
 // far-away sets (Milo's hall, the classroom) are drawn only while the camera is inside them, and the town is not drawn from inside the classroom
 scene.updateMatrixWorld(true);
 { const moving = new Set([rain, ST.root, ...DYNP, ...ALL.map(c => c.root)]);
-  for (const o of scene.children) { if (!(o.isMesh || o.isGroup) || moving.has(o)) continue; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) continue; const cx = (bb.min.x + bb.max.x) / 2, L = cx > 330 && cx < 470 ? 1 : cx > 500 ? 2 : 3; o.traverse(m => m.layers.set(L)); } }
-function farSets() { const x = camera.position.x; camera.layers.set(0); if (x > 330 && x < 470) camera.layers.enable(1); if (x > 500) camera.layers.enable(2); else camera.layers.enable(3); }
+  for (const o of scene.children) { if (!(o.isMesh || o.isGroup) || moving.has(o)) continue; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) continue; const cx = (bb.min.x + bb.max.x) / 2, L = cx > 360 && cx < 432 ? 1 : cx >= 432 ? 2 : 3; o.traverse(m => m.layers.set(L)); } }
+function farSets() { const x = camera.position.x; camera.layers.set(0); if (x > 360 && x < 432) camera.layers.enable(1); if (x > 500) camera.layers.enable(2); else camera.layers.enable(3); }
