@@ -24,7 +24,9 @@ let POST = null;
 // Captain Bun dangles by the ears from Mochi's left hand, always hanging straight down and facing `yaw`
 function bunHang(yaw = 0) { HOLD.visible = true; POST = ((p) => () => { if (p) p(); mochi.root.updateMatrixWorld(true); const q = new THREE.Quaternion(); mochi.aL.el.getWorldQuaternion(q); HOLD.quaternion.copy(q.invert()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw)); })(POST); }
 const carry = (yaw = 0) => { mochi.aL.sh.rotation.set(-0.9, 0, -0.1); mochi.aL.el.rotation.set(-0.5, 0, 0); bunHang(yaw); };
-const bunAt = (x, y, z, rx = 0, rz = 0, ry = 0) => { BUN.visible = true; BUN.position.set(x, y, z); BUN.rotation.set(rx, ry, rz); };
+const _bb = new THREE.Box3();
+// (x, y, z) is where his feet are when he is upright; he turns about his middle, and is lifted if any part would dip below the grass (lie = settle him on it)
+function bunAt(x, y, z, rx = 0, rz = 0, ry = 0, lie = false) { BUN.visible = true; BUN.rotation.set(rx, ry, rz); const c = V3(0, 1.2, 0).applyEuler(BUN.rotation); BUN.position.set(x - c.x, y + 1.2 - c.y, z - c.z); BUN.updateMatrixWorld(true); _bb.setFromObject(BUN); if (lie || _bb.min.y < 0.03) BUN.position.y += 0.03 - _bb.min.y; }
 const bunRest = () => bunAt(BUNP.x, 0, BUNP.z);
 // Grandma in her rocking chair, feet dangling, knitting
 function granSits(t, knit = true, f = 'smile') { Fl(gran, GCH.x, DY + 2.9, GCH.z - 0.6, 0, 0, 0); sitP(gran, 1.5); face(gran, f); GKNIT.visible = knit; NEEDLES.forEach(n => n.visible = knit);
@@ -38,18 +40,20 @@ const tall = (t, d, x = DROP.x - 0.5, k = 1) => push([x + 2, 10.5, 37, x, 11.3, 
 // the hauling team on the bridge: Dash holds the rope, Zara holds Dash, Milo holds Zara, the mailman holds everyone
 function team(t, o = {}) { const lean = o.lean ?? 0.1, f = o.f || 'smile', n = o.n ?? 4, sh = o.shift || 0, cs = [dash, zara, milo, mail].slice(0, n); cs.forEach((c, i) => { on(c, HX[i] - sh * (1 + i * 0.25), HZ, E, f); c.body.rotation.x = -lean * (i ? 0.6 : 1); if (i) reachP(c, 0.93); });
   const k = o.pull ? sin(t * 5.5) : 0; dash.aR.sh.rotation.set(-1.45 + 0.22 * k, 0, 0); dash.aR.el.rotation.x = -0.25; dash.aL.sh.rotation.set(-1.45 - 0.22 * k, 0, 0); dash.aL.el.rotation.x = -0.25; if (o.look) cs.forEach(c => look(c, o.look)); }
-const dashHand = () => wp(dash.aR.el, 0, -0.95, 0);
-function haulRope(bottom, cfg = ROPE6, thin = 0) { const h = dashHand(); ropeLine([bottom, ...wheelPts(), h, V3(h.x - 1.3, DY + 0.16, -7.0), V3(BR.x0 + 1.2, DY + 0.16, -7.25)], cfg, thin); }
+const fistTop = (c) => wp(c.aR.el, 0, -0.85, 0.74);                    // a rope lies over the top of the fist
+const overFist = (c, fz = -7.3) => { const a = fistTop(c); return [a, V3(a.x - 0.25, a.y, a.z - 0.82), V3(a.x - 1.1, DY + 0.16, fz)]; };   // over the fist, out past the arm, down to the planks
+const dashHand = () => fistTop(dash);
+function haulRope(bottom, cfg = ROPE6, thin = 0) { ropeLine([bottom, ...wheelPts(), ...overFist(dash), V3(BR.x0 + 1.2, DY + 0.16, -7.3)], cfg, thin); }
 // Mochi on the end of the rope: the knot on her back stays under the pulley
 function hang(yk, yaw = 0, pitch = 0, f = 'smile') { const k = V3(0, 0.12, -0.8).applyEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ')); Fl(mochi, DROP.x - k.x, yk - k.y, DROP.z - k.z, pitch, yaw, 0); BELT.visible = true; face(mochi, f); return V3(DROP.x, yk, DROP.z); }
 const YG = 5.02;                                                // knot height at which her hand closes on Captain Bun's ears
 function flying(yk, yaw, pitch, t, reach = 0) { const k = hang(yk, yaw, pitch); mochi.lR.sh.rotation.x = 0.15 + sin(t * 2) * 0.1; mochi.lL.sh.rotation.x = 0.25 - sin(t * 2) * 0.1; mochi.lR.el.rotation.x = 0.5; mochi.lL.el.rotation.x = 0.7;
   mochi.aR.sh.rotation.set(-pitch * 0.5, 0, 0.75 + sin(t * 3) * 0.08); mochi.aL.sh.rotation.set(-pitch * reach, 0, -0.75 * (1 - reach)); mochi.aL.el.rotation.x = -0.05; mochi.neck.rotation.x = -0.35 * pitch / 1.35; return k; }
-const M0 = { x: DROP.x + 0.06, z: DROP.z }, LD = [GX - 5.5, 2.4], LM = [GX - 0.5, 2.4], LZ = [GX + 4.5, 2.4], S0 = { x: DROP.x - 1.5, z: DROP.z - 0.6 };
+const M0 = { x: DROP.x + 0.06, z: DROP.z }, LD = [GX - 5.5, 2.4], LM = [GX - 0.5, 2.4], LZ = [GX + 4.5, 2.4], S0 = { x: DROP.x - 1.756, z: DROP.z - 1.13 }, G0 = { x: DROP.x - 3.2, z: DROP.z - 1.13 };   // S0: body position that puts the raised right fist just behind the rope; G0: where Grandma stands clear of it
 const gnd = (c, x, z, ry = 0, f = 'smile') => on(c, x, z, ry, f, 0);
 const barefoot = (who, wig = 0) => { bare(who, 0, true, wig); bare(who, 1, true, wig); };
 function mochiGround(t, f = 'smile', wig = 0) { gnd(mochi, M0.x, M0.z, 0, f); barefoot('mochi', wig); BELT.visible = true; MSHOES[0].visible = MSHOES[1].visible = true; MSHOES[0].position.set(M0.x - 2.6, 0, M0.z + 1.5); MSHOES[0].rotation.set(0, 0.7, 0); MSHOES[1].position.set(M0.x + 3.3, 0.5, M0.z + 0.3); MSHOES[1].rotation.set(0, -0.5, PI / 2);
-  mochi.aL.sh.rotation.set(-0.5, 0, -0.5); mochi.aL.el.rotation.x = -0.3; bunHang(0); ropeLine([V3(M0.x, 2.6, M0.z - 0.8), V3(M0.x - 0.5, 0.1, M0.z - 1.6), V3(M0.x - 4, 0.1, M0.z - 2.6), V3(M0.x - 1, 0.1, M0.z - 4.2), V3(M0.x - 5.5, 0.1, M0.z - 5)], ROPE6.slice(0, 4)); return mochi; }
+  mochi.aL.sh.rotation.set(-0.95, 0, -0.4); mochi.aL.el.rotation.x = -0.3; bunHang(0); ropeLine([V3(M0.x, 2.6, M0.z - 0.8), V3(M0.x - 0.5, 0.1, M0.z - 1.6), V3(M0.x - 4, 0.1, M0.z - 2.6), V3(M0.x - 1, 0.1, M0.z - 4.2), V3(M0.x - 5.5, 0.1, M0.z - 5)], ROPE6.slice(0, 4)); return mochi; }
 // sliding down the scarf: one hand on it, facing us
 const scarfRope = (y0 = 0.1) => ropeLine([V3(DROP.x, y0, DROP.z), ...wheelPts(), V3(GAP.x0 - 0.5, DY + 3.2, BR.z - BR.w / 2 + 0.66)], ONLYSCARF);
 function slide(c, yc, f = 'smile', t = 0) { Fl(c, S0.x, yc, S0.z, 0, 0, 0); c.aR.sh.rotation.set(-2.85, 0, 0.14); c.aR.el.rotation.x = -0.2; c.aL.sh.rotation.set(0, 0, -0.8 - sin(t * 7) * 0.12); c.lR.sh.rotation.x = -0.6; c.lL.sh.rotation.x = -0.35; c.lR.el.rotation.x = 0.75; c.lL.el.rotation.x = 0.6; face(c, f); return c; }
@@ -89,7 +93,7 @@ S(7, (t, d, wt) => { md(); on(mochi, SX, MZ, E); const ts = wt('sneezed') + 0.12
 S(8, (t, d) => { md(); on(mochi, SX, MZ, E, 'sad'); reachP(mochi, 0.75); mochi.body.rotation.x = 0.22; look(mochi, 0.5); bunAt(BUNP.x, DY - 2 - t * 9, BUNP.z, t * 6, t * 2.5); push([BUNP.x - 1.2, DY + 10.5, -3.2, BUNP.x - 0.6, 0, -5.4, 44], [BUNP.x - 1.2, DY + 9.5, -3.2, BUNP.x - 0.6, 0, -5.4, 44], t, d); });
 S(8, (t, d) => { md(); granSits(t, true, 'shock'); const y = 17.5 - t * 3.6; bunAt(BUNP.x, y, BUNP.z, t * 6 + 2, t * 2.5); cam([BUNP.x + 5.5, y + 0.8, 7.5, BUNP.x, y + 0.9, BUNP.z, 48]); }, 'Past', 0);
 S(8, (t, d) => { md(); const y = 12.5 - t * 4.2; bunAt(BUNP.x, y, BUNP.z, t * 6 + 4, t * 2.5); cam([BUNP.x + 2.2, 0.8, 3.2, BUNP.x - 0.3, y - 1.5, BUNP.z, 62]); }, 'Past', 1);
-S(8, (t, d) => { md(); granSits(t, true, 'shock'); on(mochi, SX, MZ, E, 'sad'); look(mochi, 0.6); bunAt(BUNP.x, Math.max(1.4, 11 - t * 8.5), BUNP.z, t * 6, t * 2.5); tall(t, d); }, 'All');
+S(8, (t, d) => { md(); granSits(t, true, 'shock'); on(mochi, SX, MZ, E, 'sad'); look(mochi, 0.6); bunAt(BUNP.x, lerp(13, 3.4, t / d), BUNP.z, t * 6, t * 2.5); tall(t, d); }, 'All');
 S(8, (t, d, wt) => { md(); on(mochi, SX, MZ, E, 'sad'); look(mochi, 0.7); const k = t / 0.22, b = k < 1 ? 5.2 * (1 - k) : Math.abs(sin((t - 0.22) * 9)) * 0.7 * Math.exp(-(t - 0.22) * 5); bunAt(BUNP.x, b, BUNP.z, k < 1 ? (1 - k) * 2 : 0);
   const u = sm((t - wt('forty') + 0.1) / 0.9); cam([BUNP.x + 3.2, 1.25, 4.2, lerp(BUNP.x, SX + 1.2, u), lerp(1.5, DY + 1.5, u), lerp(BUNP.z, MZ, u), lerp(42, 56, u)]); }, 'He');
 // ---------- 9-12: Mochi decides ----------
@@ -135,7 +139,7 @@ S(19, (t, d) => { md(); ZIP.visible = false; trio(t, 'smile', 0.3); const k = sm
 S(20, (t, d) => { md(); ZIP.visible = false; on(mochi, GX - 4.6, -5.4, 0.1); mochi.aR.sh.rotation.set(-2.85, 0, 0.15); mochi.air = pulse(t, 0.05, 0.3) * 0.35; cu(mochi, t, d, { dist: 8, yaw: 0.2, fov: 40, ty: -0.2 }); });
 // ---------- 21: tying on, and the team ----------
 S(21, (t, d) => { md(); ZIP.visible = false; SUSP.visible = false; on(mochi, WX, HZ, E); BELT.visible = true; mochi.aR.sh.rotation.z = 0.3; mochi.aL.sh.rotation.z = -0.3; on(zara, WX - 3.0, HZ, E, 'happy'); reachP(zara, 0.75, sin(t * 10) * 0.04); look(zara, 0.25);
-  const k = wp(mochi.body, 0, 0.62, -0.84), h = wp(zara.aR.el, 0, -0.95, 0); ropeLine([k, h, V3(h.x - 0.6, DY + 0.16, -7.0), V3(BR.x0 + 1.2, DY + 0.16, -7.25)]); push([WX + 2.8, DY + 4.2, 4.2, WX - 1.4, DY + 2.9, -5.4, 50], [WX + 2.2, DY + 4, 3.6, WX - 1.4, DY + 2.9, -5.4, 50], t, d); });
+  const k = wp(mochi.body, 0, 0.62, -0.84); ropeLine([k, ...overFist(zara), V3(BR.x0 + 1.2, DY + 0.16, -7.3)]); push([WX + 2.8, DY + 4.2, 4.2, WX - 1.4, DY + 2.9, -5.4, 50], [WX + 2.2, DY + 4, 3.6, WX - 1.4, DY + 2.9, -5.4, 50], t, d); });
 const dangle = (t, yk = DY + 0.9, f = 'smile') => { const k = hang(yk, sin(t * 1.3) * 0.12, 0, f); mochi.lR.sh.rotation.x = sin(t * 3) * 0.15; mochi.lL.sh.rotation.x = -sin(t * 3) * 0.15; return k; };
 S(21, (t, d) => { md(); ZIP.visible = false; SUSP.visible = false; team(t, { n: 1 }); haulRope(dangle(t)); push([DROP.x + 4.6, DY + 4.8, 3, DROP.x - 1.8, DY + 2.6, -6, 52], [DROP.x + 4.2, DY + 4.6, 2.4, DROP.x - 1.8, DY + 2.6, -6, 52], t, d); }, 'Dash', 0);
 const lineCam = (k) => cam(mixv([HX[1] + 5.2, DY + 4.9, 2.2, HX[1] + 0.6, DY + 3.3, HZ, 56], [HX[3] + 4.4, DY + 5.3, 4.4, HX[3] + 0.8, DY + 3.2, HZ, 60], k));
@@ -151,11 +155,11 @@ S(22, (t, d, wt) => { md(); ZIP.visible = false; SUSP.visible = false; const tg 
   if (t < tg) bunRest(); else bunHang(0); push([DROP.x + 2.4, 3.6, 5.6, DROP.x + 0.9, 3.7, -6, 48], [DROP.x + 2.2, 3.4, 4.6, DROP.x + 0.9, 3.6, -6, 48], t, d); }, 'She', 0);
 // ---------- 23: snap ----------
 S(23, (t, d) => { md(); ZIP.visible = false; SUSP.visible = false; team(t, { lean: 0.16, f: 'shock' }); const k = flying(YG + 0.5, E, 1.35, t, 1); bunHang(0); haulRope(k, ROPE6, sm(t / d) + sin(t * 40) * 0.06); push([GAP.x1 + 3.6, DY + 2.4, -6.3, HX[0], DY + 2.5, -5.9, 44], [GAP.x1 + 3.0, DY + 2.4, -6.3, HX[0], DY + 2.5, -5.9, 42], t, d); });
-S(23, (t, d) => { md(); ZIP.visible = false; SUSP.visible = false; const k = eo(t / 0.3); team(t, { lean: 0.16 + 0.12 * k, f: 'shock', shift: 0.55 * k }); [dash, zara, milo, mail].forEach((c, i) => { if (i) armsUpP(c, k * 0.8, sin(t * 16 + i) * 0.1); }); const h = dashHand(), e = h.clone(); e.x += 1.6; e.y += 1.2 * sin(t * 9) * Math.exp(-t * 2) - 0.6 * k; ropeLine([e, h, V3(h.x - 1.3, DY + 0.16, -7.0), V3(BR.x0 + 1.2, DY + 0.16, -7.25)], ONLYSCARF);
+S(23, (t, d) => { md(); ZIP.visible = false; SUSP.visible = false; const k = eo(t / 0.3); team(t, { lean: 0.16 + 0.12 * k, f: 'shock', shift: 0.55 * k }); [dash, zara, milo, mail].forEach((c, i) => { if (i) armsUpP(c, k * 0.8, sin(t * 16 + i) * 0.1); }); const h = dashHand(), e = h.clone(); e.x += 1.6; e.y += 1.2 * sin(t * 9) * Math.exp(-t * 2) - 0.6 * k; ropeLine([e, ...overFist(dash), V3(BR.x0 + 1.2, DY + 0.16, -7.3)], ONLYSCARF);
   push([WX + 4.8, DY + 5.6, 2.6, HX[1] + 0.6, DY + 3.3, HZ, 58], [WX + 5.2, DY + 5.8, 3, HX[1] + 0.6, DY + 3.3, HZ, 58], t, d); }, 'snapped');
 // ---------- 24: on the ground ----------
 S(24, (t, d, wt) => { md(); ZIP.visible = false; const td = 0.12, k = Math.min(1, Math.max(0, (t - td) / 0.5)), tl = td + 0.5;
-  if (t < tl) { const kn = flying(lerp(YG + 0.5, 2.62, k * k), lerp(E, 0, sm(k)), lerp(1.35, 0, sm(k)), t, 1 - k); bunHang(0); const top = V3(DROP.x, kn.y + 12.5 - 9 * k, DROP.z); ropeLine([kn, top], ROPE6.slice(0, 4)); }
+  if (t < tl) { const kn = flying(lerp(YG + 0.5, 2.62, k * k), lerp(E, 0, sm(k)), lerp(1.35, 0, sm(k)), t, 1 - k); mochi.aL.sh.rotation.x = lerp(mochi.aL.sh.rotation.x, -0.95, sm(k)); mochi.aL.sh.rotation.z = lerp(mochi.aL.sh.rotation.z, -0.4, sm(k)); mochi.aL.el.rotation.x = lerp(-0.05, -0.3, sm(k)); bunHang(0); const top = V3(DROP.x, kn.y + 12.5 - 9 * k, DROP.z); ropeLine([kn, top], ROPE6.slice(0, 4)); }
   else { mochiGround(t, 'shock'); const q = t - tl, sq = pulse(q, 0, 0.35); mochi.lR.sh.rotation.x = mochi.lL.sh.rotation.x = -0.5 * sq; mochi.lR.el.rotation.x = mochi.lL.el.rotation.x = 1.0 * sq; const a = Math.min(1, q / 0.55), arc = sin(a * PI) * 2.6; MSHOES[0].position.set(lerp(M0.x - 0.5, M0.x - 2.6, a), arc, lerp(M0.z, M0.z + 1.5, a)); MSHOES[1].position.set(lerp(M0.x + 0.5, M0.x + 3.3, a), arc + 0.5 * a, lerp(M0.z, M0.z + 0.3, a)); MSHOES[0].rotation.x = MSHOES[1].rotation.x = (1 - a) * 5; }
   push([M0.x + 2.4, 2.4, 8, M0.x + 0.4, 2.9, -6.4, 50], [M0.x + 2.2, 2.2, 7.2, M0.x + 0.4, 2.7, -6.4, 50], t, d); });
 S(24, (t, d) => { md(); ZIP.visible = false; mochiGround(t, 'shock'); watchers(t); tall(t, d); }, 'And');
@@ -181,7 +185,7 @@ S(29, (t, d) => { md(); ZIP.visible = false; groundCrowd(t, { noMochi: true }); 
 S(29, (t, d) => { md(); ZIP.visible = false; groundCrowd(t, { noMochi: true }); zara.air = Math.abs(sin(t * 8)) * 0.8; armsUpP(zara, 0.6, 0); look(zara, 0.3); cu(zara, t, d, { dist: 11.5, yaw: 0.1, fov: 44, ty: -1.3, up: -0.4 }); }, 'It', 1);
 S(29, (t, d) => { md(); ZIP.visible = false; groundCrowd(t); granSits(t, false, 'shock'); push([GX + 2.5, 8.5, 19.5, GX + 1.6, 2, 1.6, 54], [GX + 2.2, 7.5, 18, GX + 1.6, 2, 1.6, 54], t, d); }, 'It', 2);
 S(29, (t, d) => { md(); ZIP.visible = false; const fl = sin(t * 3.2) * 0.35; Fl(milo, GX, 0.52, 4.4, -E, 0, 0); face(milo, 'happy'); milo.aR.sh.rotation.z = 1.0 + fl; milo.aL.sh.rotation.z = -1.0 - fl; milo.lR.sh.rotation.z = 0.2 + fl * 0.4; milo.lL.sh.rotation.z = -0.2 - fl * 0.4;
-  Fl(mochi, GX, 0.52, -3.2, -E, PI, 0); face(mochi, 'happy'); barefoot('mochi', t); mochi.aR.sh.rotation.z = 1.0 - fl; mochi.aL.sh.rotation.z = -1.0 + fl; mochi.lR.sh.rotation.z = 0.2; mochi.lL.sh.rotation.z = -0.2; bunAt(GX + 3.4, 0.42, -3.8, -E, 0, PI);
+  Fl(mochi, GX, 0.52, -3.2, -E, PI, 0); face(mochi, 'happy'); barefoot('mochi', t); mochi.aR.sh.rotation.z = 1.0 - fl; mochi.aL.sh.rotation.z = -1.0 + fl; mochi.lR.sh.rotation.z = 0.2; mochi.lL.sh.rotation.z = -0.2; bunAt(GX + 2.7, 0, -5.3, -E, 0, PI, true);
   push([GX, 22, 1.2, GX, 0, 0.5, 46], [GX, 19.5, 1.2, GX, 0, 0.5, 46], t, d); }, 'Soft');
 // ---------- 30-32: everybody comes down ----------
 const queue = (t, n) => { [mail, mom, t1, gran].slice(n).forEach((c, i) => { on(c, HX[0] - i * 3.05, HZ, E, 'happy'); look(c, 0.35); if (c === t1) { pants(t1); } }); SUSP.visible = false; };
@@ -192,14 +196,14 @@ S(30, slideShot(mail, 0, 'happy'), 'The', 2);
 S(30, slideShot(mom, 1, 'happy'), 'Mom');
 S(30, slideShot(t1, 2, 'shock', (c, air) => { c.aL.sh.rotation.set(0.3, 0, -0.04); c.aL.el.rotation.x = -0.6; if (!air) pants(c); }), 'Mister');
 S(31, (t, d) => { md(); ZIP.visible = false; scarfRope(); const yc = Math.max(2.5, 9.7 - t * 6.6); if (yc > 2.5) slide(gran, yc, 'smile', t * 0.4); else gnd(gran, S0.x, S0.z, 0); cam([S0.x + 3.4, Math.max(3.4, yc + 0.9), 8, S0.x + 0.6, Math.max(2.9, yc + 0.4), S0.z, 50]); });
-const granBare = (t, f = 'smile', wig = 0) => { gnd(gran, S0.x, S0.z, 0.15, f); barefoot('gran', wig); GSHOE.visible = true; gran.aR.sh.rotation.set(-0.7, 0, 0.35); gran.aR.el.rotation.x = -0.5; scarfRope(); };
-S(31, (t, d) => { md(); ZIP.visible = false; granBare(t); look(gran, 0.45 * sm(t / 0.5)); push([S0.x + 2, 3.2, 3.2, S0.x + 0.3, 2.4, S0.z, 48], [S0.x + 1.8, 3, 2.6, S0.x + 0.3, 2.3, S0.z, 48], t, d); }, 'She');
+const granBare = (t, f = 'smile', wig = 0) => { gnd(gran, G0.x, G0.z, 0.15, f); barefoot('gran', wig); GSHOE.visible = true; gran.aR.sh.rotation.set(-0.7, 0, 0.35); gran.aR.el.rotation.x = -0.5; scarfRope(); };
+S(31, (t, d) => { md(); ZIP.visible = false; granBare(t); look(gran, 0.45 * sm(t / 0.5)); push([G0.x + 2, 3.2, 3.2, G0.x + 0.3, 2.4, G0.z, 48], [G0.x + 1.8, 3, 2.6, G0.x + 0.3, 2.3, G0.z, 48], t, d); }, 'She');
 S(32, (t, d) => { md(); ZIP.visible = false; granBare(t, 'shock'); cu(gran, t, d, { dist: 6.8, yaw: 0.15, fov: 36, push: 0.5 }); });
-S(32, (t, d) => { md(); ZIP.visible = false; granBare(t, 'smile', t + 0.2); look(gran, 0.2); push([S0.x + 1.5, 0.55, -1.2, S0.x + 0.2, 2.35, S0.z, 62], [S0.x + 1.4, 0.5, -1.6, S0.x + 0.2, 2.35, S0.z, 62], t, d); }, 'And');
+S(32, (t, d) => { md(); ZIP.visible = false; granBare(t, 'smile', t + 0.2); look(gran, 0.2); push([G0.x + 1.5, 0.55, -1.2, G0.x + 0.2, 2.35, G0.z, 62], [G0.x + 1.4, 0.5, -1.6, G0.x + 0.2, 2.35, G0.z, 62], t, d); }, 'And');
 // ---------- 33: the next morning ----------
 const SH = { x: GX + 19.2, z: 2.8 };
 function morning(t, pop = 0) { md('morn'); ZIP.visible = false; OLDSHOE.visible = true; OLDSHOE.position.set(SH.x, 0, SH.z); OLDSHOE.rotation.set(0, -0.5, 0); BIRD.visible = pop > 0; BIRD.position.y = 0.42 * pop - 0.05; BIRD.rotation.y = pop ? sin(t * 2.5) * 0.7 : 0; scarfRope();
-  gnd(milo, GX + 18.2, -0.2, 0.1); look(milo, 0.5); gnd(mochi, GX + 23.6, 0.2, -0.2); barefoot('mochi'); look(mochi, 0.5); mochi.aL.sh.rotation.set(-0.5, 0, -0.5); mochi.aL.el.rotation.x = -0.3; bunHang(0); }
+  gnd(milo, GX + 18.2, -0.2, 0.1); look(milo, 0.5); gnd(mochi, GX + 23.6, 0.2, -0.2); barefoot('mochi'); look(mochi, 0.5); mochi.aL.sh.rotation.set(-0.95, 0, -0.4); mochi.aL.el.rotation.x = -0.3; bunHang(0); }
 S(33, (t, d) => { morning(t); push([SH.x + 2.6, 3.8, 14, SH.x + 1.9, 1.9, 0, 46], [SH.x + 2.2, 3, 12, SH.x + 1.6, 1.6, 0.6, 46], t, d); });
 S(33, (t, d) => { morning(t, eo((t - 0.15) / 0.3)); push([SH.x + 0.9, 1.3, 6.4, SH.x, 0.75, SH.z, 30], [SH.x + 0.8, 1.2, 5.8, SH.x, 0.75, SH.z, 30], t, d); }, 'A');
 S(33, (t, d) => { morning(t, 1); gnd(gran, GX + 15.9, 3.0, E - 0.7, 'smile'); barefoot('gran', t); gran.aL.sh.rotation.set(-2.5, 0, -0.55 + sin(t * 6) * 0.2); const k = sm(t / d); cam(mixv([SH.x - 1.6, 2.8, 15.5, SH.x - 2.2, 2.3, 0.8, 50], [SH.x - 2.5, 8.5, 32, SH.x - 3.5, 9.5, -3, 50], sm((t - 1.1) / (d - 1.1)))); }, 'She');

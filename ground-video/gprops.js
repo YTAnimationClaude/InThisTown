@@ -87,7 +87,7 @@ const SUSPH = new THREE.Group(); SUSPH.position.set(0, -0.95, 0); t1.aR.el.add(S
 [mail, gran, milo, zara, dash, mom, mochi, painter, t1, t2, k1, k2].forEach(registerColliders);
 // --- attached after the colliders are registered: things that are gripped, worn or squashed by design ---
 const MZIP = new THREE.Group(); mail.body.add(MZIP); MZIP.add(at(rbox(4.5, 0.16, 0.16, METAL, 0.06), 0, 3.69, 0.68), at(rbox(0.12, 0.7, 0.12, '#5b6478', 0.04), 0, 4.04, 0.68)); { const w = cyl(0.3, 0.2, METAL, 0, 4.6, 0.68, MZIP, 16); w.rotation.z = PI / 2; }
-const NEEDLES = [at(rbox(0.07, 1.5, 0.07, '#d7dbe6', 0.03), -0.3, -1.0, 0.25, 0.5, 0, 0.7), at(rbox(0.07, 1.5, 0.07, '#d7dbe6', 0.03), 0.3, -1.0, 0.25, 0.5, 0, -0.7)]; gran.aR.el.add(NEEDLES[0]); gran.aL.el.add(NEEDLES[1]);
+const NEEDLES = [1, -1].map(s => { const n = new THREE.Group(); n.position.set(-s * 0.2, -1.0, 0.2); n.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-s * 0.8, -0.5, 0.18).normalize()); n.add(at(rbox(0.07, 1.25, 0.07, '#d7dbe6', 0.03), 0, 0.625, 0), at(rbox(0.16, 0.1, 0.16, '#ff6f91', 0.04), 0, 1.25, 0)); (s > 0 ? gran.aR : gran.aL).el.add(n); return n; });   // held by the end: from the fist outwards
 // Captain Bun dangling by the ears from Mochi's left hand; HOLD.rotation.x is set each frame so he always hangs straight down
 const HOLD = new THREE.Group(); HOLD.position.set(0, -1.02, 0); mochi.aL.el.add(HOLD); const BUNH = mkBun(); BUNH.scale.setScalar(0.9); BUNH.position.set(0, -2.5, 0); HOLD.add(BUNH);
 // bare feet: recolour the shoe and add toes that can wiggle
