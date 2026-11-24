@@ -128,6 +128,7 @@ S(24, (t, d) => { md('day'); shadowHalf = 40; const x = onRoad(t, -24); sneak(x 
 S(24, (t, d) => { md('day'); shadowHalf = 40; const x = onRoad(t, 5); sneak(x - 12, t); cam([x - 0.6, 4.4, 17.5, x - 1, 5.2, -10, 52]); }, 'Past', 0);
 S(24, (t, d) => { md('day'); shadowHalf = 40; const x = onRoad(t, 82); sneak(x - 12, t); cam([x - 0.6, 4.4, 17.5, x - 1, 5.6, -10, 52]); }, 'Past', 1);
 S(24, (t, d) => { md('day'); shadowHalf = 70; const x = onRoad(t, 150); sneak(x - 13, t, -1.9); cam([x - 22, 6.2, 1.6, SKYX, 7, 1.2, 38]); }, 'All');
+const WALL0 = shots.length - 1;                                             // from this shot on, the end of the road is in the picture
 // 25 And that's where the road stopped. And so did the sky.
 const atWall = (t, wx = 184.3) => { stranger(wx, LZ, ROAD, null, PI / 2, true); };
 const stops = (look = 0) => { A(milo, 169, -2.4, PI / 2, ROAD); face(milo, 'shock'); milo.neck.rotation.x = -look; };
@@ -210,7 +211,12 @@ const SPK = { mailman: () => mail, dash: () => dash, zara: () => zara, mochi: ()
 function speak(t) { const l = LINES.find(l => t >= l.start - 0.02 && t <= l.end + 0.05); if (!l || (l.spk === 'milo' && !MILO_TALKS.has(l.id))) return; const c = SPK[l.spk](); if (!cast.includes(c)) return;
   let k = 0, open = false; for (const w of l.words) { const dur = Math.max(0.12, w.e - w.s); k += pulse(t, w.s - 0.02, Math.min(0.32, dur + 0.06)); if (t >= w.s && t < w.s + dur * 0.55) open = true; }
   c.neck.rotation.x -= 0.09 * k; const mf = MOUTH[l.spk]; if (mf && open) face(c, mf); }
+// sets built far down the x axis (the living room, the street outside its window, the hallway) must never show up on the horizon of the old town
+let FARSET = null, farHidden = [];
+function farCull() { if (!FARSET) { FARSET = []; const b = new THREE.Box3(), skip = new Set(ALL.map(c => c.root)); scene.children.forEach(o => { if (o.isSprite || o.isLight || skip.has(o)) return; b.setFromObject(o); if (!b.isEmpty() && b.min.x > 250) FARSET.push(o); }); }
+  if (camera.position.x < 230) for (const o of FARSET) if (o.visible) { o.visible = false; farHidden.push(o); } }
 function animate(t) {
+  farHidden.forEach(o => { o.visible = true; }); farHidden = [];
   t = Math.min(Math.max(t, 0), DUR - 0.001); _T = t; cast = []; ropeReq = []; shadowHalf = 28;
   ALL.forEach(c => { c.root.visible = false; resetPose(c); c.floating = false; c.root.rotation.set(0, 0, 0); face(c, 'smile'); if (c.body.userData.tail) { c.body.userData.tail.rotation.y = 0; c.body.userData.tail.visible = true; } });
   papers.forEach(p => p.visible = false); ST.root.visible = false; ST.page.visible = false; donuts.forEach(dn => dn.visible = true); coins.visible = false;
@@ -219,8 +225,9 @@ function animate(t) {
   oreset();
   let k = 0; while (k < shots.length - 1 && shots[k + 1].t <= t) k++;
   const sh = shots[k], end = k < shots.length - 1 ? shots[k + 1].t : DUR;
+  skyWall(k >= WALL0);
   sh.fn(t - sh.t, end - sh.t, (word, nth) => WT(sh.i, word, nth) - sh.t);
-  speak(t);
+  speak(t); farCull();
   cast.forEach(c => { if (!c.floating) ground(c); });
   drawRopes(); setRain(scene.background === MOODS.rain.sky, t); caption(t);
   return k;

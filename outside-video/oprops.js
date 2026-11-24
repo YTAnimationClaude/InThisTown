@@ -30,6 +30,7 @@ scene.traverse(m => { if (m.isMesh && m.material === OUTM) m.visible = false; })
   box(200, 0.45, 0.5, { fab: 'concrete', c: '#b9bcc6', bump: 1 }, 400, -0.03, -34.3); box(200, 0.3, 4.2, TX.walk, 400, -0.1, -36.7); mailbox(X + 5.2, -18.2, '#ff8a1f'); lamp(X + 26, -20.4); lamp(X - 12, -20.4);
   for (const [hx, wall, roof, door] of [[X - 21, '#e9d8a6', '#5b4a8a', '#3f7d5a'], [X + 12.5, '#9fc5e8', '#4a5568', '#f4f1e8'], [X + 44, '#d9c2ef', '#7443e0', '#ffd43b']]) { const g = new THREE.Group(); g.position.set(hx, 0, -52); scene.add(g);
     box(18, 10, 12, { fab: 'planks', c: wall, bump: 1.5 }, 0, 5, 0, g); for (const s of [-1, 1]) { const r = box(12, 0.5, 14, { fab: 'roof', c: roof, bump: 2.2 }, s * 5, 12.9, 0, g); r.rotation.z = -s * 0.6; }
+    { const sh = new THREE.Shape(); sh.moveTo(-9.2, 10); sh.lineTo(9.2, 10); sh.lineTo(0, 16.3); sh.closePath(); const gb = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 12, bevelEnabled: false }), M(wall, { roughness: 0.9 })); gb.position.z = -6; gb.castShadow = gb.receiveShadow = true; g.add(gb); }   // the gable wall: no gap between house and roof
     box(3.4, 6.4, 0.3, { fab: 'planks', c: door, bump: 1.2 }, 0, 3.2, 6.1, g); const sg = sign('STAY\nINSIDE', 2.3, 1.5); sg.position.set(0, 4.7, 6.32); g.add(sg);
     for (const s of [-1, 1]) { box(3.5, 4, 0.3, WHITE, s * 5.4, 5.6, 6.05, g); box(2.9, 3.4, 0.2, WIN, s * 5.4, 5.6, 6.18, g); } }
   for (const [x, z, s] of [[X - 34, -44, 1.3], [X - 4, -47, 1.2], [X + 28, -45, 1.3], [X + 58, -46, 1.2], [X - 10, -70, 1.5], [X + 26, -72, 1.4], [X + 60, -68, 1.5]]) tree(x, z, s);
@@ -37,6 +38,9 @@ scene.traverse(m => { if (m.isMesh && m.material === OUTM) m.visible = false; })
 const SUNM = GLOW(); const SUN1 = new THREE.Sprite(SUNM); SUN1.scale.setScalar(34); SUN1.position.set(431, 47, -160); scene.add(SUN1);
 
 // ---------- the hallway that joins every house (x 553..567, running back along -z; the whole set sits far off at z + HZ0) ----------
+// a label whose text is measured first, so it can never run past the border
+function fitLabel(text, w, h, opts = {}) { const W2 = 1024, H2 = Math.round(1024 * h / w), g = document.createElement('canvas').getContext('2d'); g.font = '900 100px Cap, sans-serif'; const lines = text.split('\n'), mw = Math.max(...lines.map(l => g.measureText(l).width));
+  return label(text, w, h, { ...opts, fs: Math.min(H2 / lines.length * 0.62, (W2 - 190) * 100 / mw) }); }
 const HX = 560, HZ0 = 300, HALL = new THREE.Group(); HALL.position.z = HZ0; scene.add(HALL);
 { const WP = { fab: 'stripes', c: '#e8d9b0', c2: '#dfcf9f', n: 1, ratio: 0.5 }, H = HALL;
   box(14, 0.4, 84, { fab: 'planks', c: '#9a6a44', bump: 1.6 }, HX, -0.2, -26, H); box(5, 0.04, 84, { fab: 'fleece', c: '#a3262e' }, HX, 0.02, -26, H).castShadow = false;
@@ -45,15 +49,15 @@ const HX = 560, HZ0 = 300, HALL = new THREE.Group(); HALL.position.z = HZ0; scen
   const names = [['MILO', 1, -6, '#ff8a1f'], ['ZARA', -1, -6, '#8f5bff'], ['DASH', 1, -24, '#2a74f0'], ['GRANDMA', -1, -24, '#b06ad9'], ['MISTER PELL', 1, -42, '#3f7d5a'], ['MAILMAN', -1, -42, '#3f6fd1']];
   for (const [nm, s, z, col] of names) { box(0.3, 7.2, 3.8, { fab: 'planks', c: col, bump: 1.2 }, HX + s * 6.95, 3.6, z, H); for (const dz of [-2.15, 2.15]) box(0.5, 7.7, 0.5, WHITE, HX + s * 6.85, 3.85, z + dz, H); box(0.5, 0.5, 4.8, WHITE, HX + s * 6.85, 7.7, z, H);
     rb(0.3, 0.3, 0.3, M('#ffd43b', { metalness: 0.7, roughness: 0.3 }), HX + s * 6.7, 3.4, z + 1.3, H, 0.12);
-    const pl = label(nm, 2.6, 0.9, { bg: '#fffdf2', fg: '#1b1b22', border: col }); pl.position.set(HX + s * 5.5, 8.9, z + 0.06); H.add(pl); box(2.7, 1.0, 0.1, DARKWOOD, HX + s * 5.5, 8.9, z, H); }
-  for (const [txt, z, fg] of [['SCHOOL →', -15, '#2a74f0'], ['← BAKERY', -33, '#c2185b']]) { box(8.4, 2.2, 0.16, DARKWOOD, HX, 12.2, z, H); const l = label(txt, 8, 1.8, { bg: '#fffdf2', fg, border: fg }); l.position.set(HX, 12.2, z + 0.1); H.add(l); for (const dx of [-3.4, 3.4]) box(0.1, 1.9, 0.1, '#5b6478', HX + dx, 14.2, z, H); }
+    const pw = nm.length <= 4 ? 2.6 : nm.length <= 7 ? 3.6 : 4.4, px = HX + s * (6.8 - pw / 2); const pl = fitLabel(nm, pw, 0.95, { bg: '#fffdf2', fg: '#1b1b22', border: col }); pl.position.set(px, 8.9, z + 0.06); H.add(pl); box(pw + 0.1, 1.05, 0.1, DARKWOOD, px, 8.9, z, H); }
+  for (const [txt, z, fg] of [['SCHOOL →', -15, '#2a74f0'], ['← BAKERY', -33, '#c2185b']]) { box(8.4, 2.2, 0.16, DARKWOOD, HX, 12.2, z, H); const l = fitLabel(txt, 8, 1.8, { bg: '#fffdf2', fg, border: fg }); l.position.set(HX, 12.2, z + 0.1); H.add(l); for (const dx of [-3.4, 3.4]) box(0.1, 1.9, 0.1, '#5b6478', HX + dx, 14.2, z, H); }
   for (const z of [-15, -33, -51]) for (const s of [-1, 1]) rb(0.5, 0.9, 0.5, LAMP, HX + s * 6.7, 9.6, z + 4.5, H, 0.15); }
 const hallLights = [0, -22, -44].map(z => { const l = new THREE.PointLight('#ffd9a0', 0, 70, 1.4); l.position.set(HX, 11.5, z); HALL.add(l); return l; });
 // the letter the mailman carries
 const LETTER = new THREE.Group(); LETTER.position.set(0, -1.72, 0); LETTER.rotation.y = PI / 2; mail.aL.el.add(LETTER); LETTER.add(at(rbox(0.9, 1.3, 0.06, '#fffdf2', 0.02), 0, 0, 0), at(rbox(0.3, 0.3, 0.07, '#e03131', 0.02), 0.22, -0.4, 0));
 
 // ---------- the end of the road: the sky is a painted wall (x = 190) ----------
-const SKYX = 190;
+const SKYX = 190, WALLS = [];
 function paintSky(g, PW, PH, z0, z1, y0, y1) { const X = (z) => (z - z0) / (z1 - z0) * PW, Y = (y) => PH - (y - y0) / (y1 - y0) * PH, U = PW / (z1 - z0);
   const gr = g.createLinearGradient(0, Y(80), 0, Y(0)); gr.addColorStop(0, '#1463d6'); gr.addColorStop(0.55, '#5fb2f5'); gr.addColorStop(1, '#d6efff'); g.fillStyle = gr; g.fillRect(0, 0, PW, PH);
   const cloud = (z, y, s) => { for (const [dz, dy, r] of [[0, 0, 1.5], [1.7, -0.2, 1.15], [-1.7, -0.25, 1.1], [0.8, 0.8, 1.0], [-0.7, 0.7, 0.9], [3.0, -0.5, 0.75], [-2.9, -0.55, 0.7]]) { g.fillStyle = '#c3dcf5'; g.beginPath(); g.arc(X(z + dz * s), Y(y + (dy - 0.22) * s), r * s * U, 0, 7); g.fill(); }
@@ -66,8 +70,8 @@ function paintSky(g, PW, PH, z0, z1, y0, y1) { const X = (z) => (z - z0) / (z1 -
   g.strokeStyle = 'rgba(20,40,90,0.22)'; g.lineWidth = Math.max(1.5, U * 0.07); for (let z = Math.ceil(z0 / 8) * 8; z <= z1; z += 8) { g.beginPath(); g.moveTo(X(z + 4), 0); g.lineTo(X(z + 4), PH); g.stroke(); } for (let y = 8; y < y1; y += 8) { g.beginPath(); g.moveTo(0, Y(y)); g.lineTo(PW, Y(y)); g.stroke(); }
   g.fillStyle = 'rgba(20,40,90,0.4)'; for (let z = Math.ceil(z0 / 8) * 8; z <= z1; z += 8) for (let y = 8; y < y1; y += 8) for (const [a, b] of [[3.6, 0.4], [4.4, 0.4], [3.6, -0.4], [4.4, -0.4]]) { g.beginPath(); g.arc(X(z + a), Y(y + b), U * 0.09, 0, 7); g.fill(); }
   const r = rng(77); g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = U * 0.25; for (let i = 0; i < 900; i++) { const z = z0 + r() * (z1 - z0), y = y0 + r() * (y1 - y0); if (i % 3) continue; g.beginPath(); g.moveTo(X(z), Y(y)); g.lineTo(X(z + 2 + r() * 3), Y(y + (r() - 0.5) * 0.3)); g.stroke(); } }
-{ const mk = (pw, ph, z0, z1, y0, y1, dx) => { const t = canvasTex(pw, ph, (g) => paintSky(g, pw, ph, z0, z1, y0, y1)); const m = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, y1 - y0), new THREE.MeshStandardMaterial({ map: t, roughness: 0.92 })); m.rotation.y = -PI / 2; m.position.set(SKYX + dx, (y0 + y1) / 2, (z0 + z1) / 2); m.receiveShadow = true; scene.add(m); return m; };
-  mk(2048, 1024, -100, 100, -10, 90, 0.06); mk(4096, 2048, -32, 32, 0, 32, 0); box(1, 100, 200, '#8a6f4d', SKYX + 0.6, 40, 0).castShadow = false; }
+{ const mk = (pw, ph, z0, z1, y0, y1, dx) => { const t = canvasTex(pw, ph, (g) => paintSky(g, pw, ph, z0, z1, y0, y1)); const m = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, y1 - y0), new THREE.MeshStandardMaterial({ map: t, roughness: 0.92 })); m.rotation.y = -PI / 2; m.position.set(SKYX + dx, (y0 + y1) / 2, (z0 + z1) / 2); m.receiveShadow = true; scene.add(m); WALLS.push(m); return m; };
+  mk(2048, 1024, -100, 100, -10, 90, 0.3); const near = mk(4096, 2048, -32, 32, 0, 32, 0); near.material.polygonOffset = true; near.material.polygonOffsetFactor = -2; near.material.polygonOffsetUnits = -8; const bk = box(1, 100, 200, '#8a6f4d', SKYX + 0.9, 40, 0); bk.castShadow = false; WALLS.push(bk); }
 // the little door in the corner of the sky
 const ODX = SKYX - 0.2, ODZ = -15;
 const ODOOR = new THREE.Group(); ODOOR.position.set(ODX, 0, ODZ); scene.add(ODOOR);
@@ -75,8 +79,8 @@ const ODOOR = new THREE.Group(); ODOOR.position.set(ODX, 0, ODZ); scene.add(ODOO
     g.strokeStyle = 'rgba(20,40,90,0.5)'; g.lineWidth = 6; g.strokeRect(22, 30, 212, 200); g.strokeRect(22, 262, 212, 220); });
   const face = new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }), side = M('#8fb8d8'); const m = new THREE.Mesh(new THREE.BoxGeometry(0.3, 6.4, 3.4), [side, face, side, side, side, side]); m.position.set(0, 3.2, 0); m.castShadow = m.receiveShadow = true; ODOOR.add(m);
   rb(0.34, 0.34, 0.34, M('#ffd43b', { metalness: 0.7, roughness: 0.3 }), -0.3, 3.1, 1.2, ODOOR, 0.14); }
-for (const dz of [-1.95, 1.95]) box(0.5, 6.9, 0.5, '#8a6f4d', ODX + 0.02, 3.45, ODZ + dz); box(0.5, 0.5, 4.4, '#8a6f4d', ODX + 0.02, 6.65, ODZ);
-{ const s = sign('OUTSIDE', 3.6, 1.3, { fg: '#1b1b22' }); s.rotation.y = -PI / 2; s.position.set(ODX - 0.16, 8.0, ODZ); scene.add(s); }
+for (const dz of [-1.95, 1.95]) WALLS.push(box(0.5, 6.9, 0.5, '#8a6f4d', ODX + 0.02, 3.45, ODZ + dz)); WALLS.push(box(0.5, 0.5, 4.4, '#8a6f4d', ODX + 0.02, 6.65, ODZ));
+{ const s = sign('OUTSIDE', 3.6, 1.3, { fg: '#1b1b22' }); s.rotation.y = -PI / 2; s.position.set(ODX - 0.16, 8.0, ODZ); scene.add(s); WALLS.push(s); }
 const CHILL = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.5), new THREE.MeshBasicMaterial({ color: '#dff4ff', transparent: true, opacity: 0.9, fog: false })); CHILL.rotation.set(-PI / 2, 0, PI / 2); CHILL.position.set(ODX - 0.42, 0.02, ODZ); scene.add(CHILL);   // cold light leaking under the door
 // ladder leaning on the sky, and the sun
 const LZ = 2.4, LAD2 = new THREE.Group(); LAD2.position.set(187.94, 0.12, LZ); LAD2.rotation.z = -0.2; scene.add(LAD2);
@@ -95,5 +99,7 @@ MOODS.hall = { ...MOODS.inside, hi: 1.5, si: 0 }; CLOUDCOL.hall = CLOUDCOL.insid
 MOODS.dark = { sky: skyTex([[0, '#03050c'], [1, '#0a1020']]), fog: '#070b16', far: 260, hs: '#4a5f9a', hg: '#10151f', hi: 0.42, sc: '#8fa6e0', si: 0.12, win: '#ffcf70', wi: 1.9, li: 2.4, ex: 1.0 }; CLOUDCOL.dark = ['#0c1222', 0.5];
 const DYNP = [POUF, LAD2, BULB, ...CURT, ODOOR];
 [walker, mail, gran, milo, zara, dash, mom].forEach(registerColliders);
+// the end of the road (painted sky, its bulb, the little door) only exists on screen once the story reaches it
+function skyWall(on) { WALLS.forEach(o => o.visible = on); ODOOR.visible = SOCK.visible = on; if (!on) BULB.visible = SUN2.visible = CHILL.visible = false; }
 function oreset() { curtains(0); POUF.visible = false; KNIT.visible = false; KNIT.userData.n.forEach(n => n.visible = false); LETTER.visible = false; LAD2.visible = false; disguise(true); SUNM.opacity = 1; SUN1.visible = false; SUN2.visible = true; BULB.visible = true; BULB.position.copy(BULBP); BULB.rotation.set(0, 0, 0);
   BULBM.emissiveIntensity = 2.2; BULBM.color.set('#fff6c8'); ODOOR.position.set(ODX, 0, ODZ); ODOOR.rotation.set(0, 0, 0); CHILL.visible = true; hallLights.forEach(l => l.intensity = 0); }
