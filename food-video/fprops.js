@@ -70,7 +70,6 @@ const KRUG = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.2), fabricMat({ fab: 
 const TBX = KX + 11, TBZ = -1.6, CHX = 3.9; box(4.6, 0.3, 3.4, WOOD, TBX, 3.2, TBZ); for (const [dx, dz] of [[-1.7, -1.3], [1.7, -1.3], [-1.7, 1.3], [1.7, 1.3]]) box(0.3, 3.05, 0.3, DARKWOOD, TBX + dx, 1.525, TBZ + dz);
 for (const s of [-1, 1]) { const cx = TBX + s * CHX; box(1.7, 0.3, 2.3, '#c0392b', cx + s * 0.3, 1.75, TBZ); box(0.3, 3.4, 2.3, '#c0392b', cx + s * 1.3, 3.3, TBZ); box(0.5, 1.5, 0.5, DARKWOOD, cx + s * 0.3, 0.85, TBZ); box(1.5, 0.12, 1.5, DARKWOOD, cx + s * 0.3, 0.06, TBZ); }
 const PLATES = [-1, 1].map(s => { const g = new THREE.Group(); g.position.set(TBX + s * 1.25, 3.35, TBZ); scene.add(g); cyl(0.85, 0.08, '#ffffff', 0, 0.04, 0, g, 24); rb(0.7, 0.3, 0.5, '#f3d9a4', -0.1, 0.24, -0.15, g, 0.12); for (let i = 0; i < 5; i++) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11, 1), M('#5fc253')); p.position.set(0.3 + (i % 2) * 0.2, 0.19, 0.1 + i * 0.1 - 0.2); g.add(p); } rb(0.5, 0.2, 0.3, '#c9793f', 0.1, 0.19, 0.35, g, 0.08); return g; });
-const FORKS = {}; for (const c of [mail, dash]) { const f = new THREE.Group(); f.position.set(0, -1.05, 0.12); c.aR.el.add(f); f.add(at(rbox(0.08, 1.0, 0.08, METAL, 0.03), 0, -0.5, 0.45, 0.25), at(rbox(0.26, 0.3, 0.06, METAL, 0.02), 0, -1.08, 0.6, 0.25)); FORKS[c.o.name] = f; }
 const KCLOCK = mkClock(TBX, 12.2, -7.85);
 const KW = { x: TBX, y: 7.4, z: -7.96 };
 { for (const s of [-1, 1]) box(0.4, 5.2, 0.5, WHITE, KW.x + s * 2.9, KW.y, KW.z + 0.1); for (const s of [-1, 1]) box(6.2, 0.4, 0.5, WHITE, KW.x, KW.y + s * 2.4, KW.z + 0.1); box(0.2, 4.6, 0.3, WHITE, KW.x, KW.y, KW.z + 0.16); box(6.6, 0.3, 0.9, WHITE, KW.x, KW.y - 2.6, KW.z + 0.3); }
@@ -84,7 +83,7 @@ const KMOONL = new THREE.PointLight('#9db8ff', 0, 40, 1.4); KMOONL.position.set(
 // things in hands
 const HANDLE2 = new THREE.Group(); HANDLE2.position.set(0, -1.72, 0); dash.aL.el.add(HANDLE2); HANDLE2.add(at(rbox(0.34, 3.0, 0.34, METAL, 0.12), 0, 0, 0, 0, 0, PI / 2));
 const STETH = new THREE.Group(); STETH.position.set(0, -1.14, 0); zara.aR.el.add(STETH); { const d = cyl(0.3, 0.14, METAL, 0, 0, 0, STETH, 18); }
-const STNECK = new THREE.Group(); zara.body.add(STNECK); for (const s of [-1, 1]) STNECK.add(at(rbox(0.1, 0.9, 0.1, '#2b2d42', 0.04), s * 0.34, 1.62, 0.56, 0, 0, -s * 0.3)); STNECK.add(at(rbox(0.16, 0.16, 0.16, '#2b2d42', 0.05), 0, 1.2, 0.58));
+const STNECK = new THREE.Group(); zara.body.add(STNECK); for (const s of [-1, 1]) STNECK.add(at(rbox(0.1, 0.78, 0.1, '#2b2d42', 0.04), s * 0.32, 1.56, 0.56, 0, 0, -s * 0.3)); STNECK.add(at(rbox(0.16, 0.16, 0.16, '#2b2d42', 0.05), 0, 1.2, 0.58));
 const ICE = rbox(0.42, 0.42, 0.42, M('#bfe9ff', { transparent: true, opacity: 0.65, roughness: 0.05 }), 0.08); ICE.position.set(0, -1.3, 0); mochi.aR.el.add(ICE); const ICE2 = rbox(0.42, 0.42, 0.42, M('#bfe9ff', { transparent: true, opacity: 0.65, roughness: 0.05 }), 0.08); ICE2.position.set(0, -1.3, 0); dash.aR.el.add(ICE2);
 const BUTTER = new THREE.Group(); BUTTER.position.set(0, -1.32, 0); gran.aR.el.add(BUTTER); { const G = M('#f2b632', { roughness: 0.25, metalness: 0.3 }); BUTTER.add(at(rbox(0.5, 0.36, 0.36, G, 0.14), 0, 0, 0)); for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.34, 8), G); c.rotation.z = s * PI / 2; c.position.x = s * 0.4; BUTTER.add(c); } }
 const FROD = new THREE.Group(); FROD.position.set(0, -0.9, 0.1); FROD.rotation.x = -1.15; dash.aR.el.add(FROD); FROD.add(at(rbox(0.1, 5.4, 0.1, '#6b4423', 0.04), 0, -2.4, 0), at(rbox(0.3, 0.4, 0.3, '#2b2d42', 0.08), 0, -0.4, 0.2));
@@ -148,10 +147,10 @@ MOODS.inday = { ...MOODS.day, hs: '#ffeed8', hi: 2.15, ex: 1.04 }; CLOUDCOL.inda
 MOODS.kn = { sky: skyTex([[0, '#050a1f'], [1, '#16264f']]), fog: '#0b1326', far: 300, hs: '#8fa4e6', hg: '#232c48', hi: 1.55, sc: '#9db8ff', si: 0.95, win: '#ffcf70', wi: 1.6, li: 2.2, ex: 1.1 }; CLOUDCOL.kn = CLOUDCOL.night;
 MOODS.kdusk = { ...MOODS.dusk, hi: 1.7, hs: '#ffd9c0' }; CLOUDCOL.kdusk = CLOUDCOL.dusk;
 MOODS.fridge = { sky: skyTex([[0, '#0a1020'], [1, '#16264f']]), fog: '#16264f', far: 300, hs: '#e8f4ff', hg: '#8fa4c8', hi: 1.5, sc: '#ffffff', si: 1.0, win: '#ffcf70', wi: 1, li: 1, ex: 1.05 }; CLOUDCOL.fridge = CLOUDCOL.night;
+const FHOOK = new THREE.Group(); scene.add(FHOOK); { const h = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.045, 8, 16, 4.2), M('#d9a441', { metalness: 0.8, roughness: 0.3 })); h.rotation.z = -2.6; h.position.y = -0.2; h.castShadow = false; FHOOK.add(h); const sk = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), M('#e03131', { roughness: 0.4 })); sk.position.y = 0.16; FHOOK.add(sk); }
 const DYNP = [FRD, JLID, ...PADS, ...BEDS, BFLAP, ...SHUT, SSH, ENV, ...PLATES, ...SLIT, ...CURT];
-const NOCOL = [JELLY, ...segs, PICKLE, ...EGGS, BROC, MILK, DISCO, DONUT];
+const NOCOL = [JELLY, FHOOK, ...segs, PICKLE, ...EGGS, BROC, MILK, DISCO, DONUT];
 const BUTTER2 = BUTTER.clone(); BUTTER2.position.set(-0.55, 0.3, 0.15); BUTTER2.rotation.y = 0.5; BAG.add(BUTTER2);
-for (const c of [milo, mom]) { const f = new THREE.Group(); f.position.set(0, -1.05, 0.12); c.aR.el.add(f); f.add(at(rbox(0.08, 1.0, 0.08, METAL, 0.03), 0, -0.5, 0.45, 0.25), at(rbox(0.26, 0.3, 0.06, METAL, 0.02), 0, -1.08, 0.6, 0.25)); FORKS[c.o.name] = f; }
 [mail, gran, milo, zara, dash, mom, mochi, painter].forEach(registerColliders);
 // bits that get in the way when lying down: Dash's backpack and cap brim, Milo's hood
 const BEDHIDE = [...dash.body.children.filter(m => m.isMesh && m.position.z < -0.7), ...dash.neck.children.filter(m => m.isMesh && m.position.z < -0.9), ...milo.body.children.filter(m => m.isMesh && m.position.z < -0.4 && m.position.y > 1.5)];
@@ -160,5 +159,5 @@ function lid(k) { const u = sm2(k); JLID.position.set(lerp(1.5, 0, sm2(k / 0.55)
 function sm2(k) { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); }
 function locked(on, clunk = 0) { LOCKED.visible = on; UNLOCKED.visible = !on; FR.position.x = FRX + clunk * 0.05; }
 function freset() { curtains(0); PADS.forEach(p => { p.visible = true; p.scale.setScalar(1); }); lid(1); FRD.rotation.y = 0; HANDLE.visible = true; STUBS.visible = false; locked(true); FRGLOW.material.color.set('#ffffff'); FRLEAK.visible = false; FRLIGHT.intensity = 0; KMOONL.intensity = 0; kwin(2); KCLOCK.userData.set(9, 0);
-  for (const o of [HANDLE2, STETH, STNECK, ICE, ICE2, BUTTER, FROD, PILLOW, DONUT, JELLY, ENV, BUTTER2, ...Object.values(FORKS), ...BEDS, ...PLATES, ...SLIT, ...segs]) o.visible = false; BUTTER2.visible = true; BEDHIDE.forEach(m => m.visible = true); BEDS.forEach(b => b.userData.bl.position.x = 0);
+  for (const o of [FHOOK, HANDLE2, STETH, STNECK, ICE, ICE2, BUTTER, FROD, PILLOW, DONUT, JELLY, ENV, BUTTER2, ...BEDS, ...PLATES, ...SLIT, ...segs]) o.visible = false; BUTTER2.visible = true; BEDHIDE.forEach(m => m.visible = true); BEDS.forEach(b => b.userData.bl.position.x = 0);
   BFLAP.rotation.x = 1.9; SHUT.forEach(s => s.scale.y = 1); SSH.scale.y = 1; PLIGHTS.forEach(l => l.intensity = 0); scene.userData.roomClock.rotation.z = -0.75 * TAU; DONUT.scale.set(1, 1, 1); DONUT.rotation.set(0, 0, 0); ENV.rotation.set(0, 0, 0); }

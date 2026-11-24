@@ -22,7 +22,7 @@ const kday = (k = 0) => { md(k > 0.6 ? 'kdusk' : 'inday'); kwin(k); locked(false
 const knight = () => { md('kn'); kwin(2); };
 const KCAM = [699.8, 5.4, 9.2, 700.3, 4.7, -4.7, 46];
 const sits = (c, side, f = 'smile') => { Fl(c, TBX + side * (CHX - 0.3), 2.88, TBZ, 0, -side * PI / 2, 0); sitP(c, 1.5); face(c, f); return c; };
-const eats = (c, t, ph = 0) => { FORKS[c.o.name].visible = true; const k = 0.5 + 0.5 * sin(t * 4 + ph); c.aR.sh.rotation.set(-1.25 - 0.45 * k, 0, 0.05); c.aR.el.rotation.x = -0.25 - 0.45 * k; c.aL.sh.rotation.set(-1.35, 0, -0.05); c.aL.el.rotation.x = -0.3; };
+const eats = (c, t, ph = 0) => { const k = 0.5 + 0.5 * sin(t * 4 + ph); c.aR.sh.rotation.set(-1.25 - 0.45 * k, 0, 0.05); c.aR.el.rotation.x = -0.25 - 0.45 * k; c.aL.sh.rotation.set(-1.35, 0, -0.05); c.aL.el.rotation.x = -0.3; };
 const tableCam = (t, d) => push([TBX + 0.6, 6.6, 16.2, TBX, 6.4, TBZ, 58], [TBX + 0.4, 6.4, 15, TBX, 6.4, TBZ, 58], t, d);
 const dinner = (t) => { PLATES.forEach(p => p.visible = true); };
 const BX = [397.0, 401.6];
@@ -34,7 +34,8 @@ const sleepover = (mf = 'blink', df = 'smile') => { md('kn'); curtains(1); inBed
 const HX0 = FRX + 2.3 - 4.1, AX0 = FRX + 2.3 - 1.45;
 const pulls = (t, k = 0, sh = 0) => { A(dash, HX0 - 1.5, -2.1, PI, 0); face(dash, k > 0.5 ? 'shock' : 'smile'); dash.aL.sh.rotation.set(-1.57, 0, 0); dash.aR.sh.rotation.set(0.5 * k, 0, 0.25); dash.aR.el.rotation.x = -0.6 * k; dash.body.rotation.z = 0; dash.root.rotation.z = 0; dash.neck.rotation.x = -0.12 * k + sin(t * 40) * 0.02 * sh; dash.lR.sh.rotation.x = -0.35 * k; dash.lR.el.rotation.x = 0.5 * k; };
 const fridgeCam = (t, d, a = [703.8, 5.2, 3.6, 698.6, 4.4, -3.4, 46], b = [703.2, 5.1, 3, 698.6, 4.4, -3.4, 46]) => push(a, b, t, d);
-const listens = (t, f = 'flat') => { A(zara, 701.25, -2.36, PI, 0); face(zara, f); zara.aR.sh.rotation.set(-1.57, 0, 0); STETH.visible = true; STNECK.visible = true; wire(0, wp(zara.body, 0.3, 3.1, 0.56), wp(STETH, 0, 0.05, 0), 0.045); zara.neck.rotation.z = -0.12; };
+const tube = () => wire(0, wp(zara.body, 0, 1.2, 0.72), wp(STETH, 0, 0.05, 0), 0.045);      // from the junction on her chest to the disc in her hand: always below the chin
+const listens = (t, f = 'flat') => { A(zara, 701.25, -2.36, PI, 0); face(zara, f); zara.aR.sh.rotation.set(-1.57, 0, 0); STETH.visible = true; STNECK.visible = true; tube(); zara.neck.rotation.z = -0.12; };
 const beat = (t) => 0.5 + 0.5 * sin(t * 13.2);                         // the party's bass
 const leak = (t, k = 1) => { FRLEAK.visible = true; FRLEAK.material.color.copy(partyCol(t)); FRLEAK.material.opacity = k * (0.35 + 0.45 * beat(t)); FRLIGHT.color.copy(partyCol(t)); FRLIGHT.intensity = k * (6 + 8 * beat(t)); };
 const crack = (t, k) => { FRD.rotation.y = 0.42 * k; FRGLOW.material.color.copy(partyCol(t)).lerp(new THREE.Color('#ffffff'), 0.45); FRLIGHT.color.copy(partyCol(t)); FRLIGHT.intensity = k * (40 + 22 * beat(t)); FRLEAK.visible = true; FRLEAK.material.color.copy(partyCol(t)); FRLEAK.material.opacity = 0.5 + 0.4 * k; };
@@ -49,6 +50,7 @@ const RY0 = 12.2;
 const fishing = (t, df = 'smile') => { A(dash, 5.8, -23.9, PI / 2, RY0); face(dash, df); FROD.visible = true; dash.aR.sh.rotation.set(-1.5, 0, 0); dash.aL.sh.rotation.set(-0.9, 0, -0.1); A(milo, 3.4, -28.2, PI / 2 - 0.3, RY0); A(zara, 2.6, -20.9, PI / 2 + 0.2, RY0); face(milo, 'smile'); face(zara, 'smile'); const tip = wp(FROD, 0, -5.05, 0); return tip; };
 const roofCam = (t, d, a = [5, 16.4, -11, 7.6, 15.2, -25.4, 50], b = [5.6, 16, -12.2, 7.6, 15.2, -25.4, 50]) => { shadowHalf = 40; push(a, b, t, d); };
 const ventTop = () => new THREE.Vector3(VENT.x, VENT.y + 1.55, VENT.z);
+const lineTo = (tip, end) => { wire(1, tip, end, 0.03); FHOOK.visible = true; FHOOK.position.copy(end); };   // a loose line always ends in its hook
 // Grandma's chair
 function granSleeps(t, awake = false) { Fl(gran, 389.6, 2.88, 2.42, 0, 0, 0); sitP(gran, 1.5); gran.aR.sh.rotation.set(-0.5, 0, 0.1); gran.aL.sh.rotation.set(-0.5, 0, -0.1); gran.aR.el.rotation.x = gran.aL.el.rotation.x = -0.9;
   if (!awake) { gran.neck.rotation.set(0.25, 0, 0.3 + sin(t * 1.6) * 0.03); gran.body.position.y = 2 + sin(t * 1.6) * 0.04; setFace(gran, 'grannysleep'); } else { face(gran, 'smile'); gran.aR.sh.rotation.set(-2.2, 0, 0.25); gran.aR.el.rotation.x = -0.4; BUTTER.visible = true; BUTTER2.visible = false; } }
@@ -96,7 +98,7 @@ S(10, (t, d, wt) => { knight(); const tc = wt('came') - 0.05, off = t > tc; if (
 S(10, (t, d) => { knight(); HANDLE.visible = false; STUBS.visible = true; LOCKED.visible = (t * 3 % 1) < 0.6; push([700.2, 6.4, 5.4, 700.5, 6.6, -4.7, 44], [700.3, 7.2, 2.4, 700.5, 7.8, -4.7, 42], t, d); }, 'did');
 // 11 Plan two. Zara came over with my mom's stethoscope.
 const noHandle = () => { HANDLE.visible = false; STUBS.visible = true; };
-S(11, (t, d) => { knight(); noHandle(); A(zara, 699.6, 2.4, 0.15, 0); face(zara, 'happy'); STNECK.visible = true; STETH.visible = true; zara.aR.sh.rotation.set(-2.6, 0, 0.3); wire(0, wp(zara.body, 0.3, 3.1, 0.56), wp(STETH, 0, 0.05, 0), 0.045); zara.air = Math.abs(sin(t * 8)) * 0.15; cu(zara, t, d, { dist: 9, fov: 42, yaw: 0.2, ty: 0.4 }); });
+S(11, (t, d) => { knight(); noHandle(); A(zara, 699.6, 2.4, 0.15, 0); face(zara, 'happy'); STNECK.visible = true; STETH.visible = true; zara.aR.sh.rotation.set(-1.1 + sin(t * 6) * 0.06, 0, 0.1); zara.aR.el.rotation.x = -0.7; tube(); zara.air = Math.abs(sin(t * 8)) * 0.15; cu(zara, t, d, { dist: 9.8, fov: 42, yaw: 0.2, ty: 0.1, tx: 0.7 }); });
 // 12 Left four. Right nine. Left... Milo, it's a fridge. It doesn't have a combination.
 S(12, (t, d) => { knight(); noHandle(); listens(t, 'flat'); zara.aL.sh.rotation.set(-1.45, 0, -0.5); zara.aL.el.rotation.z = sin(t * 5) * 0.5; fridgeCam(t, d, [696.2, 5.2, 4.4, 700.4, 4.5, -4, 46], [696.8, 5.1, 3.6, 700.4, 4.5, -4, 46]); });
 S(12, (t, d) => { knight(); noHandle(); A(zara, 701.25, -2.36, 0.3, 0); face(zara, 'flat'); STNECK.visible = true; cu(zara, t, d, { dist: 6.8, yaw: -0.1 }); }, 'Milo');
@@ -114,7 +116,7 @@ S(16, (t, d) => { knight(); noHandle(); crunch(t, true); dash.aR.sh.rotation.set
 // 17 Plan four. The bakery. There's a vent on the roof. And Dash had a fishing rod.
 S(17, (t, d) => { md('night'); town(1); shadowHalf = 50; push([12, 3, 2, 7, 9, -20, 56], [11, 3.4, -1, 7, 10, -20, 56], t, d); });
 S(17, (t, d) => { md('night'); town(1); push([6.6, 14.6, -19.4, VENT.x, 13.4, VENT.z, 40], [7.2, 14.4, -20.6, VENT.x, 13.4, VENT.z, 40], t, d); }, "There's");
-S(17, (t, d) => { md('night'); town(1); const tip = fishing(t, 'happy'); wire(1, tip, new THREE.Vector3(tip.x + 0.2, tip.y - 2.6, tip.z), 0.025); roofCam(t, d, [2.6, 15.2, -14.6, 6.4, 16.4, -24.4, 54], [3.2, 15, -15.6, 6.4, 16.4, -24.4, 54]); }, 'And');
+S(17, (t, d) => { md('night'); town(1); const tip = fishing(t, 'happy'); lineTo(tip, new THREE.Vector3(tip.x + 0.2 + sin(t * 2.2) * 0.25, tip.y - 2.6, tip.z)); roofCam(t, d, [2.8, 15.2, -14.2, 7.6, 16.6, -24.4, 56], [3.4, 15, -15.2, 7.6, 16.6, -24.4, 56]); }, 'And');
 // 18 He hooked a jelly donut on the very first try. He reeled it all the way up.
 S(18, (t, d) => { md('night'); town(1); const tip = fishing(t, 'happy'); const tw = pulse(t, 0.7, 0.5) * sin(t * 40) * 0.12; wire(1, tip, new THREE.Vector3(VENT.x + tw, VENT.y + 1.5, VENT.z), 0.025); for (const c of [milo, zara]) face(c, t > 0.8 ? 'happy' : 'smile'); roofCam(t, d); });
 S(18, (t, d) => { md('night'); town(1); const tip = fishing(t, 'happy'); dash.aL.el.rotation.z = sin(t * 14) * 0.4; wire(1, tip, ventTop(), 0.025); const k = sm((t - (d - 0.5)) / 0.3); if (k > 0) { put(DONUT, VENT.x, VENT.y + 1.62, VENT.z, 0.4, 1); DONUT.scale.set(0.7 + 0.5 * k, 0.6, 0.7 + 0.5 * k); } push([VENT.x - 2.4, 15, VENT.z + 5.4, VENT.x, 13.9, VENT.z, 40], [VENT.x - 2, 14.8, VENT.z + 4.6, VENT.x, 13.9, VENT.z, 40], t, d); }, 'He', 1);
@@ -122,7 +124,7 @@ S(18, (t, d) => { md('night'); town(1); const tip = fishing(t, 'happy'); dash.aL
 const stuck = (t, sq = 0) => { put(DONUT, VENT.x, VENT.y + 1.66, VENT.z, 0.4, 1); DONUT.scale.set(1.2 + 0.25 * sq, 0.6 - 0.25 * sq, 1.2 + 0.25 * sq); };
 S(19, (t, d) => { md('night'); town(1); const tip = fishing(t, 'shock'); dash.body.rotation.x = -0.12 + sin(t * 30) * 0.02; wire(1, tip, ventTop(), 0.025); stuck(t, 0.3 * Math.abs(sin(t * 9))); roofCam(t, d); });
 S(19, (t, d) => { md('night'); town(1); const tip = fishing(t, 'shock'); wire(1, tip, ventTop(), 0.025); stuck(t, sm(t / d)); push([VENT.x - 1.6, 14.6, VENT.z + 4, VENT.x, 13.8, VENT.z, 36], [VENT.x - 1.3, 14.4, VENT.z + 3.2, VENT.x, 13.8, VENT.z, 36], t, d); }, 'It', 1);
-S(19, (t, d) => { md('night'); town(1); const tip = fishing(t, 'shock'); for (const c of [milo, zara]) face(c, 'shock'); wire(1, tip, new THREE.Vector3(tip.x - 0.3, tip.y - 1.6 + sin(t * 5) * 0.2, tip.z), 0.025); jelly(t + 0.02); for (const c of [dash, milo, zara]) c.neck.rotation.x = -0.4; roofCam(t, d, [4.4, 14.4, -12.5, 7.4, 16.6, -25.4, 56], [4.4, 14.4, -12.5, 7.4, 15.4, -25.4, 56]); }, 'For');
+S(19, (t, d) => { md('night'); town(1); const tip = fishing(t, 'shock'); for (const c of [milo, zara]) face(c, 'shock'); lineTo(tip, new THREE.Vector3(tip.x - 0.3 + sin(t * 4) * 0.3, tip.y - 2.2 + sin(t * 5) * 0.2, tip.z)); jelly(t + 0.02); for (const c of [dash, milo, zara]) c.neck.rotation.x = -0.4; roofCam(t, d, [4.4, 14.4, -12.5, 7.4, 16.6, -25.4, 56], [4.4, 14.4, -12.5, 7.4, 15.4, -25.4, 56]); }, 'For');
 // 20 Plan five. Grandma. She keeps one butterscotch in her purse. It is older than me.
 S(20, (t, d) => { md('kn'); granSleeps(t); push([393.4, 5.4, 12.4, 389.8, 3.7, 2.2, 44], [392.8, 5.2, 11.2, 389.8, 3.7, 2.2, 44], t, d); });
 S(20, (t, d) => { md('kn', 0.3); granSleeps(t); push([BAGX + 1.6, 9.4, BAGZ - 5.2, BAGX - 0.2, 2, BAGZ, 40], [BAGX + 1.2, 9, BAGZ - 4.4, BAGX - 0.2, 2, BAGZ, 40], t, d); }, 'She');

@@ -5,7 +5,7 @@ const srv = http.createServer((q, r) => { const p = path.join(__dirname, decodeU
   r.writeHead(200, { 'Content-Type': { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' }[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 (async () => { await new Promise(r => srv.listen(0, '127.0.0.1', r)); const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 180, height: 320 } });
   pg.on('pageerror', e => console.log('[err]', e.message.slice(0, 300)));
-  await pg.goto('http://127.0.0.1:' + srv.address().port + '/index.html?w=180&h=320&shadow=256'); await pg.waitForFunction(() => window.__ready === true, null, { timeout: 90000 });
+  await pg.goto('http://127.0.0.1:' + srv.address().port + '/index.html?w=180&h=320&shadow=256'); await pg.waitForFunction(() => window.__ready === true, null, { timeout: 240000 });
   const res = await pg.evaluate((RATE) => { const by = {}; const n = Math.floor(window.DUR * RATE); const S = window.SHOTS;
     for (let i = 0; i < n; i++) { const t = i / RATE; let k = 0; while (k < S.length - 1 && S[k + 1] <= t) k++; for (const nm of window.faceIssuesAt(t)) { const key = 'shot ' + String(k).padStart(2, '0') + '  NO FACE: ' + nm; const e = by[key] ||= { depth: 9, at: t, n: 0 }; e.n++; } for (const c of window.collisionsAt(t)) { const key = 'shot ' + String(k).padStart(2, '0') + '  ' + c.pair; const e = by[key] ||= { depth: 0, at: t, n: 0 }; e.n++; if (c.depth > e.depth) { e.depth = c.depth; e.at = t; } } }
     return { by, n }; }, RATE);
