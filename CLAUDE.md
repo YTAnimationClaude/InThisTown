@@ -68,6 +68,7 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 
 ## Idea Board (owner's standing instruction, 2026-11-23)
 - This channel's episode ideas live on its Idea Board: [Idea Board In This Town](https://claude.ai/artifact/XPHg7v3okzHtiPhKtWRBxp). The owner keeps, stars or drops ideas there; sessions add ideas and make the kept ones.
+- **Opening lines are written like titles (owner's standing instruction, 2026-11-25):** the "In this town, …" line states the strange rule as one short, concrete, title-like claim. Why and how: `ideas/IDEA_BOARD.md`, "Opening lines".
 - For anything about ideas (adding or generating them, making the next episodes, updating where an idea stands), use the `idea-board` skill and `ideas/IDEA_BOARD.md`. New episodes come from kept ideas on the board, unless the owner asks for a specific story.
 - Only the owner keeps, stars, drops or restores ideas. Sessions never delete ideas, and keep each idea's status current as they work.
 - **Every idea is unambiguous and new:** each card carries a `summary` that explains the idea on its own (a title is never enough), and nothing already published comes back: check the board, the episodes already made and the channel's real YouTube upload list (`ideas/youtube_uploads.sh`) before adding ideas and again before making one.

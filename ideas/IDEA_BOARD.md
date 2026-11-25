@@ -12,7 +12,7 @@ One collection, `ideas`, one document per idea. The document id is the idea's **
 |---|---|---|
 | `title` | Claude | Working title, as it could appear on YouTube (never spoils the ending) |
 | `summary` | Claude | **Required.** 2-4 plain sentences that make the idea unambiguous on their own: the town's strange rule, who is in it (Milo, Mochi, Zara, Dash, Grandma…), what happens, and how it ends. The owner decides from the card alone, so a title is never enough. |
-| `hook` | Claude | The opening line, always "In this town, …" stating one strange rule |
+| `hook` | Claude | The opening line, always "In this town, …" stating one strange rule, written like a title (see "Opening lines" below) |
 | `reveal` | Claude | The ending or twist |
 | `why` | Claude | Why it can work: the pattern or comparable hit it follows |
 | `seconds` | Claude | Expected length (episodes run about 2 minutes) |
@@ -29,6 +29,14 @@ One collection, `ideas`, one document per idea. The document id is the idea's **
 - Only the owner moves an idea out of `new`, and only the owner drops or restores ideas. Claude never keeps, stars or drops an idea itself.
 - Claude sets `new` (when adding) and `in_production`, `draft`, `published`. If the owner rejects a draft or the video cannot be made, write `note` and ask the owner; do not delete the idea.
 - Never delete documents: the board is the record of what was considered.
+
+## Opening lines: write them like titles (owner's standing instruction, 2026-11-25)
+The owner found that titles on the Idea Boards work better as openings than the hooks did: a good title states the whole promise in one short, concrete, surprising claim, so the viewer knows at once what they will get. For In This Town the opening line is always "In this town, ..." stating one strange rule; write that rule the way a title would:
+1. **The rule is a concrete claim**, not a vague mood: "In this town, nobody is allowed to stand up," not "In this town, things are different."
+2. **The strangest part comes first and plainly**, with the number or detail that makes it land.
+3. **Short and sayable:** about 8 to 15 words, easy to say aloud.
+4. **Often the title, said aloud after "In this town,", is the best opening line**; the opening line may say more than the title, never less.
+5. **Never the ending.** The twist stays for the end.
 
 ## Rules for every session
 - **Writes need the version.** Read an idea (`get`, `list` or `query`) and pass its `version` as `if_version` on every `update`. Creating a new idea needs none. Write up to 50 ideas per `batch`.
