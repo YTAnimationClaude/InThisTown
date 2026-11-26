@@ -90,7 +90,7 @@ S(14, (t, d) => { hm('home'); walkHall(t, OX - 15, OX - 21, d * 1.1, 4.4, 'flat'
 S(14, (t, d) => { hm('home'); A(milo, OX - 22.4, 4.4, -0.45, 0); face(milo, 'flat'); milo.neck.rotation.x = -0.1; hpush([-26.8, 5.4, 2.8, -23.9, 4.4, 7.0, 44], [-26.4, 5.3, 3.2, -23.9, 4.4, 7.0, 44], t, d); }, 'key', 1);
 S(14, (t, d) => { hm('home'); A(milo, OX + 9.3, -2.3, PI / 2, 0); face(milo, 'sad'); milo.neck.rotation.x = 0.45; hpush([10.2, 7.4, -0.2, 11.6, 3.8, -2.25, 44], [10.6, 7.0, -0.6, 11.6, 3.8, -2.25, 44], t, d); }, 'sewing');
 // 15 It was in the junk drawer, taped under the pizza menu, with a little tag in Mom's handwriting.
-S(15, (t, d) => { hm('home'); drawerOut(ramp(t, 0.15, 0.7)); A(milo, OX + 7.5, -4, PI / 2, 0); face(milo, 'flat'); const k = ramp(t, 0.0, 0.4); milo.aR.sh.rotation.set(-1.34 * k, 0, 0); milo.aL.sh.rotation.set(-1.34 * k, 0, 0);
+S(15, (t, d) => { hm('home'); drawerOut(ramp(t, 0.15, 0.7)); A(milo, OX + 7.7, -4, PI / 2, 0); face(milo, 'flat'); const k = ramp(t, 0.0, 0.4); milo.aR.sh.rotation.set(-1.34 * k, 0, 0); milo.aL.sh.rotation.set(-1.34 * k, 0, 0);
   hpush([7.6, 6.2, 3.6, 9.6, 2.8, -4.4, 48], [7.8, 6.0, 3.2, 9.6, 2.8, -4.4, 48], t, d); });
 const drawerTop = (t, d, lift, a = [7.9, 6.6, -4.0, 9.85, 2.2, -4.0, 40], b = [8.3, 6.0, -4.0, 9.85, 2.2, -4.0, 40]) => { drawerOut(1); RA.menu.rotation.z = lift; hpush(a, b, t, d); };
 S(15, (t, d) => { hm('home'); drawerTop(t, d, 2.2 * ramp(t, 0.3, 0.6)); }, 'taped');
@@ -157,7 +157,7 @@ S(33, (t, d) => { hm('halldark'); keyTurn(1); const k = 1 - ramp(t, 0.05, 0.3); 
 S(33, (t, d) => { hm('halldark'); reachKey(1); keyTurn(1 - ramp(t, 0.1, 0.35)); hcam([-31.7, 4.1, 2.8, -33.05, 3.45, 5.6, 30]); }, 'locked');
 S(33, (t, d, wt) => { hm('dinner'); RA.tape[1].visible = t > wt('twice') - 0.1; drawerTop(t, d, 2.2 * (1 - ramp(t, wt('twice') + 0.35, 0.5)), [8.4, 5.0, -4.0, 9.85, 2.2, -4.0, 38], [8.6, 4.8, -4.0, 9.85, 2.2, -4.0, 38]); }, 'put');
 // 34 Then I went back to my own table, and I sat down, and I ate.
-S(34, (t, d) => { hm('dinner'); family(RA, t); RA.chairs.milo.position.z = SEATS.milo[1] + 2.3; const k = Math.min(1, t / d); A(milo, OX - 12 + 13 * k, 4.0 - 0.85 * k, PI / 2 + 0.3, 0); walkP(milo, t, 5, 0.32); face(milo, 'flat'); hpush([9.8, 7.0, 9.4, -4, 3.6, 2.2, 50], [9.4, 7.0, 9.0, -4, 3.6, 2.2, 50], t, d); });
+S(34, (t, d) => { hm('dinner'); family(RA, t); RA.chairs.milo.position.z = SEATS.milo[1] + 2.3; const k = Math.min(1, t / d); A(milo, OX - 12 + 11.9 * k, 4.0 - 0.85 * k, PI / 2 + 0.3, 0); walkP(milo, t, 5, 0.32 * Math.min(1, (1 - k) * 5)); face(milo, 'flat'); hpush([9.8, 7.0, 9.4, -4, 3.6, 2.2, 50], [9.4, 7.0, 9.0, -4, 3.6, 2.2, 50], t, d); });
 S(34, (t, d) => { hm('dinner'); family(RA, t); miloRise(1 - ramp(t, 0.05, 0.7)); hpush([7.2, 6.4, 9.6, 1.0, 3.2, 1.2, 48], [7.0, 6.2, 9.0, 1.0, 3.2, 1.2, 48], t, d); }, 'sat');
 S(34, (t, d) => { hm('dinner'); family(RA, t, { milo: true, milof: 'flat' }); hcu(milo, t, d, { dist: 7.4, yaw: -0.5, ty: -0.3, push: 0.3 }); }, 'ate');
 // 35 Milo? Who were you talking to?
