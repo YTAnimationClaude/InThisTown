@@ -27,10 +27,10 @@ const PKIDS = [['ZARA', '#8a3fd1', '#6b3f22', SKIN[1]], ['DASH', '#e03131', '#1b
 function rule(n = 0) { if (RKEY === n) return; RKEY = n; const g = RCV.getContext('2d'), W2 = 512, H2 = 704; g.fillStyle = '#fffdf2'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#2a74f0'; g.fillRect(0, 0, W2, 112);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 64px Cap, sans-serif'; g.fillStyle = '#fffdf2'; g.fillText('CLASS PHOTO', W2 / 2, 60);
   const gr = g.createLinearGradient(0, 130, 0, 690); gr.addColorStop(0, '#bfe3fb'); gr.addColorStop(1, '#e9f4ff'); g.fillStyle = gr; g.fillRect(24, 132, W2 - 48, H2 - 156);
-  PKIDS.forEach(([nm, shirt, hair, skin], i) => { if (n === 1 && nm === 'MILO') return; const cx = 136 + (i % 2) * 240, cy = 236 + Math.floor(i / 2) * 178;
-    g.fillStyle = shirt; g.fillRect(cx - 58, cy + 34, 116, 62); g.fillStyle = skin; g.fillRect(cx - 40, cy - 40, 80, 76); g.fillStyle = hair; g.fillRect(cx - 44, cy - 52, 88, 24);
+  PKIDS.forEach(([nm, shirt, hair, skin], i) => { if (n === 1 && nm === 'MILO') return; const cx = 136 + (i % 2) * 240, cy = 186 + Math.floor(i / 2) * 178;
+    g.fillStyle = shirt; g.fillRect(cx - 58, cy + 34, 116, 50); g.fillStyle = skin; g.fillRect(cx - 40, cy - 40, 80, 76); g.fillStyle = hair; g.fillRect(cx - 44, cy - 52, 88, 24);
     g.fillStyle = '#1b1b22'; g.fillRect(cx - 20, cy - 8, 10, 14); g.fillRect(cx + 10, cy - 8, 10, 14); g.lineWidth = 5; g.strokeStyle = '#1b1b22'; g.beginPath(); g.arc(cx, cy + 12, 14, 0.15 * PI, 0.85 * PI); g.stroke();
-    g.font = '900 34px Cap, sans-serif'; g.fillStyle = '#1b1b22'; g.fillText(nm, cx, cy + 120 - 8); });
+    g.font = '900 30px Cap, sans-serif'; g.fillStyle = '#1b1b22'; g.fillText(nm, cx, cy + 106); });
   RTEX.needsUpdate = true; }
 // rear wall: door, locked bookshelf, posters
 nos(box(41.2, 17, 0.6, CREAM, 620, 8.5, -20.3, WR)); nos(box(40, 3, 0.2, SAGE, 620, 1.5, -19.95, WR));

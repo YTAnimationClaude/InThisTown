@@ -141,8 +141,8 @@ S(26, (t, d) => { lunch(t); cu(dash, t, d, { dist: 8, yaw: 0.3, ty: -0.5, push: 
 S(26, (t, d) => { lunch(t); face(milo, t > d * 0.5 ? 'flat' : 'smile'); milo.body.rotation.x = 0; milo.neck.rotation.x = 0; cu(milo, t, d, { yaw: -0.2, push: 0.5 }); }, 'It', 1);
 // 27 Dash even saved me a seat. Then he put his bag on it.
 const onBench = () => { const c = sitOn(dash, BENCHP[0] - 1.3, BENCHP[1] + 0.75, 0, 1.625); face(c, 'smile'); return c; };
-S(27, (t, d) => { yard(); onBench(); dash.aL.sh.rotation.set(-0.2, 0, -0.9); A(milo, 122 - t * 1.4, -12.4 + t * 0.2, -1.2, YRD); walkP(milo, t, 5, 0.3); face(milo, 'happy'); push([116.4, 6.0, -1.6, 117.6, 2.6, -16.6, 50], [116.6, 5.8, -2.6, 117.6, 2.6, -16.6, 50], t, d); });
-S(27, (t, d) => { yard(); onBench(); A(milo, 120.6, -15.0, -1.25, YRD); face(milo, 'flat'); const k = ramp(t, 0.15, 0.5); dash.aL.sh.rotation.set(-0.7 + 0.3 * k, 0, -0.5); BAG.visible = true; BAG.position.set(BENCHP[0] + 1.45, 1.625 + 1.6 * (1 - k), BENCHP[1] + 0.1); push([117.6, 5.0, -3.6, 117.6, 2.6, -16.2, 50], [117.6, 4.9, -4.4, 117.6, 2.6, -16.2, 50], t, d); }, 'Then');
+S(27, (t, d) => { yard(); onBench(); dash.aL.sh.rotation.set(-0.2, 0, -0.9); A(milo, 122 - t * 1.4, -12.4 + t * 0.2, -1.2, YRD); walkP(milo, t, 5, 0.3); face(milo, 'happy'); push([116.4, 6.0, -1.6, 117.6, 2.6, -16.6, 58], [116.6, 5.8, -2.6, 117.6, 2.6, -16.6, 58], t, d); });
+S(27, (t, d) => { yard(); onBench(); A(milo, 120.6, -15.0, -1.25, YRD); face(milo, 'flat'); const k = ramp(t, 0.15, 0.5); dash.aL.sh.rotation.set(-0.7 + 0.3 * k, 0, -0.5); BAG.visible = true; BAG.position.set(BENCHP[0] + 1.45, 1.625 + 1.6 * (1 - k), BENCHP[1] + 0.1); push([117.9, 5.0, -3.4, 117.9, 2.6, -16.2, 60], [117.9, 4.9, -4.0, 117.9, 2.6, -16.2, 60], t, d); }, 'Then');
 // 28 Sorry. I thought nobody was there.
 S(28, (t, d) => { yard(); onBench(); dash.neck.rotation.y = -0.15; dash.neck.rotation.x = -0.1; BAG.visible = true; BAG.position.set(BENCHP[0] + 1.45, 1.625, BENCHP[1] + 0.1); A(milo, 120.6, -15.0, -1.25, YRD); face(milo, 'sad'); cu(dash, t, d, { yaw: -0.05, dist: 7.6, push: 0.4 }); });
 // 29 That night, Mom set the table for three. She counted us twice, and still got three.
@@ -183,7 +183,7 @@ S(39, (t, d) => { cls(); day(2); turned(); atBack('flat'); deskPencil(OPEN, 'mil
 // 40 Only Mochi looks the right way. Right at me.
 S(40, (t, d) => { cls(); day(2); turned(); atBack('flat'); const [mx, mz] = STAND.mochi, a0 = Math.atan2(OLD[0] - mx, OLD[1] - mz), a1 = Math.atan2(SEATS.nell[0] - mx, SEATS.nell[1] - mz); mochi.root.rotation.y = lerp(a0, a1, ramp(t, 0.1, 0.6)); face(mochi, 'cat'); const w = ramp(t, 0.6, 0.3); mochi.aR.sh.rotation.set(-2.3 * w, 0, 0.25 * w + sin(t * 7) * 0.2 * w); mochi.aR.el.rotation.set(-0.2 * w, 0, 0);
   const h = headP(mochi); push([619.6, h.y + 0.3, -4.9, h.x, h.y - 0.3, h.z, 38], [619.5, h.y + 0.2, -4.3, h.x, h.y - 0.3, h.z, 36], t, d); });
-S(40, (t, d) => { cls(); day(2); turned(); atBack('smile'); deskPencil(NPEN, 'nell'); backCu(t, d, { dist: 6.6, yaw: 0.05, push: 1.1, fov: 34 }); }, 'Right', 1);
+S(40, (t, d) => { cls(); day(2); turned(); atBack('smile'); deskPencil(NPEN, 'nell'); backCu(t, d, { dist: 5.0, yaw: 0.05, push: 0.4, fov: 38 }); }, 'Right', 1);
 
 shots.sort((a, b) => a.t - b.t); shots[0].t = 0;
 
