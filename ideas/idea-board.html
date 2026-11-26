@@ -102,12 +102,12 @@ a { color: var(--accent) }
 <script>
 const BOARD = { channel: "In This Town", repo: "YTAnimationClaude/InThisTown", url: "https://claude.ai/artifact/XPHg7v3okzHtiPhKtWRBxp",
   labels: { summary: "The story", hook: "Opening line (In this town, …)", reveal: "Ending / twist", why: "Why it can work", stage1: "Script and stills" } /*LABELS*/,
-  auto: { threshold: 5, cap: 18, working: 10, refillAt: 50, refillAdd: 50 } /*AUTO*/ };
+  auto: { threshold: 5, cap: 18, working: 10, refillAt: 50, refillAdd: 50, skipVoice: true } /*AUTO*/ };
 const PIPE = ["in_production", "voicing", "revising", "publishing"];
 const STATUSES = BOARD.auto ? [
   ["new", "To review"], ["kept", "Kept"], ["pipeline", "In production"], ["voice_review", "Approve voice"],
   ["final_review", "Final check"], ["published", "Published"], ["dropped", "Dropped"], ["all", "All"]
-] : [
+].filter(([k]) => !(BOARD.auto.skipVoice && k === "voice_review")) : [
   ["new", "To review"], ["kept", "Kept"], ["in_production", "In production"],
   ["draft", "Drafts"], ["published", "Published"], ["dropped", "Dropped"], ["all", "All"]
 ];
