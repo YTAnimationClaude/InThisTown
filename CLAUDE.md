@@ -5,6 +5,7 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 ## Working with the owner
 
 - Subagents run on Opus 5.5 at high effort only. The main agent orchestrates.
+- **Episode-making sessions run on Opus 5.5 at high effort (owner's standing instruction, 2026-11-25).** Every session that builds, revises, voices or publishes an episode, including the automatic Idea Board workers (`ideas/AUTOMATION.md`), runs on Opus 5.5 high.
 - For a new video: propose plots, then write the script. The owner usually says "go" to skip script approval; otherwise wait for it.
 - Feedback arrives as timestamps ("0:42 the marble is glitchy"). Fix each one, verify it in frames pulled from the finished file, and say plainly which fixes could not be confirmed from stills (flicker, sound).
 - Send finished videos as download attachments, not inline players (the owner is on a phone).
@@ -25,6 +26,12 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 - Word timings come from faster-whisper `large-v3` aligned to the script; shots cut on those timings.
 - `WT(i, word, nth)` matches the nth occurrence in the line. Check for earlier occurrences ("it's", "he", "the") or the shot and its sound will fire early.
 
+## Voice credits (owner's standing instruction, 2026-11-26)
+- **The first review is the script and still frames, without a voice.** The automatic `build` job writes the story, builds the scene on a provisional timeline estimated from the script (`tools/episode.py draft`), checks it and shows the owner the script and a still of every shot. No ElevenLabs call happens before the owner approves.
+- **Approve voice on the Idea Board:** the owner's **Approve voice** tap on an idea is the consent for exactly **one** ElevenLabs generation of that episode's voices (`make_voice.py`, with this channel's voices and settings), followed by the audio mix and the full render (`ideas/AUTOMATION.md`, job `voice`). There is no daily credit limit. After a revision that changed spoken words, the next Approve voice pays for the changed lines only (`tools/episode.py voice-plan`).
+- One generation means one: if a generated line is garbled or wrongly stressed, the worker reports it and the owner decides with a new Approve voice. Subagents never call ElevenLabs, and in the automatic pipeline nothing else does.
+- Generated voice lines are kept on the episode branch (`audio/raw_*.mp3`, force-added) and reused for every later rebuild; `make_voice.py` only requests lines that have no audio, so outside the `voice` job it runs only when `tools/episode.py voice-plan` says 0 lines need a generation.
+
 ## Visual rules (each one came from a rejected render)
 
 - **No interpenetration, ever.** Run `node check.js 15` until it prints OK before every render. It also reports characters with no face.
@@ -41,6 +48,7 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 
 ## Build steps (per video folder)
 
+0. Before any voice exists: `python3 ../tools/episode.py draft .` → a provisional `timeline.json` estimated from the script in `make_voice.py`, so steps 2 to 4 (and the thumbnail) run without the voice. `make_voice.py` replaces it with the real timings.
 1. `python3 make_voice.py` → `timeline.json`, `audio/voice.wav`
 2. `python3 build.py` → `scene.js` (generated, not committed)
 3. `node check.js 15` → must print OK
@@ -53,13 +61,16 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 ## Repository
 
 - Commit code only. Rendered videos, audio, review stills and `scene*.js` are ignored; videos exceed GitHub's file limit.
+- Exceptions for the automatic pipeline (`ideas/AUTOMATION.md`): the generated voice lines (`audio/raw_*.mp3`, force-added) and their alignments are committed on the episode branch, so no later session pays for them again; the finished render is kept on the branch `render/<slug>` (`tools/render_store.sh`), never on main.
+- `render_all.sh` resumes from `chunks/`: delete `chunks/` before rendering a changed scene, or old chunks come back.
 - Never commit API keys.
 
 ## Publishing
 
 - Videos go out through `publish/` (setup and details: `publish/README.md`), the same hub as the owner's other channel repositories. It runs on GitHub Actions and posts to this channel's YouTube only unless Instagram or TikTok are added to a video's `post.json`.
 - For each finished video write `videos/<slug>/post.json` with `"approved": false`: YouTube title, description, tags, `category_id` "1" (Film & Animation), `made_for_kids`, `synthetic_media`, optional `thumbnail`, and `publish_at` in Central European time. A `publish_at` in the past publishes at once. Then run `python3 publish/publish.py check`.
-- **Publish only after the owner says yes in chat for that specific video.** Then run `publish/stage_media.sh <slug> <final.mp4>`, set `"approved": true`, commit and push to main. Never approve a video on your own.
+- **Publish only after the owner says yes in chat for that specific video** (in the automatic pipeline, the owner's **Approve & publish** tap on the Idea Board is that yes for that episode: `ideas/AUTOMATION.md`, job `publish`). Then run `publish/stage_media.sh <slug> <final.mp4>`, set `"approved": true`, commit and push to main. Never approve a video on your own.
+- **Posting slots (owner's standing instruction, 2026-11-26):** every episode goes out at the **next free slot** among **03:00, 11:00 and 19:00 Central European time** (Europe/Berlin clock; New York is 6 hours behind, so 21:00, 05:00 and 13:00 there). A slot is free when no video of this channel is already published or scheduled at it (`ideas/youtube_uploads.sh` lists both) and no other session has reserved it on the board. The next free slot may be days away; that is fine. Automatic publishing reserves the slot on the board (`ideas/AUTOMATION.md`, job `publish`).
 - `stage_media.sh` refuses files over 95 MB and full renders are about 100–125 MB, so re-encode a copy first (for example `ffmpeg -i in.mp4 -c:v libx264 -crf 21 -preset slow -c:a copy out.mp4`) and check the size.
 - Thumbnails next to `post.json` must be under 2 MB (the rendered PNGs are larger; convert to JPEG).
 - `publish/config.json` holds this channel's YouTube `channel_id` (`UCZvgsUEIG2ivHGGPNx05NSA`, "In This Town", confirmed by the workflow's `verify` mode on 2026-11-22); the script refuses to post to any other channel.
@@ -70,5 +81,23 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 - This channel's episode ideas live on its Idea Board: [Idea Board In This Town](https://claude.ai/artifact/XPHg7v3okzHtiPhKtWRBxp). The owner keeps, stars or drops ideas there; sessions add ideas and make the kept ones.
 - **Opening lines are written like titles (owner's standing instruction, 2026-11-25):** the "In this town, …" line states the strange rule as one short, concrete, title-like claim. Why and how: `ideas/IDEA_BOARD.md`, "Opening lines".
 - For anything about ideas (adding or generating them, making the next episodes, updating where an idea stands), use the `idea-board` skill and `ideas/IDEA_BOARD.md`. New episodes come from kept ideas on the board, unless the owner asks for a specific story.
+- **Production on this channel is automatic (owner's decision, 2026-11-26, the same system as History):** when 5 kept ideas wait, the board queues the job and the standing "Idea Board dispatcher" session (Haiku, checks every 30 minutes, hourly from 02:00 to 12:00 CET) starts one fresh Opus 5.5 high session per job (build, revise, voice, publish) with this repository. At most 18 episodes are in the pipeline until published, counting those waiting for review, and at most 10 are made at once; a check every 4 hours starts what is stuck or waiting. The owner first reviews the **script and still frames** (no voice yet) and taps **Approve voice**, which pays for one ElevenLabs generation and the full render; then reviews the finished episode (**Approve & publish**), and can request changes at either step. A feedback learner (job `learn`) reads all the owner's feedback after every 5 new notes, or within a day, and makes sure every point is a rule (in this file or the shared code), committed to main and logged in `ideas/FEEDBACK_LOG.md`. When 50 or fewer ideas wait in To review, the board starts a session (job `refill`, Opus 5.5 high with subagents) that adds 50 new story ideas, never repeating the board (dropped ideas included), the episodes already made or the channel. The full instructions are `ideas/AUTOMATION.md`; the board's page is `ideas/idea-board.html`.
 - Only the owner keeps, stars, drops or restores ideas. Sessions never delete ideas, and keep each idea's status current as they work.
 - **Every idea is unambiguous and new:** each card carries a `summary` that explains the idea on its own (a title is never enough), and nothing already published comes back: check the board, the episodes already made and the channel's real YouTube upload list (`ideas/youtube_uploads.sh`) before adding ideas and again before making one.
+
+## Owner feedback is always implemented (owner's standing instruction, 2026-11-26, as on History)
+- **Every piece of feedback the owner gives is implemented in future jobs**, not only in the episode it was about. That covers "Request changes" on the Idea Board (at the script-and-stills review and at the final check), the owner's notes on idea cards (keep and drop reasons too) and anything said in a chat session.
+- The session that receives the feedback writes the lesson into the rules in the same session: a point about one episode becomes its general lesson ("0:42 the marble is glitchy" becomes "small props that roll must stay on their surface in every frame"). Where: a lesson that sharpens an existing rule goes into that rule ("Story rules", "Voice and pacing", "Visual rules" above); every other lesson (story, script, pacing, delivery, look, sound, titles, descriptions, pinned comments, thumbnails, which ideas to propose) into "Learned from the owner's feedback" below; a fix every later episode needs into the shared code on main (`character-preview/scene.js`, `town-video/world.js`, `tools/`, the machinery the build job copies). Sharpen an existing rule rather than adding a twin; newer feedback wins over an older rule.
+- Each lesson gets one line in `ideas/FEEDBACK_LOG.md` (date, episode, the owner's words, the lesson, where it was written), committed to `main`.
+- The automatic pipeline does this in every revise job and checks it daily (job `learn`, `ideas/AUTOMATION.md`). Every build reads this file's lessons first and checks the finished episode against each one.
+
+## Learned from the owner's feedback
+Lessons from the owner's feedback, one per line, newest last (see "Owner feedback is always implemented"; the full record is `ideas/FEEDBACK_LOG.md`). The rules above already hold many earlier lessons and still apply in full: **"Visual rules" (each one came from a rejected render)**, the pace in "Voice and pacing" (T = 1.0; T = 1.2 was rejected as too fast), the story rules, and the owner's practice in "Working with the owner".
+- **Opening lines are written like titles (2026-11-25):** the "In this town, …" line states the rule as one short, concrete claim. Full rule: `ideas/IDEA_BOARD.md`, "Opening lines".
+- **Held props are gripped (review fixes, 2026-11-24):** a prop a character holds sits in the closed fist (needles, nets, flashlights), ropes and strings touch the hands that hold them, nothing a character carries passes through their own head or body (the mailman's letters), and nothing sinks into the ground or the grass.
+- **Props read as what they are and keep clear of faces (review fixes, 2026-11-22 to 24):** a fishing line ends in a hook, a net and a flashlight are big and bright enough to read, a stethoscope tube stays below the chin; cut a prop (the forks) rather than show one that cannot be held convincingly.
+- **The town looks finished from every camera (review fixes, 2026-11-22 to 24):** sets built far away never show on the horizon (hide them from town shots), both sides of a street have houses or woods, roofs meet the walls and gables are closed, the view through every window is clean, large floors are tiled (one huge plane dropped out for a frame), and text on name plates and signs is sized to fit.
+- **Sound lands where the action is seen (review fixes, 2026-11-22):** a knock is heard when the knocking hand or the door on screen moves, and a sign the story turns on stays up long enough to read.
+- **The opening line's delivery (review fix, 2026-11-24):** the last word of the opening line ("Ever.") is stressed and level, not rising; check it in the generated take.
+- **Every character always sounds the same (2026-11-22):** the voices, pitch offsets and tempos in `make_voice.py` are shared by every episode (Mom is Sarah +1.5 semitones); copy them unchanged. Open point: Mister Pell is +1.0 semitones in five episodes and +1.5 in three (costume, steps, smart); use +1.0 until the owner decides.
+- **One shared rig (2026-11-22):** every episode builds on `character-preview/scene.js` through `build.py`'s patch points; never a rebuilt copy of the rig.

@@ -5,7 +5,7 @@ description: Work with the In This Town Idea Board (the page where the owner kee
 
 # Idea Board
 
-Read `ideas/IDEA_BOARD.md` first: it has this channel's board link, the fields and the status rules. Load the database tool with ToolSearch `select:ArtifactData`; every call takes the board's `url`.
+Read `ideas/IDEA_BOARD.md` first: it has this channel's board link, the fields and the status rules. Automatic production (the board's jobs `build`, `revise`, `voice`, `publish`, `learn`, `refill`, `check`) follows `ideas/AUTOMATION.md`. Load the database tool with ToolSearch `select:ArtifactData`; every call takes the board's `url`.
 
 ## Job 1: add ideas ("fill the board with N ideas")
 1. Read everything already there: `ArtifactData list` on `ideas` with `query.limit: 1000`, paging with `query.cursor` until there is no `next_cursor`. Also list the episodes already made (`*-video/` folders, `videos/`, `git ls-remote origin 'refs/heads/video/*'`), and run `ideas/youtube_uploads.sh` for every video actually on the channel. Note every slug and topic, whatever its status: no rule or story already published, made or on the board may come back, even under a different title.

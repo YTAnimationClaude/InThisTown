@@ -2,6 +2,8 @@
 
 **This channel's board:** [Idea Board In This Town](https://claude.ai/artifact/XPHg7v3okzHtiPhKtWRBxp) — `https://claude.ai/artifact/XPHg7v3okzHtiPhKtWRBxp`
 
+**Automatic production (2026-11-26):** kept ideas are made by automatic sessions, from the script-and-stills review to publishing; the statuses, fields and every job are in `ideas/AUTOMATION.md`.
+
 The Idea Board is a page where the owner reviews video ideas for this channel: one tap to **Keep**, **★ Priority** or **Drop**. Claude sessions fill it with ideas and produce the kept ones. The owner works on the page; sessions work on its database with the `ArtifactData` tool (load it with ToolSearch: `select:ArtifactData`). The `idea-board` skill (`.claude/skills/idea-board/`) walks through each job step by step.
 
 ## The data
@@ -25,7 +27,7 @@ One collection, `ideas`, one document per idea. The document id is the idea's **
 | `claimed_by`, `claimed_at`, `branch` | Claude | Which session is making it, since when, on which branch |
 | `draft_url`, `video_url` | Claude | Link to the draft for review; the published video |
 
-**Status flow:** `new` → owner: `kept` or `dropped` → Claude: `in_production` → `draft` → `published`.
+**Status flow:** `new` → owner: `kept` or `dropped` → Claude: `in_production` → `draft` → `published`. With automatic production the flow after `kept` is `in_production` → `voice_review` (script and stills) → `voicing` → `final_review` → `publishing` → `published` (`ideas/AUTOMATION.md`).
 - Only the owner moves an idea out of `new`, and only the owner drops or restores ideas. Claude never keeps, stars or drops an idea itself.
 - Claude sets `new` (when adding) and `in_production`, `draft`, `published`. If the owner rejects a draft or the video cannot be made, write `note` and ask the owner; do not delete the idea.
 - Never delete documents: the board is the record of what was considered.

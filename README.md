@@ -11,6 +11,8 @@ Source for the "In This Town" animated story videos: original ~2-minute vertical
 - `lost-video/` – "Lost and Found".
 - `branding/` – channel banner and profile picture.
 - `analysis-REPORT.md` – the original analysis of the reference channel.
+- `ideas/` – the Idea Board (`idea-board.html`, `IDEA_BOARD.md`) and the automatic production that makes episodes from it (`AUTOMATION.md`, `FEEDBACK_LOG.md`).
+- `tools/` – `episode.py` (a provisional timeline from the script before any voice, the script for the board, which voice lines still need a generation) and `render_store.sh` (keeps a finished render on `render/<slug>` between sessions).
 
 ## How a video is built
 
