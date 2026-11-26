@@ -11,3 +11,5 @@ Quick test: next time you wave at someone, watch your shadow. Does it move exact
 **Thumbnail:** thumbnail.jpg (Milo on the hill, his own shadow standing behind him against the moon; "MY SHADOW GOES OUT").
 
 **publish_at** above is only the next free slot at build time; the publish job sets the real one.
+
+**Voice:** one ElevenLabs generation on 2026-11-26 (build), 37 lines, 2211 characters (eleven_multilingual_v2).
