@@ -15,3 +15,6 @@ Milo's doorstep at midnight: three shoes, one empty place, two prints on the mat
 
 ## Voice
 Not generated yet (waiting for the owner's Approve voice on the Idea Board).
+
+## Voice
+Generated 2026-11-26 by the voice job: 40 of 40 lines, 2164 characters (eleven_multilingual_v2, about 1 credit per character), one generation. Real length 107.9 s.
