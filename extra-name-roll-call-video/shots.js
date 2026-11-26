@@ -37,7 +37,8 @@ const frontCam = (t, d, o = {}) => push([632.4, 9.8, 8.8, 619.6, 2.6, -6.2, o.fo
 const nellCam = (t, d) => push([620.4, 5.4, -9.9, 620, 1.7, -15.2, 46], [620.3, 5.0, -10.6, 620, 1.7, -15.2, 44], t, d);
 const pencilCam = (t, d, k = 'nell', dx = 0) => { const [x, z] = SEATS[k]; push([x + 5.4 + dx, 4.6, z + 3.4, x + 0.2, DESKY + 0.1, z + 1.65, 40], [x + 4.8 + dx, 4.3, z + 3.1, x + 0.2, DESKY + 0.1, z + 1.65, 38], t, d); };
 const kcu = (k, t, d, o = {}) => { const c = KID[k](), col = SEATS[k][0] < 620 ? 1 : -1, row = SEATS[k][1]; cu(c, t, d, { yaw: row < -1 ? col * 0.5 : col * 0.18, dist: row < -8 ? 9 : 7.5, ...o }); };
-const handUp = (c, k = 1, a = -2.6) => { c.aR.sh.rotation.set(a * k, 0, 0.18 * k + 1.1 * sin(k * PI)); c.aR.el.rotation.set(-0.15 * k, 0, 0); };
+// hand up: out to the side first, then up (a forward swing from the lap catches the desk edge)
+const handUp = (c, k = 1, a = -2.6) => { c.aR.sh.rotation.set(a * k * k, 0, 0.18 * k + 1.1 * sin(k * PI)); c.aR.el.rotation.set(-0.15 * k, 0, 0); };
 const book1 = (o = {}) => reg({ day: 1, ticks: 0, ...o });
 const atBack = (f = 'flat') => { const c = sitOn(milo, SEATS.nell[0], SEATS.nell[1], 0, SEATY); face(c, f); return c; };
 // kids turned round on their stools, all staring at Milo's old desk (row 2, right)
