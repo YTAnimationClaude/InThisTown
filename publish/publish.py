@@ -187,8 +187,39 @@ class YouTube:
         _, _, r = self.http.request("PUT", h["location"], data=video.read_bytes(),
                                     headers={**self.auth, "Content-Type": "video/mp4"}, retries=1)
         vid = r["id"]
-        return {"id": vid, "url": f"https://youtube.com/shorts/{vid}",
-                "scheduled_for": status.get("publishAt", "now")}
+        result = {"id": vid, "url": f"https://youtube.com/shorts/{vid}",
+                  "scheduled_for": status.get("publishAt", "now")}
+        thumb = thumbnail_file(post, Path(post["_dir"])) if post.get("_dir") else None
+        if thumb:
+            outcome = self.thumbnail_when_processed(vid, thumb)
+            if outcome:   # None: still processing; youtube_followups sets it on a later run
+                result["thumbnail"] = outcome
+        return result
+
+    THUMB_WAIT, THUMB_POLL = 900, 15   # seconds: how long to wait for YouTube to finish processing (as in the geography hub)
+
+    def thumbnail_when_processed(self, vid, image):
+        """Set the custom thumbnail in the same run as the upload, once YouTube has processed the video
+        (a thumbnail sent earlier may not be applied). Never fails the post. Returns "set", "refused: ...",
+        or None when processing has not finished within THUMB_WAIT (the next run's follow-up tries again)."""
+        waited = 0
+        try:
+            while not self.processed(vid):
+                if waited >= self.THUMB_WAIT:
+                    print(f"  YouTube is still processing after {waited} s; the thumbnail is set on a later run")
+                    return None
+                time.sleep(self.THUMB_POLL)
+                waited += self.THUMB_POLL
+        except Exception as e:  # could not read the processing state: leave it to the follow-up
+            print(f"  could not check processing ({e}); the thumbnail is set on a later run")
+            return None
+        try:
+            self.set_thumbnail(vid, image)
+            print(f"  thumbnail set from {image.name}")
+            return "set"
+        except Exception as e:  # e.g. the channel may not set custom thumbnails: set it in YouTube Studio
+            print(f"  ! thumbnail not set: {e}")
+            return f"refused: {str(e)[:300]}"
 
     def go_public(self, vid, y):
         """Release a scheduled video now (the owner moved publish_at earlier)."""
@@ -445,7 +476,16 @@ def load_posts():
         slug = f.parent.name
         state_file = f.parent / "published.json"
         state = json.loads(state_file.read_text()) if state_file.exists() else {}
-        yield slug, json.loads(f.read_text()), state, state_file
+        post = json.loads(f.read_text())
+        post["_dir"] = str(f.parent)   # in memory only: where thumbnail.jpg sits (never written back)
+        yield slug, post, state, state_file
+
+
+def thumbnail_file(post, folder):
+    """The custom thumbnail next to post.json: the one named in youtube.thumbnail, else thumbnail.png or .jpg."""
+    named = ((post.get("youtube") or {}).get("thumbnail") or "").strip()   # "thumbnail": "thumbnail.jpg", as in the geography hub
+    return next((f for f in ([folder / named] if named else [])
+                 + [folder / "thumbnail.png", folder / "thumbnail.jpg"] if f.is_file()), None)
 
 
 def validate(slug, post):
@@ -579,16 +619,15 @@ def run(http=None, now=None, fetch=fetch_video):
 
 def youtube_followups(http, now, clients):
     """After upload: release early if publish_at was moved before the scheduled time, and try the
-    custom thumbnail (videos/<slug>/thumbnail.png or .jpg) once. YouTube may refuse custom
+    custom thumbnail (videos/<slug>/thumbnail.png or .jpg) once if the upload run could not set it
+    (YouTube was still processing after THUMB_WAIT, or the video was found already uploaded). YouTube may refuse custom
     thumbnails for Shorts or for unverified channels; that is recorded, not counted as a failure."""
     failures = 0
     for slug, post, state, state_file in load_posts():
         y = state.get("youtube") or {}
         if not (post.get("approved") and post.get("youtube") and y.get("done") and y.get("id")):
             continue
-        named = (post["youtube"].get("thumbnail") or "").strip()   # "thumbnail": "thumbnail.jpg" in post.json, as in the geography hub
-        thumb = next((f for f in ([state_file.parent / named] if named else [])
-                      + [state_file.parent / "thumbnail.png", state_file.parent / "thumbnail.jpg"] if f.is_file()), None)
+        thumb = thumbnail_file(post, state_file.parent)   # usually set already in the upload run (YouTube.post)
         sched = y.get("scheduled_for")
         early = bool(sched and sched != "now" and "release_error" not in y
                      and parse_when(post["publish_at"]) <= now < parse_when(sched))   # tried once; a refusal needs a person

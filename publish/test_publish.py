@@ -250,6 +250,50 @@ class FlowTests(Base):
             self.run_at(AFTER, routes + TT_ROUTES[1:])
         saved.assert_called_once_with("TIKTOK_REFRESH_TOKEN", "NEW")
 
+    def test_thumbnail_is_set_in_the_upload_run_once_processed(self):
+        d = self.add_post(instagram=None, tiktok=None,
+                          youtube={"title": "The Loneliest Place", "thumbnail": "thumbnail.jpg"})
+        (d / "thumbnail.jpg").write_bytes(b"\xff\xd8jpeg")
+        states = iter(["processing", "processing", "succeeded"])
+        routes = YT_ROUTES + [("POST", "youtube/v3/thumbnails/set", 200, {}, {"kind": "youtube#thumbnailSetResponse"})]
+        http = FakeHttp(routes)
+        orig = http.send
+
+        def send(method, url, headers=None, body=None, timeout=300):   # processing finishes on the third poll
+            if "part=processingDetails" in url:
+                http.calls.append((method, url, headers or {}, body))
+                st = next(states)
+                return 200, {}, json.dumps({"items": [{"processingDetails": {"processingStatus": st}}]}).encode()
+            return orig(method, url, headers, body, timeout)
+        http.send = send
+        fails = P.run(http=http, now=AFTER, fetch=lambda slug, post: self.video)
+        self.assertEqual(fails, 0)
+        self.assertEqual(self.state()["youtube"]["thumbnail"], "set")
+        sets = [c for c in http.calls if "thumbnails/set" in c[1]]
+        self.assertEqual(len(sets), 1)
+        self.assertEqual(sets[0][3], b"\xff\xd8jpeg")
+        self.assertNotIn("_dir", json.loads((d / "post.json").read_text()))
+        http2, _ = self.run_at(AFTER, [])
+        self.assertEqual(http2.calls, [], "the thumbnail was sent twice")
+
+    def test_thumbnail_waits_for_a_later_run_when_processing_is_slow(self):
+        d = self.add_post(instagram=None, tiktok=None,
+                          youtube={"title": "The Loneliest Place", "thumbnail": "thumbnail.jpg"})
+        (d / "thumbnail.jpg").write_bytes(b"\xff\xd8jpeg")
+        slow = [("GET", "youtube/v3/videos?part=processingDetails", 200, {},
+                 {"items": [{"processingDetails": {"processingStatus": "processing"}}]})]
+        http, fails = self.run_at(AFTER, YT_ROUTES + slow)
+        self.assertEqual(fails, 0)
+        polls = [c for c in http.calls if "processingDetails" in c[1]]
+        self.assertEqual(len(polls), P.YouTube.THUMB_WAIT // P.YouTube.THUMB_POLL + 1 + 1)  # upload run + follow-up
+        self.assertFalse(any("thumbnails/set" in c[1] for c in http.calls))
+        self.assertNotIn("thumbnail", self.state()["youtube"])
+        done = [("GET", "youtube/v3/videos?part=processingDetails", 200, {},
+                 {"items": [{"processingDetails": {"processingStatus": "succeeded"}}]}),
+                ("POST", "youtube/v3/thumbnails/set", 200, {}, {})]
+        self.run_at(AFTER, YT_ROUTES[:2] + done)
+        self.assertEqual(self.state()["youtube"]["thumbnail"], "set")
+
     def test_large_tiktok_video_is_chunked(self):
         self.video.write_bytes(b"x" * (70 * 1024 * 1024 + 5))
         self.add_post(youtube=None, instagram=None)

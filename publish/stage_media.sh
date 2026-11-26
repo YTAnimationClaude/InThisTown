@@ -17,5 +17,11 @@ blob=$(git hash-object -w "$video")
 tree=$(printf '100644 blob %s\tvideo.mp4\n' "$blob" | git mktree)
 commit=$(git -c user.name="${GIT_AUTHOR_NAME:-Claude}" -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
   commit-tree "$tree" -m "Media for $slug ($((size / 1024 / 1024)) MB)")
-git -c push.negotiate=true push --force origin "$commit:refs/heads/media/$slug"
+# A new branch is pushed without --force (auto mode may refuse force pushes); only an existing
+# media/<slug> (a re-staged video) is replaced with --force.
+if git ls-remote --exit-code origin "refs/heads/media/$slug" >/dev/null 2>&1; then
+  git -c push.negotiate=true push --force origin "$commit:refs/heads/media/$slug"
+else
+  git -c push.negotiate=true push origin "$commit:refs/heads/media/$slug"
+fi
 echo "media/$slug now holds $(basename "$video") ($size bytes)"
