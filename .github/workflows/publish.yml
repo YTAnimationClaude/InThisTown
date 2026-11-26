@@ -21,11 +21,11 @@ on:
 permissions:
   contents: write
 
-# Runs that post or renew tokens (run, refresh) share one queue. The read-only modes (uploads, verify)
-# each get their own group, so a lookup is never delayed behind a posting run (which can wait up to
-# 15 minutes for YouTube to process a video before setting its thumbnail) or cancelled by a newer queued run.
+# Runs that post or touch keys (run, verify, refresh, the cron) share one queue, "publish", with refresh-tokens.yml.
+# Only the read-only "uploads" lookup (ideas/youtube_uploads.sh) gets a group of its own per run, so it never waits
+# behind a long post.json run and parallel lookups never cancel each other's pending run.
 concurrency:
-  group: ${{ (github.event.inputs.mode == 'uploads' || github.event.inputs.mode == 'verify') && format('publish-readonly-{0}', github.run_id) || 'publish' }}
+  group: ${{ github.event.inputs.mode == 'uploads' && format('publish-uploads-{0}', github.run_id) || 'publish' }}
   cancel-in-progress: false
 
 jobs:
