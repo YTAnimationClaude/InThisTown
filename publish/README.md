@@ -18,7 +18,7 @@ It runs on GitHub Actions (free for private repositories: 2,000 minutes a month 
 4. YouTube is scheduled within a minute. At the posting time Instagram goes out and the TikTok draft arrives in your TikTok app (notification). Open it, paste the caption from `post.json` (`tiktok.caption`), switch on **AI-generated content** in the post settings if you want the label, and tap Post.
 5. Results are written to `videos/<slug>/published.json`. If something fails, the run shows a red cross under the repository's **Actions** tab and GitHub emails you; it retries up to 3 times, then waits for a person.
 
-Things it cannot do: pin a comment (do it in YouTube Studio), set a custom Shorts thumbnail (YouTube does not allow it through the API; Instagram uses the frame at `thumb_offset_ms`), or write the TikTok caption (TikTok drafts arrive without one).
+Things it cannot do: pin a comment (do it in YouTube Studio) or write the TikTok caption (TikTok drafts arrive without one). Instagram uses the frame at `thumb_offset_ms` as its cover. The YouTube thumbnail is set from `youtube.thumbnail` (below); if YouTube refuses it, set it by hand in YouTube Studio.
 
 ## `post.json`
 
@@ -48,7 +48,7 @@ Things it cannot do: pin a comment (do it in YouTube Studio), set a custom Short
 - `publish_at` is Central European time (`timezone` in `config.json`; summer time is handled).
 - Leave a platform out (or set it to `null`) to skip it for that video.
 - `synthetic_media` is YouTube's "altered or synthetic content" disclosure. It is meant for realistic content that could be mistaken for real footage; an animated map with a narrator voice normally does not need it.
-- `thumbnail` (optional) is an image next to `post.json` (.jpg or .png, under 2 MB), as in the geography hub. Once YouTube has finished processing the upload, a later run sets it as the custom thumbnail, Shorts included. YouTube only accepts custom thumbnails from channels allowed to use them; if it refuses, the video is still posted, `published.json` records the reason under `youtube.thumbnail`, and the thumbnail can be set by hand in YouTube Studio.
+- `thumbnail` is an image next to `post.json` (.jpg or .png, under 2 MB), as in the geography hub; every episode of this channel has one (CLAUDE.md, "Publishing"). The upload run waits until YouTube has finished processing the video (up to 15 minutes) and then sets it as the custom thumbnail, Shorts included, so the video does not go out with YouTube's own frame; if processing takes longer, a later run sets it (without the field, a `thumbnail.png` or `thumbnail.jpg` beside `post.json` is used). YouTube only accepts custom thumbnails from channels allowed to use them; if it refuses, the video is still posted, `published.json` records the reason under `youtube.thumbnail`, and the thumbnail can be set by hand in YouTube Studio.
 - Check a file without posting anything: `python3 publish/publish.py check`.
 
 ## One-time setup for this channel
@@ -114,7 +114,7 @@ Repository → **Actions → Publish videos → Run workflow → mode: verify**.
 
 - `publish/publish.py` — the script (Python standard library only); `publish/test_publish.py` — offline tests: `python3 -m unittest publish/test_publish.py`
 - `publish/config.json` — this channel's account ids, time zone, YouTube category
-- `publish/stage_media.sh` — puts a finished video on `media/<slug>`
-- `.github/workflows/publish.yml` — runs on approval, around the posting times, or by hand (`run`, `verify`, `refresh`)
+- `publish/stage_media.sh` — puts a finished video on `media/<slug>` (a plain push for a new branch; `--force` only to replace the video on an existing one)
+- `.github/workflows/publish.yml` — runs on approval, around the posting times, or by hand (`run`, `verify`, `refresh`, `uploads`). Posting runs (`run`, `refresh`) wait for each other; the read-only `uploads` and `verify` runs never wait behind them (`ideas/youtube_uploads.sh` uses `uploads`)
 - `.github/workflows/refresh-tokens.yml` — weekly key renewal
 - `.github/workflows/tiktok-connect.yml` — one-time TikTok sign-in
