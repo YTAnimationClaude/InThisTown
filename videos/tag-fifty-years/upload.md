@@ -10,3 +10,4 @@ Be honest: if Mister Pell came down your street with his hand out, would you run
 
 ## Voice
 Not generated yet: the owner's Approve voice tap on the Idea Board pays for the one ElevenLabs generation (39 lines, 2,221 characters).
+Voice: one generation on 2026-11-26, 39 lines, 2221 characters.

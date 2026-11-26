@@ -157,7 +157,7 @@ S(26, (t, d) => { md('dawn'); atGate('happy', 'sad', 1.6); mochi.neck.rotation.x
 const tagMochi = (k, step = 1) => { atGate('cat', 'smile', 1.6 * (1 - step)); if (step < 1) walkP(pell, step * 3, 4, 0.25 * (1 - step)); pell.aR.sh.rotation.set(-lerp(2.15 * sm(step / 0.6), 1.9, k), 0, 0.03); pell.aR.el.rotation.set(-0.04, 0, 0); };
 S(27, (t, d) => { md('dawn'); tagMochi(sm((t - 0.55) / (d - 0.65)), sm(t / 0.55)); push([GX + 7.4, 7.8, MZ - 0.9, GX + 0.6, 3.9, MZ - 0.9, 44], [GX + 7.0, 7.6, MZ - 0.9, GX + 0.6, 3.9, MZ - 0.9, 44], t, d); });
 // 28 Tag.
-S(28, (t, d) => { md('dawn'); tagMochi(1); cuPell(t, d); });
+S(28, (t, d) => { md('dawn'); tagMochi(0.85); cuPell(t, d); });
 // 29 For the first time in fifty years, Mister Pell was not it. He just stood there. He didn't know what to do with his hands.
 S(29, (t, d) => { md('dawn'); shadowHalf = 40; atGate('happy', 'shock'); push([GX + 10.5, 7.6, -3.6, GX, 3.6, -9.8, 50], [GX + 10, 7.4, -4.2, GX, 3.6, -9.8, 50], t, d); });
 S(29, (t, d) => { md('dawn'); atGate('happy', 'shock'); cuPell(t, d); }, 'He');
@@ -183,7 +183,7 @@ const FX = 110, FZ = -8.9;
 S(35, (t, d) => { md('day'); shadowHalf = 34; const z = lerp(-16, -2, t / d); const j = clamp((z - (FZ - 3.6)) / 7.2), air = Math.sin(j * PI) * 2.9; A(dash, FX, z, 0, j > 0 && j < 1 ? YY : (z > FZ ? yOf(z) : YY)); face(dash, 'shock');
   if (j > 0 && j < 1) { dash.air = air; armsUpP(dash, 0.8); sitP(dash, 1.4); } else runP(dash, t, 12);
   const zp = Math.min(z - 6.5, FZ - 2.8); runs(pell, FX - 0.6, zp, 0, YY, t + 0.2, 'laugh'); if (zp >= FZ - 2.8) { walkP(pell, t, 6, 0.1); armsUpP(pell, 0.7); } cam([FX + 9.5, 4.2, -0.5, FX, 3.0, -9.5, 50]); });
-S(35, (t, d) => { md('day'); shadowHalf = 30; const r = 3.9, a0 = t * 2.2; for (const [c, off, f] of [[mail, 0, 'shock'], [pell, PI * 0.85, 'laugh']]) { const a = a0 - off; A(c, MBX + Math.cos(a) * r, MBZ + Math.sin(a) * r, -a, 0); runP(c, t * 1.2 + off, 12); face(c, f); }
+S(35, (t, d) => { md('day'); shadowHalf = 30; const r = 3.9, a0 = t * 2.2; for (const [c, off, f] of [[mail, 0, 'shock'], [pell, PI * 0.85, 'laugh']]) { const a = a0 - off; A(c, MBX + Math.cos(a) * r, MBZ + Math.sin(a) * r, -a, yOf(MBZ + Math.sin(a) * r)); runP(c, t * 1.2 + off, 12); face(c, f); }
   cam([MBX + 0.5, 15, MBZ + 11, MBX, 1.6, MBZ, 46]); }, 'He', 1);
 S(35, (t, d) => { md('day'); shadowHalf = 30; const tb = 0.04; burst(t - tb); const z = -14.6 + 6.5 * t; runs(mom, -30.45, z, 0, yOf(z), t, 'shock'); const zp = -14.6 + 6.5 * (t - 0.75); if (zp > -14.6) runs(pell, -30.45, zp, 0, yOf(zp), t + 0.3, 'laugh');
   push([-27, 4.6, 6, -30.3, 3.2, -11, 50], [-27.4, 4.4, 5, -30.3, 3.2, -11, 50], t, d); }, 'He', 2);
