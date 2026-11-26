@@ -10,4 +10,4 @@ If you had Miss Dot's sign for one day, what would you stop first? 🛑
 
 **Thumbnail:** `thumbnail.jpg` (Miss Dot lifting the sign, a ball frozen in the air; text "HER SIGN STOPS ANYTHING").
 
-**Voice:** not generated yet. The script-and-stills review comes first; the owner's Approve voice tap pays for one generation.
+**Voice:** generated once on 2026-11-26 after the owner's Approve voice tap: 35 lines, 2171 characters (eleven_multilingual_v2, about 1 credit per character), 108.1 s. Checked against the script with whisper: no garbled or missing words.
