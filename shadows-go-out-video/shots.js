@@ -195,7 +195,7 @@ S(23, (t, d, wt) => { const a = wt('scratched', 0); const s = mirror(t, { ts: 0.
   crowd(30, 1); push([234.3, 15.2, 1.6, 234.3, 12.2, -20.7, 50], [234.3, 15.1, 0.8, 234.3, 12.2, -20.7, 50], t, d); });
 S(23, (t, d) => { const s = mirror(t); scratch(milo, 'aL', 1, 0); scratch(s, 'aR', 1 - ramp(t, 0.2, 0.5), 0); face(milo, 'shock'); cu(milo, t, d, { dist: 5.8, yaw: 0.4, up: 0.1, push: 0.6 }); }, 'Just');
 // 24 Milo. It's ahead of you.
-S(24, (t, d) => { const s = mirror(t); face(zara, 'shock'); zara.neck.rotation.y = -0.3; crowd(30, 1); cu(zara, t, d, { dist: 6.4, yaw: -0.55, up: 0.25, push: 0.3 }); });
+S(24, (t, d) => { const s = mirror(t); face(zara, 'shock'); zara.neck.rotation.y = -0.2; crowd(30, 1); cu(zara, t, d, { dist: 6.4, yaw: -0.55, up: 0.25, push: 0.3 }); });
 // 25 Every shadow on the hill went still. And then, slowly, every one of them turned toward us.
 S(25, (t, d, wt) => { hillNight(); shadowHalf = 80; hide(t); const ts = wt('still'), f = ramp(t, ts - 0.2, 0.15); hillCrowd(t + 32, { frz: f, t0: ts + 32, skip: gapMe }); crowd(t + 32, f); SA(SH.milo, ME.x, ME.z, -PI / 2, HT);
   push([216, 30, 2, 260, 8, -22, 50], [217, 29, 0.5, 260, 8, -22, 50], t, d); });
