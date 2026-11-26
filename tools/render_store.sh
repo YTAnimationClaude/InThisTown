@@ -21,7 +21,12 @@ case "$cmd" in
     tree=$(printf '100644 blob %s\tvideo.mp4\n' "$blob" | git mktree)
     commit=$(git -c user.name="${GIT_AUTHOR_NAME:-Claude}" -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
       commit-tree "$tree" -m "Render of $slug ($((size / 1024 / 1024)) MB)")
-    for i in 1 2 3 4; do git -c push.negotiate=true push --force origin "$commit:refs/heads/render/$slug" && break; [ $i = 4 ] && exit 1; sleep 5; done
+    # A new branch is pushed without --force (auto mode may refuse force pushes); only an existing
+    # render/<slug> (a re-render) is replaced with --force.
+    for i in 1 2 3 4; do
+      if git ls-remote --exit-code origin "refs/heads/render/$slug" >/dev/null 2>&1; then force=--force; else force=; fi
+      git -c push.negotiate=true push $force origin "$commit:refs/heads/render/$slug" && break; [ $i = 4 ] && exit 1; sleep 5
+    done
     echo "render/$slug now holds $(basename "$file") ($size bytes)";;
   get)
     git fetch --depth 1 origin "refs/heads/render/$slug"

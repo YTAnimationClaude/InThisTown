@@ -46,15 +46,30 @@ L = [  # id, speaker, text, gap after (s), optional {say: text actually spoken, 
  (35, 'milo', "It's the perfect plan. As long as nobody finds what I leave at home.", 0.35),
  (36, 'mom', 'Milo? Why is your head on the porch?', 0.80),
 ]
+def keep(i, spk, text, f):
+    """Right after a line is generated: record what it says (audio/voiced.json, as tools/episode.py voice-record does) and,
+    with VOICE_COMMIT=1 (the Idea Board's voice job), commit and push it on the episode branch at once, so a session that
+    dies half way never makes the next one pay for this line again (ideas/AUTOMATION.md, job voice)."""
+    vj = 'audio/voiced.json'
+    rec = json.load(open(vj)) if os.path.exists(vj) else {}
+    rec[str(i)] = [spk, text, VOICES[spk][0]]
+    json.dump(rec, open(vj, 'w'), indent=0)
+    if os.environ.get('VOICE_COMMIT') != '1': return
+    for cmd in (['git', 'add', '-f', f, vj], ['git', 'commit', '-q', '-m', f'Voice line {i} ({os.path.basename(os.getcwd())})', '--', f, vj],
+                ['git', 'push', '-q', 'origin', 'HEAD']):
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode: print('! could not', cmd[1], f, (r.stderr or r.stdout).strip()[-200:], flush=True); return
 def tts(i, spk, text):  # text = what is actually spoken
     f = f'audio/raw_{i:03d}.mp3'
     if os.path.exists(f) and os.path.getsize(f) > 2000: return
     vid = VOICES[spk][0]
     body = json.dumps({'text': text, 'model_id': 'eleven_multilingual_v2', 'voice_settings': {'stability': 0.3, 'similarity_boost': 0.75, 'style': 0.6, 'speed': 1.2}})
+    part = f[:-4] + '.part.mp3'  # written here first, so a failed or cut-off request never leaves a file that looks like a finished line
     for attempt in range(4):
-        r = subprocess.run(['curl', '-sS', '-m', '40', '-o', f, '-w', '%{http_code}', '-X', 'POST', f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128',
+        r = subprocess.run(['curl', '-sS', '-m', '40', '-o', part, '-w', '%{http_code}', '-X', 'POST', f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128',
                             '-H', 'xi-api-key: placeholder', '-H', 'Content-Type: application/json', '-d', body], capture_output=True, text=True)
-        if r.stdout == '200': return
+        if r.stdout == '200' and r.returncode == 0:
+            os.replace(part, f); keep(i, spk, text, f); return
         print('retry', i, r.stdout, flush=True)
     sys.exit('TTS failed for line %d' % i)
 import difflib
@@ -62,6 +77,7 @@ _wm = None
 def wm():
     global _wm
     if _wm is None:
+        os.environ.setdefault('HF_HUB_DISABLE_XET', '1')  # cloud sessions: the Xet download backend's host is blocked, plain https works
         from faster_whisper import WhisperModel; _wm = WhisperModel('large-v3', device='cpu', compute_type='int8', cpu_threads=int(os.environ.get('WTHREADS', '4')))
     return _wm
 norm = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
