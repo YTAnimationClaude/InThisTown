@@ -9,4 +9,4 @@
 How long could you hold still if the bell rang right now? Be honest. 🔔
 
 ## Voice
-Not voiced yet: the script-and-stills review comes first (Approve voice pays for the one ElevenLabs generation).
+Generated 2026-11-26 (Approve voice of 2026-11-26 14:27 UTC): one ElevenLabs generation, 39 lines, 2212 characters (eleven_multilingual_v2), channel voices and settings unchanged (Mister Pell +1.0 semitones). Take checked line by line against the script with faster-whisper: no garbled, missing or wrongly stressed words; the opening line's last word falls level, not rising.
