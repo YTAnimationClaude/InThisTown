@@ -12,3 +12,4 @@
 **Publishing:** `publish_at` above is a placeholder (the next free slot when the episode was built); the publish job picks the real next free slot among 03:00, 11:00 and 19:00 Central European time.
 
 **Voice:** not generated yet. The owner's Approve voice tap pays for one ElevenLabs generation (38 lines, about 2,240 characters; see `python3 tools/episode.py voice-plan empty-chair-for-anyone-video`).
+- Voice: one generation on 2026-11-26, 38 lines, 2240 characters (eleven_multilingual_v2).
