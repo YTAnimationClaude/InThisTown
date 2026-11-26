@@ -2,7 +2,7 @@
 
 **This channel's board:** [Idea Board In This Town](https://claude.ai/artifact/XPHg7v3okzHtiPhKtWRBxp) — `https://claude.ai/artifact/XPHg7v3okzHtiPhKtWRBxp`
 
-**Automatic production (2026-11-26):** kept ideas are made by automatic sessions, from the script-and-stills review to publishing; the statuses, fields and every job are in `ideas/AUTOMATION.md`. The sessions are started by the shared Idea Board dispatcher (`ideas/DISPATCHER.md`) from the board's `jobs` queue. A chat request such as "make the next 5" queues builds through the board too (the `idea-board` skill, Job 2); the old manual draft flow is no longer used on this channel.
+**Automatic production (2026-11-26):** kept ideas are made by automatic sessions, from the build (story, scene, voice, render) through the one owner review, the final check, to publishing (since 2026-11-26 there is no script-and-stills review and no Approve voice); the statuses, fields and every job are in `ideas/AUTOMATION.md`. The sessions are started by the shared Idea Board dispatcher (`ideas/DISPATCHER.md`) from the board's `jobs` queue. A chat request such as "make the next 5" queues builds through the board too (the `idea-board` skill, Job 2); the old manual draft flow is no longer used on this channel.
 
 The Idea Board is a page where the owner reviews video ideas for this channel: one tap to **Keep**, **★ Priority** or **Drop**. Claude sessions fill it with ideas and produce the kept ones. The owner works on the page; sessions work on its database with the `ArtifactData` tool (load it with ToolSearch: `select:ArtifactData`). The `idea-board` skill (`.claude/skills/idea-board/`) walks through each job step by step.
 
@@ -20,7 +20,7 @@ One collection, `ideas`, one document per idea. The document id is the idea's **
 | `seconds` | Claude | Expected length (episodes run about 2 minutes) |
 | `rank` | Claude | Optional: lower = more promising; the board shows ideas to review in this order |
 | `added`, `added_by` | Claude | ISO time; the session that added it |
-| `status` | see below | `new`, `kept`, `dropped`, `in_production`, `voice_review`, `voicing`, `final_review`, `revising`, `publishing`, `published` (`ideas/AUTOMATION.md`); `draft` is legacy (the manual flow before 2026-11-26) |
+| `status` | see below | `new`, `kept`, `dropped`, `in_production`, `final_review`, `revising`, `publishing`, `published` (`ideas/AUTOMATION.md`); `voice_review` and `voicing` are legacy (the Approve voice step, removed on 2026-11-26), `draft` too (the manual flow before 2026-11-26) |
 | `priority` | owner | `true` when starred |
 | `note` | owner | Free text for Claude: an angle, a change, why it was dropped. **Read it before making the video.** |
 | `note_at` | page | ISO time the owner last saved `note` (the feedback learner counts notes by it) |
@@ -28,9 +28,9 @@ One collection, `ideas`, one document per idea. The document id is the idea's **
 | `decided`, `updated` | page / Claude | ISO times |
 | `branch` | Claude | The episode's branch, `video/<slug>` |
 | `job`, `job_requested`, `worker`, `worker_started`, `heartbeat`, `progress` | board / Claude | The automatic job and the session doing it (`ideas/AUTOMATION.md`, "How a worker starts"); `claimed_by`, `claimed_at` are legacy |
-| `draft_url`, `preview_url`, `video_url` | Claude | The finished episode's review copy as a download link and as a player (the `voice` job sets both); the published video |
+| `draft_url`, `preview_url`, `video_url` | Claude | The finished episode's review copy as a download link and as a player (the build sets both, at the end of its voice and render steps); the published video |
 
-**Status flow:** `new` → owner: `kept` or `dropped` → automatic: `in_production` → `voice_review` (script and stills) → owner: Approve voice → `voicing` → `final_review` → owner: Approve & publish → `publishing` → `published`; Request changes at either review → `revising` (`ideas/AUTOMATION.md`). (Before 2026-11-26 the flow was `in_production` → `draft` → `published`, made by hand in a chat session; `draft` and `claimed_by` are legacy.)
+**Status flow (owner's decision, 2026-11-26):** `new` → owner: `kept` or `dropped` (the Keep is also the consent for the build's one ElevenLabs generation) → automatic: `in_production` (story, scene, voice, render) → `final_review` → owner: Approve & publish → `publishing` → `published`; Request changes at the final check → `revising` → back to `final_review` (`ideas/AUTOMATION.md`). Until 2026-11-26 a script-and-stills review came first (`voice_review`, then Approve voice → `voicing`); ideas still in those statuses finish as `ideas/AUTOMATION.md` says (legacy `voice` job, check step 2b). (Before 2026-11-26 the flow was `in_production` → `draft` → `published`, made by hand in a chat session; `draft` and `claimed_by` are legacy.)
 - Only the owner moves an idea out of `new`, and only the owner drops or restores ideas. Claude never keeps, stars or drops an idea itself.
 - Claude sets `new` (when adding); the automatic jobs move an idea through the statuses above. If an episode cannot be made, write the reason in `error` (the owner sees it on the card) and set it back to `kept` without `job`; do not delete the idea.
 - Never delete documents: the board is the record of what was considered.

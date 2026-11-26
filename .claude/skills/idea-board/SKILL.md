@@ -5,7 +5,7 @@ description: Work with the In This Town Idea Board (the page where the owner kee
 
 # Idea Board
 
-Read `ideas/IDEA_BOARD.md` first: it has this channel's board link, the fields and the status rules. Automatic production (the board's jobs `build`, `revise`, `voice`, `publish`, `learn`, `refill`, `check`) follows `ideas/AUTOMATION.md`. Load the database tool with ToolSearch `select:ArtifactData`; every call takes the board's `url`.
+Read `ideas/IDEA_BOARD.md` first: it has this channel's board link, the fields and the status rules. Automatic production (the board's jobs `build`, `revise`, `publish`, `learn`, `refill`, `check`; `voice` only for legacy ideas in `voicing`) follows `ideas/AUTOMATION.md`. Since 2026-11-26 there is one owner review, the final check: a build goes straight on to the voice (one ElevenLabs generation, paid for by the owner's Keep) and the render. Load the database tool with ToolSearch `select:ArtifactData`; every call takes the board's `url`.
 
 ## Job 1: add ideas ("fill the board with N ideas")
 1. Read everything already there: `ArtifactData list` on `ideas` with `query.limit: 1000`, paging with `query.cursor` until there is no `next_cursor`. Also list the episodes already made (`*-video/` folders, `videos/`, `git ls-remote origin 'refs/heads/video/*'`), and run `ideas/youtube_uploads.sh` for every video actually on the channel. Note every slug and topic, whatever its status: no rule or story already published, made or on the board may come back, even under a different title.
@@ -21,9 +21,9 @@ Production on this channel is automatic (`ideas/AUTOMATION.md`): a chat request 
 2. Check it was not published or made in the meantime (`ideas/youtube_uploads.sh`, the `video/*` branches); if it was, put that in `error` and tell the owner instead of queueing it.
 3. Respect the limits (`ideas/AUTOMATION.md`, "The flow on the board"): at most 18 in the pipeline and at most 10 automatic builds being worked on; say how many could not start yet.
 4. For each idea: `update` with `if_version` `{status: "in_production", job: "build", job_requested: <now>, updated: <now>}`, removing `worker`, `worker_started`, `heartbeat`, `progress` and `error` (`{"__delete__": true}`). Then queue it: `get` the jobs document `job-build-slug-<slug>` and, unless it is already `queued` or `starting`, `set` it to `{title: "In This Town · build <slug>", line: "job=build slug=<slug>", status: "queued", requested: <now>}` (`ideas/AUTOMATION.md`, "The jobs queue").
-5. Tell the owner how many were queued, that the dispatcher starts them within 30 minutes (an hour between 02:00 and 12:00), and that each comes back to the board's **Approve voice** section with its script and still frames.
+5. Tell the owner how many were queued, that the dispatcher starts them within 30 minutes (an hour between 02:00 and 12:00), and that each comes back to the board's **Final check** section as a finished episode (its voices are recorded automatically: the Keep is the consent).
 6. If the owner asks for an episode to be made in this chat session instead, follow `ideas/AUTOMATION.md`, job `build`, yourself (mark the idea taken as a worker does). The old flow (`status: "draft"`, `claimed_by`) is legacy and no longer used.
 7. If an idea does not work out (the story does not hold together, it repeats an earlier episode): put the reason in `error`, set it back to `kept` with `job` removed, and tell the owner. Never drop it yourself.
 
 ## Job 3: report
-`list` the board and count by status; say how many are waiting for review (To review, Approve voice, Final check), kept, in production and published, which ideas show an `error`, and give the link.
+`list` the board and count by status; say how many are waiting for review (To review, Final check), kept, in production and published, which ideas show an `error`, and give the link.
