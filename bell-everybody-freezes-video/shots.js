@@ -121,7 +121,7 @@ S(21, (t, d) => { day(); shadowHalf = 50; sat(_T, { turn: TURN }); push([2, 5.8,
 S(21, (t, d) => { day(); shadowHalf = 50; still([-40, 3.4, 2.5, 40, 2.6, -1, 42]); }, 'No', 0);
 S(21, (t, d) => { day(); shadowHalf = 50; still([30, 3.4, -2, -60, 2.6, 1, 42]); }, 'No', 1);
 // 22 Except one.
-S(22, (t, d) => { day(); biscuit(4.2, 0); push([TXC + 1.2, 2.2, 42, TXC, 1.0, 0, 26], [TXC + 1.0, 2.0, 36, TXC, 1.0, 0, 22], t, d); });
+S(22, (t, d) => { day(); biscuit(4.2, 0); push([TXC + 0.2, 2.2, 42, TXC, 1.0, 0, 26], [TXC + 0.1, 2.0, 36, TXC, 1.0, 0, 22], t, d); });
 // 23 Right down the middle of the road, something small and green was walking. One step. A long wait. Another step.
 S(23, (t, d) => { day(); const [s, ph] = shuffle(t); biscuit(4.0 - s, ph); push([TXC + 1.0, 1.8, 30, TXC, 1.0, 0, 20], [TXC + 0.8, 1.7, 26, TXC, 1.0, 0, 18], t, d); });
 S(23, (t, d) => { day(); const s = ramp(t, 0.1, 0.9) * 0.55 + (_T > WT(23, 'Another') ? ramp(_T, WT(23, 'Another'), 0.9) * 0.55 : 0); const ph = (t > 0.1 && t < 1.0) || (_T > WT(23, 'Another') && _T < WT(23, 'Another') + 0.9) ? ((_T * 1.1) % 1) : 0; biscuit(3.3 - s, ph); still([TXC + 11, 1.4, 3.6, TXC, 1.0, 2.4, 34]); }, 'One');
