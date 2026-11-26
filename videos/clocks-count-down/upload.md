@@ -11,4 +11,4 @@ If every clock in your town was counting down, what would you hope was waiting a
 
 **Thumbnail:** `thumbnail.jpg`, "WHAT HAPPENS AT ZERO?" over the clock tower (plate: 1 DAY), Milo looking worried. No comet, so the ending stays hidden.
 
-**Voice:** not generated yet (script-and-stills review first; the owner's Approve voice tap pays for one ElevenLabs generation).
+**Voice:** generated once on 2026-11-26 after the owner's Approve voice tap: 42 lines, 2,141 characters (`eleven_multilingual_v2`, about 1 credit per character). Real length 105.9 s. Lines 7 (mailman: "Not my department, kid.", "Not" swallowed) and 14 (Dash: "Minus snack.", very rushed) are named for the final check; they were not generated again.
