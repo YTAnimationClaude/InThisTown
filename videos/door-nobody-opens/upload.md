@@ -11,4 +11,4 @@ Be honest: would you have opened it? 🗝️ And is there a door in YOUR house t
 ## Notes
 - Thumbnail: Milo peeking through the crack of the plain door, "WHAT'S BEHIND THIS DOOR?" (no spoiler).
 - `publish_at` is a placeholder (the next free slot when the episode was built); the publish job sets the real slot.
-- Voice: not generated yet (waits for the owner's Approve voice).
+- Voice: generated once on 2026-11-26 after the owner's Approve voice: 41 lines, 2121 characters (eleven_multilingual_v2), 107.6 s.
