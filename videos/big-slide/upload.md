@@ -9,4 +9,4 @@
 Be honest: if Zara dared you, would you step over the rope? And what do you think is waiting inside? 👇
 
 ## Voice
-Voice: one generation in the build (see below).
+Voice: one generation on 2026-11-27, 39 lines, 2150 characters. Take checked by re-transcribing every line: no garbled lines. The line trim keeps a 60 ms pre-roll (start_silence=0.06) because the plain trim cut the soft 'Th' of 'Then' in lines 15 and 20; the saved takes were reused, nothing was generated again.
