@@ -55,7 +55,7 @@ const mochiTaste = (t, k = 1) => { const c = stand(mochi, BENCHP[0] + 1.6, BENCH
 const SHOOT = [116, -24.5];
 function yardBall(t) { // the big kids throw the ball about; Milo and Zara (with a tray) stand in front of Dash
   stand(BK1, 112.4, -26.2, 0.5, 'happy', YRD); stand(BK2, 119.0, -26.6, -0.5, 'happy', YRD); BK1.aR.sh.rotation.set(-2.2 - sin(t * 3) * 0.5, 0, 0.2); BK2.aL.sh.rotation.set(-1.7, 0, -0.2); BK2.aR.sh.rotation.set(-1.7, 0, 0.2);
-  const w = (t * 0.55) % 2, u = w < 1 ? w : 2 - w, a = new THREE.Vector3(113.2, 6.2, -24.6), b = new THREE.Vector3(118.2, 5.6, -25.0), p = a.clone().lerp(b, u);   // thrown back and forth p.y += sin(u * PI) * 4.2; BALL.visible = true; BALL.position.copy(p); BALL.rotation.set(t * 6, t * 3, 0); }
+  const w = (t * 0.55) % 2, u = w < 1 ? w : 2 - w, a = new THREE.Vector3(113.2, 6.2, -24.6), b = new THREE.Vector3(118.2, 5.6, -25.0), p = a.clone().lerp(b, u); p.y += sin(u * PI) * 4.2; BALL.visible = true; BALL.position.copy(p); BALL.rotation.set(t * 6, t * 3, 0); }
 const shieldPair = (fm = 'flat', fz = 'flat') => { stand(milo, 103.2, -14.6, PI, fm, YRD); stand(zara, 108.8, -14.6, PI, fz, YRD); stand(dash, 106.0, -12.0, PI, 'smile', YRD); spread(milo, 0.4); spread(zara, 0.4); };
 const BAGP = [398.0, 1.0, 4.6];
 function sleepover(sitUp = 0) { SBAG.visible = true; SBAG.position.set(BAGP[0] + 1.0, 0.04, BAGP[2]); SBAG.scale.set(1, 1.2, 1); PILLOW.visible = true; PILLOW.position.set(BAGP[0] - 2.3, 0.04, BAGP[2]); DPACK.forEach(m => m.visible = false);
@@ -98,7 +98,7 @@ S(5, (t, d) => { hall(); photo('mochi'); onPhoto(...FACE.MOCHI, 6.4, 34, t, d, 0
 const wiggle = (c, t) => { c.aR.sh.rotation.set(-1.45, 0, 0.12); c.aR.el.rotation.set(-1.25 + sin(t * 22) * 0.05, 0, 0); c.neck.rotation.z = sin(t * 22) * 0.05; };
 S(5, (t, d) => { hall(); const c = stand(mochi, 724.0, 0.6, -0.2, 'cat'); wiggle(c, t); cu(c, t, d, { dist: 7.4, yaw: -0.25, push: 0.5, ty: 0.1 }); }, 'So');
 // 6 Got it!
-S(6, (t, d) => { hall(); const c = stand(mochi, 724.0, 0.6, -0.2, 'happy'); handUp(c, ramp(t, 0, 0.18), -2.75); c.root.updateMatrixWorld(true); const h = handOf(c, 'aR', 1.55); put(TOOTH, h.x, h.y + 0.25, h.z, -0.2, 0.7); c.air = 0.35 * pulse(t, 0, 0.4); cu(c, t, d, { dist: 7.2, yaw: -0.2, tx: 0.9, ty: 1.4, up: 0.8, push: 0.3, fov: 54 }); }, undefined, 0, 0.05);
+S(6, (t, d) => { hall(); const c = stand(mochi, 724.0, 0.6, -0.2, 'happy'); handUp(c, ramp(t, 0, 0.18), -2.75); c.root.updateMatrixWorld(true); const h = handOf(c, 'aR', 1.55); if (ramp(t, 0, 0.18) > 0.6) put(TOOTH, h.x, h.y + 0.3, h.z, -0.2, 0.7); c.air = 0.35 * pulse(t, 0, 0.4); cu(c, t, d, { dist: 7.2, yaw: -0.2, tx: 0.9, ty: 1.4, up: 0.8, push: 0.3, fov: 54 }); }, undefined, 0, 0.05);
 // 7 Nobody minds. It's always little things. A bandage. A sneeze. A tooth.
 const three = () => { stand(k2, 713.6, -2.6, 0, 'smile'); JBAND.visible = true; stand(k1, 718.2, -2.6, 0, 'smile'); PNOSE.visible = true; stand(mochi, 722.8, -2.6, 0, 'happy'); };
 S(7, (t, d) => { hall(); three(); push([732.4, 10.8, 7.8, 717.6, 3.6, -2.2, 50], [731.6, 10.4, 7.4, 717.6, 3.6, -2.2, 50], t, d); });
