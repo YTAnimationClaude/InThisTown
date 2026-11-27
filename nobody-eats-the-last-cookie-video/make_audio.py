@@ -68,7 +68,7 @@ def cricket(dur): n = int(dur * SR); t = np.arange(n) / SR; g = (np.sin(2 * np.p
 def engine(dur): n = int(dur * SR); t = np.arange(n) / SR; x = np.sin(2 * np.pi * 42 * t) + 0.5 * np.sin(2 * np.pi * 84 * t) + 0.3 * np.convolve(rng.standard_normal(n), np.ones(60) / 60, 'same') * 6; return x * np.minimum(1, t / 0.3) * np.minimum(1, (dur - t) / 0.6) * 0.5
 def crunch(dur=0.22): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); g = (rng.random(n) < 0.08) * 1.0; y = np.convolve(x * (0.3 + g), np.ones(3) / 3, 'same'); return y * np.exp(-t / 0.07) * np.minimum(1, t / 0.004)
 def ring(dur=0.9): n = int(dur * SR); t = np.arange(n) / SR; tr = (np.sin(2 * np.pi * 20 * t) > 0); return (np.sin(2 * np.pi * 1180 * t) + np.sin(2 * np.pi * 1420 * t)) * tr * 0.4 * np.minimum(1, (dur - t) / 0.05)
-def bell(): return chime(1760, 1.2) + 0.6 * chime(2350, 1.0)
+def bell(): return chime(1760, 1.2) + 0.6 * chime(2350, 1.2)
 def clink(): n = int(0.25 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * 2600 * t) + 0.5 * np.sin(2 * np.pi * 3900 * t)) * np.exp(-t / 0.05)
 def birds(dur):
     n = int(dur * SR); out = np.zeros(n); m = int(0.12 * SR)
