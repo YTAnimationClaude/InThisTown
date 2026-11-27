@@ -33,18 +33,16 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; DREAM = [[-3, 0, 4, 7], [-7, -3, 0, 5], [-5, -1, 2, 7], [-4, 0, 3, 8]]
-bed(0.3, S0(4) - 0.1, 88, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.5)                                                   # the rule: a tiptoe tune
-bed(S0(4), S0(10) - 0.2, 104, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.45)                                              # daytime, the kids' theories
-drone(S0(10), S0(13) - 0.1, (-27, -20, -15), 0.5); bed(S0(10) + 0.2, S0(11) - 0.1, 70, SNEAK, [0, None, 2, None, 1, None, None, None], 0.35, bass=False)
-bed(S0(13), S0(14) - 0.1, 96, SNEAK, [0, None, 1, None, 2, None, 1, None], 0.45)                                  # following them
-drone(S0(14), S0(19) - 0.1, (-24, -17, -12, -5), 0.55); bed(S0(14) + 0.3, S0(19) - 0.3, 60, DREAM, [0, None, None, 2, None, 3, None, None], 0.32, bass=False)   # the hill
-drone(S0(19), wt(25, 'still') - 0.05, (-29, -22, -17), 0.6); bed(S0(21), wt(25, 'still') - 0.2, 72, TENSE, [0, None, None, None, 1, None, None, None], 0.3, bass=False)
-drone(wt(25, 'then'), S0(26) - 0.05, (-30, -23), 0.7)                                                          # every one of them turns
-bed(S0(26), S0(27) - 0.1, 132, TENSE, [0, 1, 2, 1, 0, 1, 3, 1], 0.5)                                              # run
-drone(S0(27), S0(28) - 0.1, (-24, -17, -12), 0.45)
-bed(S0(28), S0(32) - 0.1, 84, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False)                      # morning, behaving
-bed(S0(32), wt(34, 'already') - 0.1, 96, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.4)
-drone(wt(34, 'already'), DUR - 0.2, (-27, -21, -16, -10), 0.65)                                                  # the last image
+bed(0.3, S0(7) - 0.1, 100, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.45)                                              # a polite town: everybody tips
+bed(S0(7), S0(10) - 0.1, 88, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.45)                                               # Milo walks past them
+bed(S0(10), wt(14, 'swooped') - 0.1, 96, TENSE, [0, None, 1, None, 2, None, 1, None], 0.42)                       # the crows get even
+bed(wt(14, 'swooped'), S0(16) - 0.05, 132, TENSE, [0, 1, 2, 1, 0, 1, 3, 1], 0.5)                                   # the chase
+drone(S0(16), S0(19) - 0.1, (-24, -17, -12, -5), 0.5); bed(S0(17), S0(19) - 0.2, 64, DREAM, [0, None, None, 2, None, 3, None, None], 0.3, bass=False)   # the nest of hats
+bed(S0(19), S0(26) - 0.1, 80, SNEAK, [0, None, 2, None, 1, None, None, None], 0.35, bass=False)                  # Mister Pell's thirty years
+bed(S0(26), S0(27) - 0.1, 92, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False)                     # Mochi says please
+drone(S0(27), wt(31, 'Then') - 0.05, (-27, -20, -15), 0.5); bed(S0(27), S0(28) - 0.1, 76, SNEAK, [0, None, None, None, 1, None, None, None], 0.3, bass=False)
+bed(wt(31, 'Then'), S0(35) - 0.1, 76, DREAM, [0, None, 2, None, 3, None, 2, None], 0.32, bass=False)              # the crow comes down
+bed(S0(35), DUR - 0.2, 100, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.42)                                                # hats come home
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -61,25 +59,29 @@ def peel(dur=0.7): return whoosh(dur, 150, 900) * 0.8 + sweep(90, 260, dur) * 0.
 def steps(t0, t1, every=0.71, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
 EL = lambda i: LN[i]['end']
-put(sfx, tick(), wt(1, 'six') - 0.25, 0.4); put(sfx, bong(), wt(1, 'six') - 0.05, 0.5)                          # the clock reaches six
-put(sfx, peel(), wt(1, 'peels') + 0.05, 0.55)
-for k_ in range(3): put(sfx, peel(0.6), S0(2) + 0.04 + k_ * 0.25, 0.3)                                          # everybody's
-put(sfx, peel(0.6), wt(2, 'mailman') + 0.05, 0.4); put(sfx, peel(0.5), wt(2, "mom's"), 0.4)
-put(sfx, whoosh(0.5, 200, 1200), wt(3, 'slip') + 0.9, 0.35)
-put(sfx, thud(120, 0.3), wt(7, 'bowling') + 0.6, 0.35)
-for k_ in range(5): put(sfx, pop(1500 + 180 * k_), wt(7, 'bowling') + 0.72 + 0.05 * k_, 0.25)                  # strike
-for k_ in range(3): put(sfx, pop(2000 + 300 * k_), S0(207) + 0.15 + 0.3 * k_, 0.18)                             # tiptoes
-put(sfx, tick(), wt(11, 'exactly') - 0.1, 0.4); put(sfx, bong(), wt(11, 'exactly') + 0.1, 0.55)
-put(sfx, peel(0.6), wt(11, 'sat'), 0.6); put(sfx, peel(0.8), S0(12) + 0.05, 0.5)
-steps(wt(12, 'walked'), EL(12) + 0.2, 0.5, 0.12, 120)
-steps(S0(14), wt(14, 'under'), 0.55, 0.15)
-steps(S0(18), wt(18, 'Every', 1), 0.4, 0.3, 80)                                                                  # the rehearsal, in step
-put(sfx, chime(392, 1.6), wt(20, 'It', 1), 0.25)
-put(sfx, sweep(600, 300, 0.4), wt(23, 'scratched', 0) - 0.35, 0.25)
-put(sfx, thud(50, 0.8), wt(25, 'still'), 0.6)
-steps(S0(26), EL(26) - 0.3, 0.26, 0.2, 110)
-put(sfx, chime(1568, 0.8), wt(32, 'waved') - 0.1, 0.2)
-put(sfx, sweep(880, 220, 1.2), wt(34, 'already') - 0.1, 0.35); put(sfx, chime(311, 2.2), wt(34, 'already'), 0.4); put(sfx, chime(330, 2.2), wt(34, 'waving'), 0.35)
+def caw(f=560, dur=0.3, vol=1.0):                                                                               # a crow: a harsh, falling, buzzy note
+    n = int(dur * SR); t = np.arange(n) / SR; ff = f * (1.15 - 0.4 * t / dur); ph = np.cumsum(ff) / SR; saw = 2 * (ph % 1) - 1
+    y = np.tanh(3 * (saw + 0.35 * rng.standard_normal(n))) * np.minimum(1, t / 0.015) * np.exp(-t / (dur * 0.45)); return y * vol
+def flaps(k=4, gap=0.11): y = np.zeros(int((k * gap + 0.2) * SR)); [y.__setitem__(slice(int(i * gap * SR), int(i * gap * SR) + int(0.14 * SR)), y[int(i * gap * SR):int(i * gap * SR) + int(0.14 * SR)] + whoosh(0.14, 300, 1600)) for i in range(k)]; return y
+def tap(): y = thud(320, 0.09) * 0.6; y[:int(0.08 * SR)] += tick() * 0.3; return y
+put(sfx, caw(), wt(0, 'crows') + 0.25, 0.35); put(sfx, caw(500, 0.25), wt(0, 'crows') + 0.6, 0.25)
+put(sfx, chime(1568, 0.6), wt(4, 'ears') + 0.1, 0.18)                                                            # the crows bow back to Mochi
+for k_ in range(3): put(sfx, pop(1200 + 200 * k_), wt(7, 'birds', 1) + 0.05 * k_, 0.18)                         # heads tilt
+put(sfx, caw(430, 0.4), wt(9, 'watched') + 0.1, 0.3)
+put(sfx, tap(), wt(10, 'fell') + 0.2, 0.5); put(sfx, tap(), wt(10, 'then', 0) + 0.55, 0.5)
+for k_ in range(5): put(sfx, tap(), wt(10, 'whole') + 0.5 + 0.12 * k_, 0.4)
+put(sfx, flaps(6), S0(12) + 0.1, 0.3); put(sfx, caw(600, 0.25), wt(12, 'lamppost') + 0.1, 0.25)
+put(sfx, whoosh(0.5, 300, 2600), wt(14, 'swooped') - 0.1, 0.45); put(sfx, pop(700), wt(14, 'took') - 0.2, 0.4); put(sfx, flaps(5), wt(14, 'took'), 0.3); put(sfx, caw(640, 0.3), wt(14, 'right') + 0.2, 0.3)
+steps(S0(15), S0(16) - 0.2, 0.23, 0.2, 110)                                                                       # running
+put(sfx, chime(784, 1.4), wt(17, 'nest', 0) + 0.05, 0.25)
+put(sfx, whoosh(0.4, 300, 2400), wt(21, 'not') + 0.05, 0.4); put(sfx, flaps(4), wt(21, 'not') + 0.45, 0.25)
+put(sfx, whoosh(0.4, 300, 2400), wt(23, 'and') + 0.05, 0.4); put(sfx, flaps(4), wt(23, 'and') + 0.4, 0.25)
+put(sfx, tick(), wt(28, 'quiet') + 0.3, 0.3)
+put(sfx, flaps(7, 0.13), wt(31, 'then'), 0.35); put(sfx, thud(140, 0.2), wt(31, 'landed') - 0.05, 0.35)
+put(sfx, whoosh(0.35, 800, 3000) * 0.6, wt(32, 'fluffed'), 0.3)
+put(sfx, chime(523, 1.6), wt(34, 'warmer') + 0.1, 0.22)
+for k_ in range(5): put(sfx, thud(180 + 20 * k_, 0.18), S0(35) - 0.06 + 0.2 + k_ * 0.35 + 0.9, 0.3)              # hats land on the porch
+put(sfx, chime(1046, 1.2), wt(37, 'tips') + 0.15, 0.25); put(sfx, caw(700, 0.18), wt(37, 'back') + 0.3, 0.22)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope

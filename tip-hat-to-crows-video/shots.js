@@ -147,7 +147,7 @@ S(23, (t, d) => { street(t); stand(pell, PELLX + 0.4, -13.4, 0, t > 0.35 ? 'shoc
     else { flyCrow(BIG, [p.x, p.y, p.z], [NEST.x, NEST.y + 2, NEST.z], (t - 0.35) / 1.3, t, 1); carry('straw'); noHat(pell); } }); pell.neck.rotation.x = -0.3 * ramp(t, 0.4, 0.3);
   push([-67.6, 6.6, -4.4, -74, 6.4, -13.4, 50], [-67.8, 6.6, -4.6, -74, 6.6, -13.4, 50], t, d); }, 'And');
 // 24 Mochi looked up at the nest. Then at his head.
-S(24, (t, d) => { street(t, { skip: (x) => x > -81 && x < -74 }); pellSits(); stand(mochi, MOX, MOZ, MORY, 'smile', 0); mochi.neck.rotation.x = -0.7; mochi.neck.rotation.y = -0.4; nestBig(t); push([-72.3, 3.2, -13.1, -86.6, 11.0, -14.4, 56], [-72.5, 3.2, -13.1, -86.6, 11.2, -14.4, 56], t, d); });
+S(24, (t, d) => { street(t, { skip: (x) => x > -81 && x < -74 }); pellSits(); stand(mochi, MOX, MOZ, MORY, 'smile', 0); mochi.neck.rotation.x = -0.7; mochi.neck.rotation.y = -0.4; nestBig(t); push([-68.4, 3.8, -12.9, -86.6, 10.0, -14.4, 54], [-68.6, 3.8, -12.9, -86.6, 10.2, -14.4, 54], t, d); });
 S(24, (t, d) => { street(t, { skip: (x) => x > -81 && x < -74 }); pellSits(); pell.neck.rotation.y = 0.25; stand(mochi, MOX, MOZ, MORY, 'smile', 0); mochi.neck.rotation.x = 0.1; push([-77.5, 7.6, -8.4, -80.2, 4.2, -15.2, 44], [-77.6, 7.5, -8.7, -80.2, 4.2, -15.2, 42], t, d); }, 'Then');
 // 25 Your head looks cold.
 S(25, (t, d) => { street(t, { skip: (x) => x > -81 && x < -74 }); pellSits(); stand(mochi, MOX, MOZ, MORY, 'smile', 0); mochi.neck.rotation.x = -0.1; cu(mochi, t, d, { dist: 6, yaw: 0.25, ty: 0, up: 0.4, fov: 38, push: 0.4 }); });
@@ -205,7 +205,7 @@ S(36, (t, d) => { street(t, { mood: 'dusk' }); porchPell(t, 'smile'); cu(pell, t
 const finale = (t, px) => { md('day'); A(pell, px, SWZ, -PI / 2, WALK); face(pell, 'smile'); onHead(pell, { t, sit: 1 }); };
 S(37, (t, d, wt) => { const px = -30 - t * 0.9; finale(t, px); walkP(pell, t, 4.4, 0.3); street(t, { watch: [px, SWZ] }); const tt = wt('tip') - 0.2;
   stand(milo, -38.6, -7.5, PI / 2 + 0.2, 'happy'); stand(mochi, -42.6, -7.6, PI / 2 + 0.3, 'happy'); tipHat(milo, (t - tt) / 1.6); earTip(mochi, (t - tt - 0.1) / 1.2);
-  push([-32.0, 5.6, 6.6, -34.5, 4.0, -7.6, 56], [-32.2, 5.6, 6.2, -34.5, 4.0, -7.6, 56], t, d); });
+  push([-35.0, 6.0, 12.0, -35.0, 4.0, -7.6, 50], [-35.2, 6.0, 11.4, -35.0, 4.0, -7.6, 50], t, d); });
 S(37, (t, d, wt) => { finale(t, -33); const tb = wt('tips') - 0.25; onHead(pell, { t, sit: 1, bow: pulse(t, tb, 1.1) }); cu(pell, t, d, { dist: 8.6, yaw: -0.45, ty: 0.8, up: 0.5, fov: 38, push: 0.5 }); }, 'his');
 shots.sort((a, b) => a.t - b.t); shots[0].t = 0;
 
