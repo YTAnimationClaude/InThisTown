@@ -9,3 +9,5 @@
 Be honest: if the last cookie in the jar had been sitting there for sixty years, would you take a bite? 🍪👇
 
 ## Voice
+Voice: one generation on 2026-11-27, 35 lines, 2193 characters.
+Take check: every line matches the script in the raw recording. Line 12 ("And Dash watched the cookie.") runs "watched the" together, so it can sound like "watch the"; kept as connected speech, not re-recorded.
