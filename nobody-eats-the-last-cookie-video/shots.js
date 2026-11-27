@@ -164,8 +164,8 @@ S(22, (t, d) => { md('morning'); shadowHalf = 36; const z = Math.max(-17.5, -11.
 const KN = [0.0, 0.36, 0.72];
 const knockK = (t, t0) => KN.reduce((a, k) => a + pulse(t, t0 + k, 0.2), 0);
 S(22, (t, d, wt) => { md('morning'); const k = knockK(t, 0.12); stand(milo, -48.9, -17.55, PI, 'flat'); milo.o.baseY = PORCH; reach(milo, 'R', new THREE.Vector3(DX - 0.4, 3.6, DOORZ + 0.52 + 0.3 * (1 - Math.min(1, k * 1.2))), { zr: [-0.3, 0.6] });
-  push([-55.6, 5.4, -13.4, -50.0, 4.0, -18.8, 38], [-55.3, 5.35, -13.9, -50.0, 4.0, -18.8, 38], t, d); }, 'knocked');
-S(22, (t, d) => { md('morning'); stand(milo, DX + 0.8, -17.55, PI, 'flat'); milo.o.baseY = PORCH; look(milo, 0.2, -0.05); push([-55.6, 5.2, -11.6, -49.8, 4.6, -19.4, 36], [-55.4, 5.15, -12.1, -49.8, 4.6, -19.4, 36], t, d); }, 'Nobody');
+  push([-57.4, 5.3, -17.0, -50.0, 4.3, -19.0, 46], [-57.0, 5.25, -17.2, -50.0, 4.3, -19.0, 46], t, d); }, 'knocked');
+S(22, (t, d) => { md('morning'); stand(milo, DX + 0.8, -17.55, PI, 'flat'); milo.o.baseY = PORCH; look(milo, 0.2, -0.05); push([-41.2, 5.4, -16.6, -49.6, 4.7, -19.2, 44], [-41.6, 5.35, -16.8, -49.6, 4.7, -19.2, 44], t, d); }, 'Nobody');
 S(22, (t, d) => { md('morning'); stand(milo, -50.15, -17.15, PI, 'shock'); milo.o.baseY = PORCH; reach(milo, 'L', new THREE.Vector3(-48.65, 4.4, -18.88), { zr: [-0.15, 0.6] }); push([-44.6, 5.6, -10.2, -49.2, 4.2, -19.0, 34], [-44.8, 5.55, -10.7, -49.2, 4.2, -19.0, 34], t, d); }, 'door', 1);
 // 23 Dash was sitting at the kitchen table, very still, staring at his toast.
 const DSZ = 146.4;
@@ -187,7 +187,7 @@ S(27, (t, d) => { kitchen(); dashSits(); push([KX + 1.0, KTOP + 2.4, KZ + 1.6, K
 S(27, (t, d) => { kitchen(); dashSits(); const a = -0.35 + 0.4 * sm(t / d); cam([KX + Math.sin(a) * 4.2, KTOP + 9.5, KZ + 0.4 + Math.cos(a) * 4.2, KX, KTOP, KZ + 0.1, 52]); }, 'Like');
 // 28 And in the middle of the table, written in crumbs, there was a note.  29 Now we're even.
 S(28, (t, d) => { kitchen(); dashSits(); push([KX + 0.2, KTOP + 6.4, KZ + 6.4, KX, KTOP, KZ + 0.3, 46], [KX + 0.2, KTOP + 5.6, KZ + 5.0, KX, KTOP, KZ + 0.5, 44], t, d); });
-S(28, (t, d) => { kitchen(); dashSits(); push([KX, KTOP + 7.0, KZ + 3.2, KX, KTOP, KZ + 0.7, 30], [KX, KTOP + 6.5, KZ + 2.9, KX, KTOP, KZ + 0.7, 30], t, d); }, 'crumbs');
+S(28, (t, d) => { kitchen(); dashSits(); push([KX, KTOP + 7.6, KZ + 3.5, KX, KTOP, KZ + 0.7, 34], [KX, KTOP + 7.3, KZ + 3.3, KX, KTOP, KZ + 0.7, 34], t, d); }, 'crumbs');
 // 30 I looked at Dash. Dash looked at his toast.
 S(30, (t, d) => { kitchen(); dashSits(); stand(milo, KX + 1.2, 156.4, PI, 'shock'); look(milo, 0, 0.1); cu(milo, t, d, { dist: 6.8, yaw: 0.12, push: 0.4 }); });
 S(30, (t, d) => { kitchen(); dashSits('smile', 0.45); const h = headP(dash); push([KX - 0.6, h.y + 0.3, DSZ + 5.8, KX, h.y - 0.4, DSZ, 34], [KX - 0.5, h.y + 0.25, DSZ + 5.2, KX, h.y - 0.4, DSZ, 34], t, d); }, 'Dash', 1);
