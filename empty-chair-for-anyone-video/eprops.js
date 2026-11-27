@@ -20,22 +20,54 @@ const SEATS = { mom: [395.6, TZ, PI / 2], empty: [412.4, TZ, -PI / 2], milo: [39
 const EX = SEATS.empty[0], EZ = SEATS.empty[1];
 const DCH = {}; for (const [k, col] of [['mom', '#2bb5a6'], ['empty', '#c8553d'], ['milo', '#ff8a1f'], ['mochi', '#ff9ec4'], ['gran', '#b06ad9']]) { DCH[k] = mkDchair(col); const [x, z, ry] = SEATS[k]; DCH[k].position.set(x, 0, z); DCH[k].rotation.y = ry; DCH[k].userData.home = [x, z, ry]; }
 // a place setting: plate, mashed potatoes, peas, a glass of milk. Local: towards the diner = +z
+// (review fix 2026-11-27: smooth, high-resolution food and dishes that never overlap; the owner found the old ones low quality and merging)
+const lathe = (pts, seg, mat) => { const g = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m; };
+const PLR = 0.72;                                          // plate radius: neighbouring plates keep at least 0.15 apart
+const PLATEM = M('#fbfbf8', { roughness: 0.28 }), RIMM = M('#5b8fd9', { roughness: 0.35 });
+const MASHM = M('#fff0c2', { roughness: 0.85 }), BUTM = M('#ffd84d', { roughness: 0.25, emissive: '#ffb300', emissiveIntensity: 0.08 });
+const PEAMS = ['#5cbf3a', '#66c944', '#52b333'].map(c => M(c, { roughness: 0.38 }));
+const GLASSM = M('#e6f4ff', { transparent: true, opacity: 0.32, roughness: 0.05, metalness: 0.1, depthWrite: false, side: THREE.DoubleSide }), MILKM = M('#fcfcf7', { roughness: 0.3 });
+function mkPlate(parent, y) { const g = new THREE.Group(); g.position.y = y; parent.add(g);
+  g.add(lathe([[0, 0], [0.44, 0], [0.47, 0.012], [0.5, 0.035], [PLR - 0.04, 0.072], [PLR, 0.088], [PLR - 0.01, 0.1], [PLR - 0.05, 0.092], [0.5, 0.055], [0.47, 0.046], [0, 0.046]], 72, PLATEM));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(PLR - 0.075, 0.012, 8, 72), RIMM); rim.rotation.x = PI / 2; rim.position.y = 0.088; g.add(rim);   // a blue line on the rim, raised clear of the glaze
+  return g; }
+function mkMash(parent, x, z, r = 0.27, h = 0.22) { const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+  const pts = [[0, 0]]; for (let k = 0; k <= 14; k++) { const a = k / 14; pts.push([r * Math.cos(a * PI / 2) * (1 + 0.05 * Math.sin(k * 1.7)), h * Math.sin(a * PI / 2)]); }
+  pts[pts.length - 1] = [0.06, h + 0.015]; pts.push([0.02, h + 0.06], [0, h + 0.065]);   // a soft swirl on top
+  g.add(lathe(pts, 40, MASHM));
+  { const b = at(rbox(0.13, 0.05, 0.13, BUTM, 0.02), 0.03, h + 0.02, 0.02, 0.18, 0.5, 0.12); b.castShadow = true; g.add(b); }
+  return g; }
+function mkPeas(parent, x, z, n = 19, seed = 17) { const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g); const r = rng(seed), got = [], R = 0.05, geo = new THREE.SphereGeometry(R, 18, 14);
+  for (let tries = 0; got.length < n && tries < 4000; tries++) { const a = r() * TAU, d = Math.sqrt(r()) * 0.15, px = Math.cos(a) * d * 0.95, pz = Math.sin(a) * d * 1.45;
+    const layer = tries > 1500 ? 1 : 0, py = R + layer * R * 1.45; if (got.some(([qx, qy, qz]) => (qx - px) ** 2 + (qz - pz) ** 2 + (qy - py) ** 2 < (2.02 * R) ** 2)) continue;
+    if (layer && (d > 0.09 || got.filter(([qx, qy, qz]) => qy < R * 1.1 && (qx - px) ** 2 + (qz - pz) ** 2 < (1.9 * R) ** 2).length < 2)) continue; got.push([px, py, pz]); }
+  got.forEach(([px, py, pz], i) => { const m = new THREE.Mesh(geo, PEAMS[i % 3]); m.position.set(px, py, pz); m.castShadow = true; g.add(m); }); return g; }
+function mkGlass(parent, x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  const milkGeo = new THREE.CylinderGeometry(0.216, 0.198, 0.62, 48); milkGeo.translate(0, 0.31, 0); const milk = new THREE.Mesh(milkGeo, MILKM); milk.position.y = 0.062; milk.castShadow = true; g.add(milk);   // base at the glass floor; scale.y = how full
+  const gl = lathe([[0, 0], [0.205, 0], [0.222, 0.012], [0.25, 0.86], [0.236, 0.865], [0.226, 0.86], [0.2, 0.055], [0, 0.055]], 48, GLASSM); gl.castShadow = false; gl.renderOrder = 2; g.add(gl);
+  g.userData.milk = milk; return g; }
+const milkLevel = (milk, m) => { milk.scale.y = Math.max(0.03, m); milk.visible = true; };
 function mkPlace(full = true) { const g = new THREE.Group(); TBL.add(g);
-  const plate = cyl(0.78, 0.07, M('#ffffff', { roughness: 0.35 }), 0, TTOP + 0.05, 0, g, 28); cyl(0.55, 0.075, M('#eef1f6', { roughness: 0.35 }), 0, TTOP + 0.055, 0, g, 28);
-  const pot = new THREE.Group(); g.add(pot); for (const [dx, dz, r] of [[-0.2, 0.05, 0.36], [0.02, -0.12, 0.3], [-0.05, 0.18, 0.26]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), M('#fff1c4', { roughness: 0.9 })); m.scale.y = 0.62; m.position.set(dx, TTOP + 0.1, dz); m.castShadow = true; pot.add(m); }
-  { const b = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), M('#ffd43b', { roughness: 0.3 })); b.scale.y = 0.5; b.position.set(-0.12, TTOP + 0.3, 0.02); pot.add(b); }   // a pat of butter
-  const peas = new THREE.Group(); g.add(peas); { const r = rng(17); for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), M('#5fbf3f', { roughness: 0.5 })); m.position.set(0.3 + (r() - 0.5) * 0.36, TTOP + 0.15, -0.05 + (r() - 0.5) * 0.5); peas.add(m); } }
-  const glass = new THREE.Group(); glass.position.set(1.2, TTOP, 0.35); g.add(glass);
-  const milk = cyl(0.21, 0.7, M('#fbfbf6', { roughness: 0.4 }), 0, 0.37, 0, glass, 16); cyl(0.25, 0.86, M('#dff2ff', { transparent: true, opacity: 0.3, roughness: 0.1 }), 0, 0.43, 0, glass, 16);
+  const plate = mkPlate(g, TTOP + 0.035);
+  const pot = mkMash(plate, -0.2, 0.02, 0.245, 0.21); pot.position.y = 0.046;
+  const peas = mkPeas(plate, 0.29, -0.01, 22); peas.position.y = 0.046;
+  const glass = new THREE.Group(); glass.position.set(1.2, TTOP, 0.35); g.add(glass); const gw = mkGlass(glass, 0, 0, 0); const milk = gw.userData.milk;
   g.userData = { pot, peas, glass, milk, plate }; return g; }
 const PLACE = {}; for (const k of Object.keys(SEATS)) { const p = mkPlace(); const [x, z, ry] = SEATS[k]; p.rotation.y = ry + PI; PLACE[k] = p;
-  if (k === 'mom' || k === 'empty') p.position.set(Math.sign(x - TBX) * 4.6, 0, 0); else p.position.set(x - TBX, 0, -1.25); }
+  if (k === 'mom' || k === 'empty') p.position.set(Math.sign(x - TBX) * 5.4, 0, 0); else p.position.set((x - TBX) * 0.92, 0, -1.3); }
 // a glass cover over the empty chair's plate at night, the salt shaker, the bowls in the middle
 const DOME = new THREE.Mesh(new THREE.SphereGeometry(1.0, 24, 12, 0, TAU, 0, PI / 2), M('#e8f6ff', { transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0.1 })); DOME.scale.y = 0.75; TBL.add(DOME);
 { const k = cyl(0.12, 0.2, M('#d7dbe6', { metalness: 0.6, roughness: 0.3 }), 0, 0.78, 0, DOME, 10); k.scale.y = 1 / 0.75; }
 const SALT = new THREE.Group(); TBL.add(SALT); cyl(0.2, 0.5, M('#ffffff', { roughness: 0.3 }), 0, TTOP + 0.25, 0, SALT, 14); { const c = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 8, 0, TAU, 0, PI / 2), M('#c0c6d4', { metalness: 0.7, roughness: 0.3 })); c.position.y = TTOP + 0.5; SALT.add(c); }
-{ const b = new THREE.Group(); b.position.set(-2.0, 0, 0.95); TBL.add(b); cyl(0.85, 0.5, M('#3f66b8', { roughness: 0.4 }), 0, TTOP + 0.25, 0, b, 24, 0.6); for (const [dx, dz, r] of [[0, 0, 0.55], [0.25, 0.2, 0.4], [-0.2, -0.2, 0.42]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), M('#fff1c4', { roughness: 0.9 })); m.scale.y = 0.6; m.position.set(dx, TTOP + 0.5, dz); b.add(m); } }
-{ const b = new THREE.Group(); b.position.set(2.0, 0, 0.95); TBL.add(b); cyl(0.7, 0.42, M('#ffd43b', { roughness: 0.4 }), 0, TTOP + 0.21, 0, b, 24, 0.5); const r = rng(9); for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), M('#5fbf3f', { roughness: 0.5 })); m.position.set((r() - 0.5) * 0.9, TTOP + 0.42 + r() * 0.06, (r() - 0.5) * 0.9); b.add(m); } }
+function mkBowl(x, z, R, H, col) { const b = new THREE.Group(); b.position.set(x, TTOP, z); TBL.add(b);
+  b.add(lathe([[0, 0], [R * 0.55, 0], [R * 0.6, 0.03], [R * 0.9, H * 0.55], [R, H], [R - 0.05, H + 0.02], [R - 0.08, H], [R * 0.88, H * 0.6], [R * 0.5, 0.07], [0, 0.07]], 64, M(col, { roughness: 0.22 })));
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(R - 0.03, 0.022, 10, 64), M('#ffffff', { roughness: 0.3 })); lip.rotation.x = PI / 2; lip.position.y = H + 0.012; b.add(lip); return b; }
+{ const b = mkBowl(-2.0, 0.95, 0.85, 0.5, '#3f66b8'); const m = mkMash(b, 0, 0, 0.6, 0.4); m.position.y = 0.24; }                                     // mashed potatoes
+{ const b = mkBowl(2.0, 0.95, 0.72, 0.42, '#ffd43b'); const r = rng(9), geo = new THREE.SphereGeometry(0.07, 16, 12), got = [];                         // peas, heaped
+  for (let tries = 0; got.length < 60 && tries < 2000; tries++) { const a = r() * TAU, d = Math.sqrt(r()) * 0.5, px = Math.cos(a) * d, pz = Math.sin(a) * d, py = 0.34 + 0.12 * (1 - d / 0.5) + (r() < 0.3 ? 0.07 : 0);
+    if (got.some(([qx, qy, qz]) => (qx - px) ** 2 + (qy - py) ** 2 + (qz - pz) ** 2 < 0.0196)) continue; got.push([px, py, pz]); }
+  { const fill = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.45, 0.24, 48), M('#3f8f2a', { roughness: 0.6 })); fill.position.y = 0.24; b.add(fill); }   // the peas below the top layer
+  got.forEach(([px, py, pz], i) => { const m = new THREE.Mesh(geo, PEAMS[i % 3]); m.position.set(px, py, pz); m.castShadow = true; b.add(m); }); }
 { const c = new THREE.Group(); c.position.set(0, 0, 1.0); TBL.add(c); cyl(0.3, 0.2, M('#d9a441', { metalness: 0.6, roughness: 0.3 }), 0, TTOP + 0.1, 0, c, 14); cyl(0.12, 1.0, M('#fff6e0', { roughness: 0.6 }), 0, TTOP + 0.7, 0, c, 12);
   const fl = new THREE.Sprite(GLOW('rgba(255,250,220,1)', 'rgba(255,190,90,0.6)')); fl.scale.setScalar(0.7); fl.position.y = TTOP + 1.35; c.add(fl); TBL.userData.candle = fl; }
 const tableLight = new THREE.PointLight('#ffc98a', 0, 40, 1.6); tableLight.position.set(TBX, 9, TZ + 2); scene.add(tableLight);
@@ -85,11 +117,56 @@ const STOOP = rb(5.2, 0.75, 2.6, { fab: 'concrete', c: '#b9bcc6' }, PH.x, 0.075,
 const PLAMPM = M('#fff3b0', { emissive: '#ffcf70', emissiveIntensity: 2.0 }); rb(0.6, 0.8, 0.5, PLAMPM, PH.x + 2.6, 7.3, PH.z + 0.3, scene, 0.12); box(0.8, 0.14, 0.7, '#2b2d42', PH.x + 2.6, 7.76, PH.z + 0.3);
 const PGLOW = new THREE.Sprite(GLOW('rgba(255,245,210,1)', 'rgba(255,200,110,0.5)')); PGLOW.scale.setScalar(3.6); PGLOW.position.set(PH.x + 2.6, 7.3, PH.z + 0.7); scene.add(PGLOW);
 const porchLight = new THREE.PointLight('#ffcf80', 0, 26, 1.5); porchLight.position.set(PH.x + 2.2, 7.0, PH.z + 2.5); scene.add(porchLight);
-// the can (and its spoon) in Pell's hands; a second can for the doorway
-function mkCan() { const g = new THREE.Group(); cyl(0.36, 0.86, M('#b9c0cc', { metalness: 0.7, roughness: 0.35 }), 0, 0, 0, g, 16); cyl(0.37, 0.5, M('#e07a2f', { roughness: 0.5 }), 0, 0, 0, g, 16);
-  const l = label('BEANS', 0.52, 0.26, { bg: '#e07a2f', fg: '#fffdf2' }); l.position.set(0, 0, 0.375); g.add(l); return g; }
+// the can (and its spoon) in Pell's hands; the lid is on at the door (his can opener is electric), off on the porch
+// (review fix 2026-11-27: the owner saw Pell "not really eating" and the spoon and beans moving strangely; now the can is held upright and open,
+//  and the spoon goes from the beans to his mouth: eatAt() below)
+function mkCan() { const g = new THREE.Group(); const TIN = M('#c3c9d4', { metalness: 0.7, roughness: 0.3, side: THREE.DoubleSide });
+  g.add(lathe([[0, -0.43], [0.35, -0.43], [0.36, -0.41], [0.36, 0.4], [0.37, 0.42], [0.355, 0.43], [0.34, 0.41], [0.34, -0.4], [0, -0.4]], 40, TIN));   // an open tin with a rolled rim
+  for (const y of [-0.3, 0.3]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.362, 0.012, 6, 40), TIN); r.rotation.x = PI / 2; r.position.y = y; g.add(r); }
+  { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.372, 0.372, 0.46, 40, 1, true), M('#e07a2f', { roughness: 0.5 })); g.add(l); }
+  const lab = label('BEANS', 0.52, 0.26, { bg: '#e07a2f', fg: '#fffdf2' }); lab.position.set(0, 0, 0.378); g.add(lab);
+  const beans = new THREE.Group(); g.add(beans); beans.position.y = 0.3; { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.335, 0.04, 40), M('#9a3f1c', { roughness: 0.35 })); beans.add(s); const r = rng(5), geo = new THREE.SphereGeometry(0.06, 12, 9);
+    for (let i = 0; i < 22; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 0.27, m = new THREE.Mesh(geo, M(i % 2 ? '#c65a25' : '#b04a1e', { roughness: 0.3 })); m.scale.set(1.35, 0.6, 0.85); m.rotation.y = r() * PI; m.position.set(Math.cos(a) * d, 0.025, Math.sin(a) * d); beans.add(m); } }
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.03, 40), TIN); lid.position.y = 0.415; g.add(lid);
+  g.userData = { beans, lid }; return g; }
 const CANH = mkCan(); CANH.position.set(0, -1.15, 0.42); walker.aL.el.add(CANH);
-const SPOON = new THREE.Group(); SPOON.position.set(0, -1.08, 0.2); walker.aR.el.add(SPOON); SPOON.add(at(rbox(0.1, 0.1, 1.0, M('#d7dbe6', { metalness: 0.7, roughness: 0.3 }), 0.03), 0, 0, 0.4)); { const b = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), M('#d7dbe6', { metalness: 0.7, roughness: 0.3 })); b.scale.set(1, 0.4, 1.3); b.position.set(0, 0, 0.95); SPOON.add(b); }
+// the spoon, gripped through the middle of Pell's right fist; +z runs from the fist to the bowl (SPB, 1.35 out)
+const SPN = 1.35; const SPOON = new THREE.Group(); SPOON.position.set(0, -0.85, 0); walker.aR.el.add(SPOON);
+{ const SM = M('#e3e7ef', { metalness: 0.75, roughness: 0.22, side: THREE.DoubleSide }); SPOON.add(at(rbox(0.13, 0.06, 1.25, SM, 0.03), 0, 0, 0.48));
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 12, 0, TAU, PI / 2, PI / 2), SM); b.scale.set(1, 0.5, 1.35); b.position.set(0, 0.02, SPN); SPOON.add(b); }
+const SPB = new THREE.Group(); SPB.position.set(0, 0.0, SPN); SPOON.add(SPB); const SPBM = [M('#c65a25', { roughness: 0.3 }), M('#b04a1e', { roughness: 0.3 })]; { const r = rng(8), geo = new THREE.SphereGeometry(0.055, 10, 8); for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(geo, SPBM[i % 2]); m.scale.set(1.3, 0.6, 0.85); m.position.set((r() - 0.5) * 0.16, 0.0 + (i > 2 ? 0.04 : 0), (r() - 0.5) * 0.24); SPB.add(m); } }
+// two-bone reach: the grip (gx, gy, gz in the forearm) goes to world point F. The elbow bends forward and never sharper than 0.8 rad
+// (visual rule), so a point too close is met as near as the arm allows. The elbow points towards `pole` (body frame, x outwards for either
+// arm, then up, forward), by default out and down, so the arm keeps clear of the body and the head.
+const _rv = new THREE.Vector3(), _rf = new THREE.Vector3(), _rp = new THREE.Vector3(), _re = new THREE.Vector3(), _m1 = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _x1 = new THREE.Vector3(), _x2 = new THREE.Vector3(), _rq = new THREE.Quaternion(), _rq2 = new THREE.Quaternion();
+function reach(c, arm, F, grip = [0, -0.85, 0], pole = [0.8, -0.6, -0.1]) { const sh = arm.sh, body = sh.parent; body.updateWorldMatrix(true, false);
+  _rf.copy(F); body.worldToLocal(_rf).sub(sh.position); const d = _rf.length(); const [gx, gy, gz] = grip;
+  const v = (th) => _rv.set(gx, -1 + gy * Math.cos(th) + gz * Math.sin(th), -gy * Math.sin(th) + gz * Math.cos(th));
+  let lo = 0, hi = 0.8; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (v(m).length() > d) lo = m; else hi = m; }
+  const th = (lo + hi) / 2; arm.el.rotation.set(-th, 0, 0); v(th).normalize(); _rf.normalize();
+  _re.set(_rv.x * _rv.y, -1 + _rv.y * _rv.y, _rv.z * _rv.y);   // the elbow's offset from the shoulder-grip line, at rest
+  _re.normalize(); _rp.set(pole[0] * Math.sign(sh.position.x), pole[1], pole[2]); _rp.addScaledVector(_rf, -_rp.dot(_rf)).normalize();                       // where it should point
+  _m1.makeBasis(_rv, _re, _x1.crossVectors(_rv, _re)); _m2.makeBasis(_rf, _rp, _x2.crossVectors(_rf, _rp)); _m2.multiply(_m1.transpose()); sh.quaternion.setFromRotationMatrix(_m2); }
+// keep a held object upright, facing where the holder faces
+function upright(o, c) { o.parent.updateWorldMatrix(true, false); o.parent.getWorldQuaternion(_rq); _rq2.setFromAxisAngle(new THREE.Vector3(0, 1, 0), c.root.rotation.y); o.quaternion.copy(_rq.invert().multiply(_rq2)); }
+// the point just in front of a character's mouth
+function mouthAt(c) { const f = Object.values(c.faces).find(x => x.visible); const p = wpos(f), ry = c.root.rotation.y; return p.add(new THREE.Vector3(Math.sin(ry) * 0.3, -0.24, Math.cos(ry) * 0.3)); }
+// Pell eats: u = phase of one spoonful (0 scoop in the dish, 0.2-0.45 up to the mouth, 0.45-0.62 at the mouth, 0.62-0.85 back down)
+// dish = a world point in the food; the spoon's bowl follows it exactly, the fist follows the bowl
+function eatAt(c, u, dish, o = {}) { u = ((u % 1) + 1) % 1; const ry = c.root.rotation.y, fw = new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)), sd = new THREE.Vector3(Math.cos(ry), 0, -Math.sin(ry));
+  const up = u < 0.2 ? 0 : u < 0.45 ? smooth((u - 0.2) / 0.25) : u < 0.62 ? 1 : u < 0.85 ? 1 - smooth((u - 0.62) / 0.23) : 0;
+  const stir = u < 0.2 ? Math.sin(u / 0.2 * PI) : 0;
+  c.neck.rotation.x = (o.nod ?? 0.12) * up - 0.06 * pulse(u, 0.6, 0.3);                     // he leans into the spoonful, then chews
+  const M0 = mouthAt(c), D = dish.clone().add(new THREE.Vector3(0, -0.04 * stir, 0)).addScaledVector(fw, 0.05 * stir);
+  const B = D.clone().lerp(M0, up); B.y += 0.35 * Math.sin(up * PI);                         // the bowl's path: an arc from the dish to the mouth
+  const dDish = o.dirDish || [0.45, 0.85, -0.15], dMouth = o.dirMouth || [0.5, -0.45, 0.75];  // where the fist sits from the bowl: [side, up, forward]
+  const dv = (a) => new THREE.Vector3().addScaledVector(sd, a[0]).add(new THREE.Vector3(0, a[1], 0)).addScaledVector(fw, a[2]).normalize();
+  const dir = dv(dDish).lerp(dv(dMouth), up).normalize(); const F = B.clone().addScaledVector(dir, SPN);
+  SPOON.visible = true; reach(c, c.aR, F, [0, -0.85, 0], o.pole); SPOON.position.set(0, -0.85, 0); SPOON.lookAt(B);
+  SPOON.translateZ(Math.max(-0.35, Math.min(0.2, wpos(SPOON).distanceTo(B) - SPN)));          // the handle slides in the fist, so the bowl stops at the target and never goes into the face
+  SPB.visible = u > 0.12 && u < 0.5; const fc = o.food || ['#c65a25', '#b04a1e']; SPBM[0].color.set(fc[0]); SPBM[1].color.set(fc[1]);                                                          // a spoonful: picked up in the dish, gone at the mouth
+  face(c, u > 0.36 && u < 0.5 ? 'talk' : (o.f || 'flat'));
+  return { B, F }; }
 // drips from Pell's hat brim while he stands in the doorway
 const DRIPS = [...Array(6)].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 5), new THREE.MeshBasicMaterial({ color: '#cfe4ff', transparent: true, opacity: 0.8 })); m.scale.y = 2.2; m.visible = false; scene.add(m); return m; });
 // ---------- rain that only falls outside (never in the living room) ----------
@@ -105,17 +182,18 @@ MOODS.storm2 = { ...MOODS.storm, win: '#1a2030', wi: 0.0, li: 0.0 }; CLOUDCOL.st
 [walker, gran, mochi].forEach(registerColliders);
 // dinner as it is set on a normal evening
 function ereset() { for (const k of Object.keys(DCH)) { const [x, z, ry] = DCH[k].userData.home; DCH[k].position.set(x, 0, z); DCH[k].rotation.set(0, ry, 0); DCH[k].visible = true; }
-  for (const p of Object.values(PLACE)) { p.visible = true; p.userData.pot.visible = p.userData.peas.visible = true; p.userData.milk.scale.y = 1; p.userData.milk.position.y = 0.37; p.userData.glass.visible = true; p.userData.glass.position.set(1.2, TTOP, 0.35); p.userData.glass.rotation.set(0, 0, 0); if (p.userData.glass.parent !== p) p.add(p.userData.glass); }
-  DOME.visible = false; SALT.position.set(-3.6, 0, 1.3); SALT.visible = true; tableLight.intensity = 0; roomLight.intensity = 0; NOOKZ.light.intensity = NOOKD.light.intensity = 0; moonLight.intensity = 0; TBL.userData.candle.visible = true; BLANKET.visible = false; CRACK.visible = false; HPLATE.visible = false; HGLASS.visible = false; ROBE.visible = false; CANH.visible = false; SPOON.visible = false;
+  for (const p of Object.values(PLACE)) { p.visible = true; p.userData.pot.visible = p.userData.peas.visible = true; milkLevel(p.userData.milk, 1); p.userData.glass.visible = true; p.userData.glass.position.set(1.2, TTOP, 0.35); p.userData.glass.rotation.set(0, 0, 0); if (p.userData.glass.parent !== p) p.add(p.userData.glass); }
+  DOME.visible = false; SALT.position.set(-3.6, 0, 1.3); SALT.visible = true; tableLight.intensity = 0; roomLight.intensity = 0; NOOKZ.light.intensity = NOOKD.light.intensity = 0; moonLight.intensity = 0; TBL.userData.candle.visible = true; BLANKET.visible = false; CRACK.visible = false; HPLATE.visible = false; HGLASS.visible = false; ROBE.visible = false; CANH.visible = false; SPOON.visible = false; CANH.quaternion.identity(); CANH.position.set(0, -1.15, 0.42); SPOON.quaternion.identity(); CANH.userData.lid.visible = true; CANH.userData.beans.visible = false;
   porchLight.intensity = 0; PGLOW.visible = false; PLAMPM.emissiveIntensity = 0.0; RAIN2.visible = false; DRIPS.forEach(d => d.visible = false); WK.lad.visible = false; }
 
 // the plate Mom carries (on top of her right fist) and the glass Pell drinks from (in his right fist); both kept level by holdLevel()
 const HPW = new THREE.Group(); HPW.position.set(0, -0.86, 0); mom.aR.el.add(HPW); const HPLATE = mkPlace(); HPW.add(HPLATE); HPLATE.position.set(0, -TTOP + 0.52, 0.2); HPLATE.userData.glass.visible = false;
-const HGW = new THREE.Group(); HGW.position.set(0, -0.86, 0); walker.aR.el.add(HGW); const HGLASS = new THREE.Group(); HGW.add(HGLASS); HGLASS.position.set(0, 0.1, 0.05);
-{ const milk = cyl(0.21, 0.7, M('#fbfbf6', { roughness: 0.4 }), 0, 0.37, 0, HGLASS, 16); cyl(0.25, 0.86, M('#dff2ff', { transparent: true, opacity: 0.3, roughness: 0.1 }), 0, 0.43, 0, HGLASS, 16); HGLASS.userData.milk = milk; }
+const HGW = new THREE.Group(); HGW.position.set(0, -0.86, 0); walker.aR.el.add(HGW); const HGLASS = mkGlass(HGW, 0, 0.1, 0.05);
 function holdLevel(w, arm) { w.rotation.set(-(arm.sh.rotation.x + arm.el.rotation.x), 0, -(arm.sh.rotation.z + arm.el.rotation.z)); }
 const PSIT = -0.12;                                       // Pell's soles on the stoop shot (set after measuring)
 registerColliders(mom); registerColliders(walker);
+// the spoon is not part of Pell's arm for the collision scan: it is meant to dip into the can and the plate (its clearance from his face is kept by eatAt)
+for (const l of walker.links) l.parts = l.parts.filter(q => { let o = q.mesh; while (o && o !== SPOON) o = o.parent; return !o; });
 
 DYNP.push(BLANKET, DOME, SALT, ...DRIPS);                // props that move or hide: the collision scan follows them
 // the living room's fourth wall (z = 25), seen through the window from the street and behind close-ups; it steps aside for cameras beyond it

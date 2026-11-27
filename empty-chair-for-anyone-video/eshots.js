@@ -87,9 +87,14 @@ S(22, (t, d) => { sofa('sad'); gran.neck.rotation.x = 0.1; push([391.2, 5.6, 12.
 S(22, (t, d) => { sofa('smile', 'sad', 'sad'); cu(gran, t, d, { dist: 6.8, yaw: 0.2, push: 0.6 }); }, 'So');
 // 23 I looked out the window. Across the street, one porch light was still on.
 const porchOn = () => { porchLight.intensity = 60; PGLOW.visible = true; PLAMPM.emissiveIntensity = 2.0; };
-function pellPorch(t, f = 'flat', eat = 1) { porchOn(); A(walker, PH.x, PH.z + 2.3, 0, PSIT); sitP(walker, 1.5); pellC(f); CANH.visible = true; SPOON.visible = true;
-  walker.aL.sh.rotation.set(-0.75, 0, -0.18); walker.aL.el.rotation.set(-0.7, 0, 0.0); const e = eat * (0.5 - 0.5 * cos(t * 3.4));
-  walker.aR.sh.rotation.set(-0.85 - 0.75 * e, 0, 0.12); walker.aR.el.rotation.set(-0.7, 0, 0); walker.neck.rotation.x = 0.2 - 0.1 * e; ground(walker); return walker; }
+// Pell on his stoop: the open can held upright in front of his belly, spoonfuls from the can to his mouth (eat > 0), or the spoon resting in the beans (eat = 0)
+const EATCFG = { canGrip: [0.7, -0.85, 0.1], can: [1.3, -0.8, 1.9], canPole: [1, 0.2, -0.3], pole: [1, -0.2, -0.4], tablePole: [1, -0.2, -0.6], porchDish: [0.95, 0.29, 0.05], porchMouth: [0.72, -0.51, 0.43], tableDish: [0.85, 0.5, 0.15], tableMouth: [0.85, -0.3, 0.45], drink: [0.45, 0.65, -0.3], drinkPole: [1, -0.3, -0.5], drinkRest: 0.2, tableCam: { yaw: -0.3, dist: 6.8, push: 0.4, ty: -0.3 } };   // tuned with check.js: no part of Pell's arms touches his body, his head or the table
+function canFront(c, open = true) { CANH.visible = true; CANH.userData.lid.visible = !open; CANH.userData.beans.visible = open;
+  const ry = c.root.rotation.y, fw = new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)), sd = new THREE.Vector3(Math.cos(ry), 0, -Math.sin(ry));
+  const [cx, cy, cz] = EATCFG.can; const K = wpos(c.aL.sh).addScaledVector(sd, cx).addScaledVector(fw, cz); K.y += cy;
+  CANH.position.set(...EATCFG.canGrip); reach(c, c.aL, K, EATCFG.canGrip, EATCFG.canPole); upright(CANH, c); return wpos(CANH).add(new THREE.Vector3(0, 0.3, 0)); }
+function pellPorch(t, f = 'flat', eat = 1) { porchOn(); A(walker, PH.x, PH.z + 2.3, 0, PSIT); sitP(walker, 1.5); pellC(f); walker.neck.rotation.x = 0; ground(walker);
+  const top = canFront(walker); eatAt(walker, eat > 0 ? t / 2.2 + 0.3 : 0.06, top, { f, nod: 0.12, dirDish: EATCFG.porchDish, dirMouth: EATCFG.porchMouth, pole: EATCFG.pole }); if (!eat) SPB.visible = false; return walker; }
 S(23, (t, d) => { night(); pellPorch(t); standC(milo, 404, -5.8, PI, 'smile'); push([404.6, 7.6, 3.6, 404, 4.6, -20, 44], [404.5, 7.4, 2.4, 404, 4.6, -20, 44], t, d); });
 S(23, (t, d) => { night(); pellPorch(t); standC(milo, 404, -5.8, PI); push([404, 6.0, -9.5, 404, 3.0, -44, 30], [404, 5.8, -11.5, 404, 3.0, -44, 26], t, d); }, 'Across');
 // 24 Mister Pell. Every night, he eats on his porch. Beans. Out of the can. All by himself.
@@ -114,7 +119,7 @@ S(28, (t, d) => { stormIn(t); family({ f: { mom: 'shock', milo: 'shock', mochi: 
 S(28, (t, d) => { stormIn(t); family({ f: { mom: 'shock', milo: 'shock', mochi: 'shock', gran: 'smile' } }); allLook(391.5, -8); gran.neck.rotation.y = -0.6 * (1 - ramp(t, 0.1, 0.5)); cu(gran, t, d, { dist: 7.0, yaw: 0, push: 0.6 }); }, 'Grandma');
 // 29 Mom opened the door. Mister Pell stood there, dripping, holding a can of beans.
 const DOORP = [391.5, -10.6];
-function pellDoor(t, f = 'flat') { standC(walker, DOORP[0], DOORP[1], 0, f); pellC(f); CANH.visible = true; walker.aL.sh.rotation.set(-0.75, 0, -0.18); walker.aL.el.rotation.set(-0.7, 0, 0);
+function pellDoor(t, f = 'flat') { standC(walker, DOORP[0], DOORP[1], 0, f); pellC(f); CANH.visible = true; CANH.userData.lid.visible = true; CANH.userData.beans.visible = false; walker.aL.sh.rotation.set(-0.75, 0, -0.18); walker.aL.el.rotation.set(-0.7, 0, 0);
   walker.aR.sh.rotation.set(0, 0, 0.1); DRIPS.forEach((dr, i) => { const k = (t * 1.4 + i / 6) % 1; dr.visible = true; dr.position.set(DOORP[0] + [0.6, 1.0, -0.4, 0.2, 0.9, -0.2][i], 6.0 - k * 5.2, DOORP[1] + [1.35, 1.3, -1.25, -1.3, -1.35, 1.4][i]); }); }
 function momDoor(k = 1, f = 'shock') { standC(mom, 395.6, -4.8, PI - 0.3, f); mom.aR.sh.rotation.set(-0.95 * k, 0, 0.05); mom.aR.el.rotation.set(-0.3 * k, 0, 0); inDoor.rotation.y = -1.45 * k; }
 S(29, (t, d) => { stormIn(t, bolt(t, d * 0.7) * 0.6); family({ skip: ['mom'] }); allLook(391.5, -8); momDoor(ramp(t, 0.2, 0.7)); pellDoor(t); push([399.5, 7.2, 8.5, 391.5, 4.6, -10, 46], [399, 7.0, 7.6, 391.5, 4.6, -10, 46], t, d); });
@@ -125,7 +130,7 @@ S(30, (t, d) => { stormIn(t); momDoor(); pellDoor(t, 'flat'); walker.aL.sh.rotat
 S(31, (t, d) => { stormIn(t); family({ skip: ['mom'], f: { milo: 'flat', mochi: 'flat', gran: 'smile' } }); allLook(392.2, -7); momDoor(1, 'flat'); pellDoor(t); push([404.5, 7.2, 14.5, 399.0, 4.2, -3.5, 50], [404.2, 7.0, 13.8, 399.0, 4.2, -3.5, 50], t, d); });
 S(31, (t, d) => { stormIn(t); momDoor(1, 'smile'); mom.root.rotation.y = PI / 2 + 0.6 * (1 - ramp(t, 0, 0.5)); mom.aL.sh.rotation.set(-1.4, 0, -0.1); mom.aL.el.rotation.set(-0.05, 0, 0); mom.aR.sh.rotation.set(-0.1, 0, 0.05); mom.aR.el.rotation.set(0, 0, 0); pellDoor(t); push([400.0, 6.6, 6.8, 393.4, 4.4, -7, 46], [399.6, 6.5, 6.2, 393.4, 4.4, -7, 46], t, d); }, 'No');
 // 32 He walked to the empty chair. He sat down very slowly, like it might bite. And we all kept eating, like this happened every night.
-S(32, (t, d) => { stormIn(t); family({ f: { milo: 'flat', mochi: 'flat', gran: 'smile' } }); const k = t / d; standC(walker, lerp(397.5, 409.8, k), -4.0, PI / 2, "flat"); walkP(walker, t, 5, 0.35); pellC('flat'); CANH.visible = true; walker.aL.sh.rotation.set(-0.75, 0, -0.18); walker.aL.el.rotation.set(-0.7, 0, 0);
+S(32, (t, d) => { stormIn(t); family({ f: { milo: 'flat', mochi: 'flat', gran: 'smile' } }); const k = t / d; standC(walker, lerp(397.5, 409.8, k), -4.0, PI / 2, "flat"); walkP(walker, t, 5, 0.35); pellC('flat'); CANH.visible = true; CANH.userData.lid.visible = true; CANH.userData.beans.visible = false; walker.aL.sh.rotation.set(-0.75, 0, -0.18); walker.aL.el.rotation.set(-0.7, 0, 0);
   for (const c of [milo, mochi, gran, mom]) lookTo(c, walker.root.position.x, walker.root.position.z, 0.8); push([405, 7.6, 17.0, 407, 4.6, -1.5, 48], [406, 7.4, 16.4, 408, 4.6, -1.5, 48], t, d); });
 S(32, (t, d) => { stormIn(t); family({ f: { mom: 'smile', milo: 'flat', mochi: 'shock', gran: 'smile' } }); allLook(EX, EZ, 0.8); const k = smooth(Math.min(1, t / (d * 0.85)));
   A(walker, EX - 1.15 + 1.15 * sin(1.5 * k) / sin(1.5), EZ, -PI / 2, 0); pellC('flat'); for (const l of [walker.lR, walker.lL]) { l.sh.rotation.x = -1.5 * k; l.el.rotation.x = 1.5 * k; } walker.body.rotation.x = 0.25 * pulse(k, 0, 1); walker.aR.sh.rotation.set(-0.12, 0, 0.05); walker.aL.sh.rotation.set(-0.12, 0, -0.05); ground(walker);
@@ -135,15 +140,21 @@ S(32, (t, d) => { stormIn(t); family({ f: { mom: 'smile', milo: 'smile', mochi: 
 S(33, (t, d) => { stormIn(t); family({ f: { mochi: 'shock' } }); pellSeat('flat'); lookTo(mochi, EX, EZ, 1); cu(mochi, t, d, { dist: 6.8, yaw: 0.35, push: 0.6 }); });
 S(33, (t, d, wt) => { stormIn(t); const k0 = wt('kicked') + 0.12; family({ f: { mochi: 'shock', milo: 'flat' } }); pellSeat('flat'); mochi.air = 0.25 * pulse(t, k0, 0.3); lookTo(mochi, EX, EZ, 1 - ramp(t, k0 + 0.1, 0.3)); lookTo(milo, SEATS.mochi[0], SEATS.mochi[1], 0.6); kidsCam(t, d); }, 'kicked');
 // 34 He ate everything. The potatoes. The peas. He even drank the milk.
+function pellEats(t, P = 1.7) { pellSeat('flat'); walker.root.position.x -= 0.8; walker.body.rotation.x = 0.2; const U = PLACE.empty.userData, n = Math.floor(t / P + 0.3);
+  const dish = n % 2 ? wpos(U.peas).add(new THREE.Vector3(0, 0.12, 0)) : wpos(U.pot).add(new THREE.Vector3(0, 0.2, 0)); return eatAt(walker, t / P + 0.3, dish, { dirDish: EATCFG.tableDish, dirMouth: EATCFG.tableMouth, pole: EATCFG.tablePole, nod: 0.1, food: n % 2 ? ['#5cbf3a', '#66c944'] : ['#fff0c2', '#fff6d8'] }); }
 const pellCam = (t, d, o = {}) => cu(walker, t, d, { dist: 7.4, yaw: 0.6, push: 0.5, ...o });
-S(34, (t, d) => { stormIn(t); family(); avoid(0.4); pellSeat('flat'); SPOON.visible = true; const e = 0.5 - 0.5 * cos(t * 6); walker.aR.sh.rotation.set(-1.0 - 0.5 * e, 0, 0.15); walker.aR.el.rotation.set(-0.75, 0, 0); walker.neck.rotation.x = 0.2 - 0.1 * e; pellCam(t, d, { ty: -0.4 }); });
+S(34, (t, d) => { stormIn(t); family(); avoid(0.4); pellEats(t); pellCam(t, d, EATCFG.tableCam); });
 S(34, (t, d) => { stormIn(t); family(); pellSeat('flat'); PLACE.empty.userData.pot.visible = false; const p = PE(); push([p.x - 1.8, 5.6, p.z + 2.0, p.x, TTOP, p.z, 30], [p.x - 1.5, 5.4, p.z + 1.7, p.x, TTOP, p.z, 30], t, d); }, 'potatoes');
 S(34, (t, d) => { stormIn(t); family(); pellSeat('flat'); PLACE.empty.userData.pot.visible = false; PLACE.empty.userData.peas.visible = false; const p = PE(); push([p.x - 1.5, 5.4, p.z + 1.7, p.x, TTOP, p.z, 30], [p.x - 1.3, 5.2, p.z + 1.4, p.x, TTOP, p.z, 30], t, d); }, 'peas');
-S(34, (t, d) => { stormIn(t); family(); avoid(0.3); pellSeat('flat'); const P = PLACE.empty.userData; P.pot.visible = P.peas.visible = false; const k = ramp(t, 0.1, 0.5) * (1 - ramp(t, d - 0.5, 0.4)); walker.aR.sh.rotation.set(-0.12 - 1.5 * k, 0, 0.05 + 0.1 * k); walker.aR.el.rotation.set(-0.25 - 0.55 * k, 0, 0);
-  if (k > 0.05) { HGLASS.visible = true; P.glass.visible = false; holdLevel(HGW, walker.aR); } const m = Math.max(0.05, 1 - ramp(t, 0.6, d - 1.1)); HGLASS.userData.milk.scale.y = m; HGLASS.userData.milk.position.y = 0.02 + 0.35 * m; P.milk.scale.y = 0.05; P.milk.position.y = 0.04; walker.neck.rotation.x = -0.2 * k;
-  pellCam(t, d, { ty: -0.2 }); }, 'drank');
+S(34, (t, d) => { stormIn(t); family(); avoid(0.3); pellSeat('flat'); const P = PLACE.empty.userData; P.pot.visible = P.peas.visible = false; milkLevel(P.milk, 0.03);
+  const k = ramp(t, 0.05, 0.35) * (1 - ramp(t, d - 0.3, 0.25)); walker.neck.rotation.x = -0.15 * k; const ry = walker.root.rotation.y, fw = new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)), sd = new THREE.Vector3(Math.cos(ry), 0, -Math.sin(ry));
+  // the glass is gripped round its middle by his right fist; its rim comes up to his mouth and tips towards him (review fix 2026-11-27: held props are gripped, never balanced on a fist)
+  const [dF, dS, dY] = EATCFG.drink; const Fd = mouthAt(walker).addScaledVector(fw, dF).addScaledVector(sd, dS); Fd.y += dY; const Fr = wpos(walker.aR.sh).addScaledVector(fw, 1.3).addScaledVector(sd, EATCFG.drinkRest); Fr.y -= 1.0;
+  reach(walker, walker.aR, Fr.lerp(Fd, k), [0, -0.86, 0], EATCFG.drinkPole); upright(HGW, walker); HGW.rotateX(-0.35 * k); HGW.rotateZ(0.3 * k); HGLASS.position.set(0, -0.35, 0);
+  if (k > 0.05) { HGLASS.visible = true; P.glass.visible = false; } milkLevel(HGLASS.userData.milk, Math.max(0.03, 1 - (t - 0.35) / Math.max(0.2, d - 0.75)));
+  pellCam(t, d, { yaw: 0.75, dist: 7.0, ty: -0.2 }); }, 'drank');
 // 35 Then he cleared his throat.
-const ate = () => { const P = PLACE.empty.userData; P.pot.visible = P.peas.visible = false; P.milk.scale.y = 0.05; P.milk.position.y = 0.04; };
+const ate = () => { const P = PLACE.empty.userData; P.pot.visible = P.peas.visible = false; milkLevel(P.milk, 0.03); };
 S(35, (t, d) => { stormIn(t); family(); pellSeat('flat'); ate(); walker.neck.rotation.x = -0.1 * pulse(t, 0.4, 0.5); walker.body.rotation.x = -0.05 * pulse(t, 0.4, 0.5); allLook(EX, EZ, ramp(t, 0.5, 0.4)); push([398.0, 7.4, 12.6, 409.0, 3.6, 1.6, 46], [398.6, 7.2, 12.0, 409.0, 3.6, 1.6, 46], t, d); });
 // 36 Pass the salt.
 S(36, (t, d) => { stormIn(t); family(); pellSeat('flat'); ate(); allLook(EX, EZ); pellCam(t, d, { dist: 7.0, push: 0.5 }); });
