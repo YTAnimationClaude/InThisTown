@@ -104,7 +104,7 @@ t = 0.25; voice = np.zeros(int(t * SR), np.float32); lines = []
 for i, spk, text, gap, *opt in L:
     opt = opt[0] if opt else {}; tts(i, spk, opt.get('say', text))
     ratio = 2 ** (VOICES[spk][1] / 12); tempo = (VOICES[spk][2] if len(VOICES[spk]) > 2 else T) / ratio
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'audio/raw_{i:03d}.mp3', '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,asetrate={SR * ratio:.0f},aresample={SR},atempo={tempo:.4f}' + (',' + opt['fx'] if 'fx' in opt else ''), '-ac', '1', f'audio/line_{i:03d}.wav'], check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'audio/raw_{i:03d}.mp3', '-af', f'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,asetrate={SR * ratio:.0f},aresample={SR},atempo={tempo:.4f}' + (',' + opt['fx'] if 'fx' in opt else ''), '-ac', '1', f'audio/line_{i:03d}.wav'], check=True)
     y, _ = sf.read(f'audio/line_{i:03d}.wav', dtype='float32')
     y = y / max(1e-6, np.sqrt(np.mean(y ** 2))) * 0.1
     cf = f'audio/align_{i:03d}.json'; key = [spk, text, len(y)]

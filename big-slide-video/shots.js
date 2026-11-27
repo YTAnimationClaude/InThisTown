@@ -69,7 +69,7 @@ S(2, (t, d) => { md('day'); shadowHalf = 24; push([-4.4, 5.0, 46.4, -5.2, 4.9, R
 // 3 No sliding. We mean it.   (the sign stays on screen)
 // 4 Mister Pell climbed halfway up once, when he was a boy.
 S(4, (t, d) => { md('day'); shadowHalf = 26; looks(pell, -3.4, 55.6, 0.45, 0.65, 'flat'); push([-1.7, 3.4, 60.4, -3.6, 4.8, 55.4, 46], [-1.7, 3.5, 60.0, -3.6, 4.8, 55.4, 44], t, d); });
-S(4, (t, d) => { md('past'); shadowHalf = 30; climber(yp, 46, 0, 'shock'); yp.aR.sh.rotation.x = -2.75; yp.aL.sh.rotation.x = -2.75; yp.neck.rotation.set(-0.1, sin(t * 2.2) * 0.25, 0); push([-9.6, 51.5, 51.0, 0, 44.5, CLZ, 50], [-9.2, 51.8, 51.6, 0, 44.5, CLZ, 50], t, d); }, 'boy');
+S(4, (t, d) => { md('past'); shadowHalf = 30; climber(yp, 46, 0, 'shock'); yp.aR.sh.rotation.x = -2.6; yp.aL.sh.rotation.x = -2.6; yp.neck.rotation.set(-0.05, sin(t * 2.2) * 0.15, 0); push([-9.6, 51.5, 51.0, 0, 44.5, CLZ, 50], [-9.2, 51.8, 51.6, 0, 44.5, CLZ, 50], t, d); }, 'boy');
 // 5 There was wind up there, son. Wind. Inside a slide.
 S(5, (t, d) => { md('day'); shadowHalf = 24; looks(pell, 3.6, 55.2, PI - 0.3, 0, 'flat'); cuK(pell, t, d, { dist: 7.0, yaw: 0.1 }); });
 S(5, (t, d) => { md('day'); shadowHalf = 24; push([SBX + 0.6, 2.7, 45.5, SBX, 2.6, SMOUTH.z, 40], [SBX + 0.4, 2.65, 47.5, SBX, 2.6, SMOUTH.z, 40], t, d, eo); }, 'Inside');
@@ -93,8 +93,8 @@ S(10, (t, d) => { md('day'); shadowHalf = 24; A(milo, 2.6, 53.4, -0.6, 0); face(
 S(11, (t, d) => { md('day'); shadowHalf = 24; A(zara, -4.2, 52.8, 0.8, 0); face(zara, 'smile'); pointP(zara, -1.45); cuK(zara, t, d, { dist: 7.4, yaw: -0.35, push: 0.5 }); });
 S(11, (t, d) => { md('day'); shadowHalf = 24; dashRope('cool'); dash.neck.rotation.x = 0.06; cuK(dash, t, d, { dist: 8.4, push: 3.2, fov: 34 }); }, 'dare');
 // 12 Dash stepped over the rope, and started to climb.
-S(12, (t, d) => { md('day'); shadowHalf = 24; const z = 56.6 + Math.min(1, t / 1.0) * 3.6, hop = pulse(t, 0.25, 0.85); A(dash, 0.2, z, 0, 0); face(dash, 'cool');
-  if (hop > 0) { dash.air = hop * 2.3; for (const l of [dash.lR, dash.lL]) { l.sh.rotation.x = -1.2 * hop; l.el.rotation.x = 1.5 * hop; } armsUpP(dash, 0.3 * hop); } else walkP(dash, t, 6, 0.4);
+S(12, (t, d) => { md('day'); shadowHalf = 24; const z = 56.6 + Math.min(1, t / 0.9) * 3.7, hop = pulse(t, 0.15, 1.1); A(dash, 0.2, z, 0, 0); face(dash, 'cool');
+  if (hop > 0) { dash.air = hop * 2.9; for (const l of [dash.lR, dash.lL]) { l.sh.rotation.x = -0.9 * hop; l.el.rotation.x = 1.3 * hop; } dash.aR.sh.rotation.set(0.3 * hop, 0, 0.12); dash.aL.sh.rotation.set(0.3 * hop, 0, -0.12); } else if (t < 0.15) walkP(dash, t, 6, 0.4);
   push([-8.6, 3.4, 53.2, 0.4, 2.6, 58.4, 48], [-8.2, 3.4, 53.6, 0.4, 2.6, 58.4, 48], t, d); });
 S(12, (t, d) => { md('day'); shadowHalf = 28; climber(dash, dashUp(3.3, 0.9, t), t); push([3.6, 2.6, 47.2, 0, 5.6, LADZ, 46], [3.5, 2.8, 47.8, 0, 6.8, LADZ, 46], t, d); }, 'climb');
 // 13 Past the swings. Past the treetops. Past a very surprised bird. Until he was just a dot. And then, not even a dot.
@@ -111,9 +111,9 @@ S(15, (t, d) => { md('day'); shadowHalf = 30; const sh = (t > 0.6 ? 0.05 : 0) * 
 S(15, (t, d) => { md('day'); shadowHalf = 60; TUBE.position.set(0.05 * sin(t * 50), 0, 0); push([26, 56, 36, 0, 64, 64, 54], [25, 58, 37, 0, 66, 64, 54], t, d); }, 'Somewhere');
 // 115 The whoosh went on, and on, and on. Then it went quiet.
 S(115, (t, d) => { md('day'); shadowHalf = 60; const k = Math.min(1, t / (d - 1.4)); TUBE.position.set(0.04 * sin(t * 50) * (1 - k * 0.6), 0, 0); push([22, 60, 42, 0, 60, 64, 52], [22, 12, 42, 0, 10, 64, 52], t, d - 1.2); }, 'whoosh');
-S(115, (t, d) => { md('day'); shadowHalf = 30; looks(milo, -0.2, 55.4, 0, 0.4, 'flat'); looks(zara, -3.4, 53.2, 0.2, 0.35, 'flat'); looks(mochi, 3.0, 53.6, -0.2, 0.4, 'flat'); for (const c of [milo, mochi]) c.neck.rotation.y = -0.45; zara.neck.rotation.y = -0.3; still([0.0, 10.6, 60.6, -0.4, 3.8, 53.2, 40]); }, 'Then');
+S(115, (t, d) => { md('day'); shadowHalf = 30; looks(milo, -0.2, 55.4, 0, 0.4, 'flat'); looks(zara, -3.4, 53.2, 0.2, 0.35, 'flat'); looks(mochi, 3.0, 53.6, -0.2, 0.4, 'flat'); for (const c of [milo, mochi]) c.neck.rotation.y = -0.45; zara.neck.rotation.y = -0.18; still([0.0, 10.6, 60.6, -0.4, 3.8, 53.2, 40]); }, 'Then');
 // 16 We ran to the end of the slide, and waited for him to shoot out.
-S(16, (t, d) => { md('day'); shadowHalf = 34; const k = Math.min(1, t / (d * 0.9)); for (const [c, x0, z0, x1, z1, ph] of [[milo, -0.4, 56.2, -1.2, 49.6, 0], [zara, -3.6, 53.6, -2.8, 47.0, 0.4], [mochi, 4.3, 56.8, 3.8, 53.8, 0.8]]) {
+S(16, (t, d) => { md('day'); shadowHalf = 34; const k = Math.min(1, t / (d * 0.9)); for (const [c, x0, z0, x1, z1, ph] of [[milo, -0.4, 56.2, -1.2, 49.6, 0], [zara, -4.0, 53.0, -3.8, 46.4, 0.4], [mochi, 4.3, 56.8, 3.8, 53.8, 0.8]]) {
     const x = lerp(x0, x1, k), z = lerp(z0, z1, k); runs(c, x, z, Math.atan2(x1 - x0, z1 - z0), 0, t + ph, 'happy'); }
   cam([-13, 14, 38, 1.5, 2, 51, 50]); }, 'ran');
 const kidsWait = (f = 'happy') => { A(milo, SBX, 48.8, 0, SANDY); crouch(milo, 0.45, 0.2); face(milo, f); A(zara, SBX - 2.6, 47.4, 0.2, SANDY); crouch(zara, 0.35, 0.2); face(zara, f); A(mochi, SBX + 2.6, 47.6, -0.2, SANDY); crouch(mochi, 0.5, 0.25); face(mochi, f); };
@@ -195,7 +195,7 @@ S(32, (t, d) => { md('dawn'); shadowHalf = 24; dashFine(); spread(dash, 0.2); co
 S(33, (t, d) => { md('dawn'); shadowHalf = 24; A(zara, SBX + 2.6, 41.2, -0.6, 0); face(zara, 'shock'); spread(zara, 0.55); cuK(zara, t, d, { dist: 7.2, yaw: -0.15 }); });
 // 34 There's a snack bar halfway down.
 S(34, (t, d) => { md('dawn'); shadowHalf = 24; dashFine(); dash.aR.sh.rotation.set(-0.4, 0, 0.35); dash.aR.el.rotation.set(-0.5 + sin(t * 10) * 0.15, 0, 0); cuK(dash, t, d, { dist: 7.2, yaw: 0.25, push: 0.5 }); });
-S(34, (t, d) => { md('dawn'); shadowHalf = 34; dashFine(); A(dash, SBX, 45.6, PI, SANDY); A(mom, SBX - 2.4, 48.2, PI + 0.5, SANDY); A(milo, SBX - 4.6, 44.4, PI - 0.6, SANDY); A(zara, SBX + 3.8, 44.4, PI + 0.7, SANDY); A(mochi, SBX + 2.8, 48.4, PI - 0.4, SANDY);
+S(34, (t, d) => { md('dawn'); shadowHalf = 34; dashFine(); A(dash, SBX, 45.6, PI, SANDY); A(mom, SBX - 2.4, 48.2, PI + 0.5, SANDY); A(milo, SBX - 4.6, 44.4, PI - 0.6, SANDY); A(zara, SBX + 4.6, 44.4, PI + 0.7, SANDY); A(mochi, SBX + 2.8, 48.4, PI - 0.4, SANDY);
   for (const [c, dl] of [[dash, 0.5], [mom, 0.15], [milo, 0.3], [zara, 0.1], [mochi, 0.4]]) { const k = ramp(t, dl, 0.55); c.root.rotation.y = lerp(c.root.rotation.y, 0, k); c.o.ry = c.root.rotation.y; lookUp(c, 0.75 * k); face(c, c === dash ? 'cool' : k > 0.5 ? 'shock' : 'smile'); }
   push([SBX + 0.4, 14.6, 57.4, SBX, 1.8, 45.6, 50], [SBX + 0.4, 15.2, 57.6, SBX, 1.8, 45.6, 48], t, d); }, 'halfway');
 shots.sort((a, b) => a.t - b.t); shots[0].t = 0;
