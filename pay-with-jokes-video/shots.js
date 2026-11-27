@@ -131,9 +131,9 @@ S(17, (t, d) => { md('eve'); onCurb(undefined, { milo: 'happy', zara: 'happy' })
 S(17, (t, d) => { md('eve'); onCurb(undefined, { milo: 'flat', zara: 'flat' }); for (const c of [milo, zara]) { c.neck.rotation.x = 0.3; c.body.rotation.x = 0.08; } mochiAsleep(t); A(dash, DSTREET.x, DSTREET.z, PI, ROAD); face(dash, 'smile'); tellP(dash, t, 1, 8);
   push([-14.4, 3.8, 3.6, -24, 2.4, -5.2, 46], [-14.8, 3.8, 3.2, -24, 2.4, -5.2, 46], t, d); }, 'four');
 // 18 On Monday morning, he marched into the shop like he owned it.
-S(18, (t, d) => { md('morn'); const z = -10.4 - t * 2.4; A(dash, DOOR.x, z, PI, z > -10.7 ? WALK : FC); walkP(dash, t, 5.5, 0.62); dash.aR.sh.rotation.x *= 1.6; dash.aL.sh.rotation.x *= 1.6; face(dash, 'smile'); dash.neck.rotation.x = -0.1;
-  for (const [c, dx, ph] of [[milo, -3.4, 0.4], [zara, 3.2, 1.1]]) { const zz = z + 2.8; A(c, DOOR.x + dx, zz, PI, zz > -10.7 ? WALK : FC); walkP(c, t + ph, 5, 0.4); face(c, 'smile'); }
-  push([36.2, 3.4, -24 + 4.6, 35, 4.4, -9, 50], [36.2, 3.5, -24 + 4.6, 35, 4.6, -11, 48], t, d); });
+S(18, (t, d) => { md('morn'); const z = Math.max(-15.4, -10.4 - t * 2.4), go = z > -15.4; A(dash, DOOR.x, z, PI, z > -10.7 ? WALK : FC); if (go) { walkP(dash, t, 5.5, 0.62); dash.aR.sh.rotation.x *= 1.6; dash.aL.sh.rotation.x *= 1.6; } face(dash, 'smile'); dash.neck.rotation.x = -0.1;
+  for (const [c, dx, ph] of [[milo, -3.4, 0.4], [zara, 3.2, 1.1]]) { const zz = Math.max(-12.8, -7.6 - t * 2.4); A(c, DOOR.x + dx, zz, PI, zz > -10.7 ? WALK : FC); if (zz > -12.8) walkP(c, t + ph, 5, 0.4); face(c, 'smile'); }
+  push([35.8, 6.4, -19.6, 35, 4.0, -9, 52], [35.8, 6.2, -19.4, 35, 4.2, -11, 50], t, d); });
 // 19 One loaf of bread, please. I'm paying with a big one.
 S(19, (t, d) => { inShop({ line: true }); A(dash, DP.x, DP.z, PI, IY); face(dash, 'smile'); tellP(dash, t, 0.6, 5); shopOver(t, d, [645.2, 8.6, -9.8, 640.6, 4.4, 0.2, 44], [645.1, 8.4, -9.6, 640.6, 4.4, 0.2, 42]); });
 // 20 Mister Pell put both hands flat on the counter. The whole line went quiet.
@@ -182,7 +182,7 @@ S(28, (t, d) => { inShop({ line: true, pell: 'laugh' }); dashFloor(t); apples(1,
 S(28, (t, d) => { inShop({ line: true, pell: 'laughcry' }); dashFloor(t); apples(1, 9); holdTill(1); laughP(t1, t, 0.8); cuPell(t, d, { dist: 6.2, yaw: 0.15, push: 0.5 }); }, 'tears');
 // 29 Paid! Paid in full!
 S(29, (t, d) => { inShop({ line: true, pell: 'laughcry' }); dashFloor(t); apples(1, 9); laughP(t1, t, 0.6); const k = ramp(t, 0.15, 0.15); t1.aR.sh.rotation.set(-1.05 - 0.4 * pulse(t, 0.0, 0.2), 0, 0.04); t1.aR.el.rotation.x = -0.1; t1.aL.sh.rotation.set(-1.05, 0, -0.06); t1.aL.el.rotation.x = -0.12; till(k, true);
-  push([643.6, 5.8, 3.6, 641, 4.6, -5.4, 40], [643.4, 5.8, 3.0, 641, 4.6, -5.4, 38], t, d); });
+  push([641.6, 6.2, 1.8, 641, 4.7, -5.4, 40], [641.5, 6.1, 1.2, 641, 4.7, -5.4, 38], t, d); });
 // 30 Dash got his loaf. And two apples in change.
 S(30, (t, d) => { inShop({ line: true, pell: 'happy' }); apples(1, 9); A(dash, DP.x, DP.z + 0.4, -0.55, IY); face(dash, 'smile'); BAGON(); till(1, true); push([634.6, 6.6, 8.2, 641.0, 4.6, 0.2, 48], [635.0, 6.5, 7.6, 641.0, 4.6, 0.2, 48], t, d); });
 S(30, (t, d) => { inShop({ line: true, pell: 'happy' }); apples(1, 9); A(dash, DP.x, DP.z + 0.4, -0.9, IY); face(dash, 'smile'); BAGON(); till(1, true); CHANGE.forEach((a, i) => { a.visible = true; const k = ramp(t, 0.05 + i * 0.18, 0.4); a.position.set(lerp(641.4, 638.9 + i * 0.7, k), CTR.top + 0.3, CTR.z + 0.8); a.rotation.z = k * 6; });
