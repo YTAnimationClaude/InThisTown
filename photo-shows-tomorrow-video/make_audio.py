@@ -31,18 +31,17 @@ def bed(t0, t1, bpm, chords, pattern, vol, kind='pluck', bass=True):
         k += 1; t += beat / 2
 def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
-S0 = lambda i: LN[i]['start']
+S0 = lambda i: LN[i]['start']; EL = lambda i: LN[i]['end']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; HERO = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]]
-bed(0.3, S0(8) - 0.1, 92, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.45)                                                 # a school morning, roll call
-drone(S0(8), S0(12) - 0.1, (-27, -20, -15), 0.55); bed(S0(10), S0(12) - 0.3, 60, TENSE, [0, None, None, 2, None, 1, None, None], 0.3, bass=False)   # Nell Avery? the empty desk
-bed(S0(12), S0(16) - 0.1, 96, SNEAK, [0, 1, 2, 1, 0, 1, 3, 1], 0.42)                                               # ghost theories
-drone(S0(16), S0(19) - 0.1, (-24, -17, -12), 0.45); bed(S0(16) + 0.3, S0(19) - 0.3, 70, SNEAK, [0, None, 2, None, 1, None, None, None], 0.3, bass=False)   # Grandma remembers
-bed(S0(19), S0(21) - 0.1, 104, SNEAK, [0, 2, 1, 2, 0, 2, 4, 2], 0.45)                                              # the dare
-drone(S0(21), S0(26) - 0.1, (-29, -22, -17), 0.5)                                                                  # Here. Nobody moved.
-bed(S0(26), S0(29) - 0.2, 96, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.38)                                   # lunch, it was just a joke
-drone(S0(29), S0(32) - 0.1, (-24, -17, -13), 0.45); bed(S0(29) + 0.2, S0(32) - 0.3, 74, TENSE, [0, None, 2, None, 1, None, None, None], 0.28, bass=False)
-drone(S0(32), S0(39) - 0.1, (-27, -20, -16), 0.55); bed(S0(32) + 0.4, S0(37) - 0.3, 62, TENSE, [0, None, None, 2, None, 1, None, None], 0.3, bass=False)
-drone(S0(39), DUR - 0.3, (-24, -17, -12, -5), 0.45); bed(S0(39) + 0.4, DUR - 1.0, 64, HERO, [2, None, None, 3, None, 2, None, None], 0.26, bass=False)   # only Mochi looks
+bed(0.3, S0(8) - 0.1, 96, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.42)                                                  # photo day, every day
+drone(S0(8), S0(13) - 0.1, (-27, -20, -15), 0.5); bed(S0(8) + 0.3, S0(13) - 0.3, 62, TENSE, [0, None, None, 2, None, 1, None, None], 0.3, bass=False)   # Thursday: a gap where Dash stands
+bed(S0(13), S0(21) - 0.2, 108, SNEAK, [0, 2, 1, 2, 0, 2, 4, 2], 0.44)                                              # guarding Dash all day
+drone(S0(21), S0(25) - 0.1, (-24, -17, -12), 0.42); bed(S0(21) + 0.3, S0(25) - 0.3, 66, SNEAK, [0, None, 2, None, 1, None, None, None], 0.26, bass=False)   # the sleepover
+bed(S0(25), S0(30) - 0.1, 92, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.38)                                    # the morning, the camera
+drone(S0(30), S0(33) - 0.4, (-24, -17, -12, -5), 0.4)                                                              # say cheese
+bed(S0(33), S0(35) - 0.1, 80, HERO, [0, None, 2, None, 4, None, 2, None], 0.32)                                     # that's when we got it
+bed(S0(35), S0(39) - 0.1, 100, SNEAK, [0, 1, 2, 1, 0, 1, 3, 1], 0.4)                                               # the thumb photo
+bed(S0(39), DUR - 0.6, 96, HAPPY, [0, 2, 4, 2, 0, 2, 4, 2], 0.36)                                                  # the safest spot
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -52,44 +51,38 @@ def whoosh(dur=0.35, lo=500, hi=4000):
 def thud(f=70, dur=0.35): n = int(dur * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t * (1 - 0.5 * t / dur)) + 0.3 * rng.standard_normal(n) * np.exp(-t / 0.02)) * np.exp(-t / 0.09)
 def pop(f=900): n = int(0.12 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * f * t * (1 + 3 * t)) * np.exp(-t / 0.03)
 def tick(): n = int(0.08 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * 2200 * t) + 0.5 * rng.standard_normal(n)) * np.exp(-t / 0.012)
-def flap(): n = int(0.16 * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); return (x - np.convolve(x, np.ones(8) / 8, 'same')) * np.sin(np.pi * t / 0.16) ** 2 * 0.9
-def creak(dur=0.45, f0=420): n = int(dur * SR); t = np.arange(n) / SR; f = f0 * (1 + 0.5 * t / dur + 0.04 * np.sin(2 * np.pi * 31 * t)); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sign(np.sin(ph)) * 0.35 + np.sin(ph) * 0.6) * np.sin(np.pi * t / dur) ** 1.5
-def thunder(dur=2.6): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); k = 400; y = np.convolve(x, np.ones(k) / k, 'same') * 14; return (y + 0.25 * x * np.exp(-t / 0.05)) * np.minimum(1, t / 0.02) * np.exp(-t / 0.9)
-def rain(dur): n = int(dur * SR); x = rng.standard_normal(n); y = x - np.convolve(x, np.ones(5) / 5, 'same'); t = np.arange(n) / SR; return y * np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 1.0) * 0.5
-W = whoosh()
 def chime(f=1320, dur=0.9): n = int(dur * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 1.5 * t) + 0.3 * np.sin(2 * np.pi * f * 2 * t)) * np.exp(-t / 0.28)
-EL = lambda i: LN[i]['end']
-def buzz(dur=0.1, f=110): n = int(dur * SR); t = np.arange(n) / SR; return (np.sign(np.sin(2 * np.pi * f * t)) * 0.5 + 0.5 * rng.standard_normal(n)) * np.sin(np.pi * t / dur)
-def knockw(f=260): n = int(0.14 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 2.4 * t) + 0.2 * rng.standard_normal(n) * np.exp(-t / 0.006)) * np.exp(-t / 0.035)
 def sweep(f0, f1, dur): n = int(dur * SR); t = np.arange(n) / SR; f = f0 * (f1 / f0) ** (t / dur); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.sin(np.pi * t / dur) ** 0.7
-def steps(t0, t1, every=0.71, vol=0.22, f=95):
+def steps(t0, t1, every=0.5, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
-def scratch(dur=0.22): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); y = x - np.convolve(x, np.ones(3) / 3, 'same'); return y * np.sin(np.pi * t / dur) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 18 * t))
-page = lambda: whoosh(0.4, 900, 5000)
-put(sfx, chime(988, 0.8), wt(0, 'roll'), 0.35)                                                 # the school bell
-for k_ in range(3): put(sfx, tick(), S0(1) - 0.06 + k_ * 0.625, 0.35)                           # the classroom clock
-put(sfx, thud(120, 0.25), wt(1, 'opens') + 0.1, 0.35)                                           # the big green book
-put(sfx, scratch(), S0(5) + 0.1, 0.35)                                                          # ticks on the list
-for k_ in range(4): put(sfx, scratch(0.16), S0(8) - 0.06 + 0.1 + k_ * 0.45, 0.3)
-put(sfx, page(), wt(8, 'turns') + 0.12, 0.4)
-put(sfx, thud(55, 0.6), S0(9) + 0.05, 0.3)
-for k_ in range(10): put(sfx, tick(), wt(10, 'whole') - 0.05 + k_ * 0.16, 0.2)                 # a whole minute goes round
-put(sfx, scratch(0.3), S0(110) + 0.12, 0.45)                                                    # A for absent
-put(sfx, pop(1200), wt(11, 'pencil'), 0.3)
-put(sfx, whoosh(0.5, 400, 2400), wt(16, 'exactly') - 0.05, 0.3)                                 # 1956
-put(sfx, page(), S0(21) - 0.06 + 0.3, 0.4)
-put(sfx, thud(55, 0.7), S0(23) + 0.4, 0.3)
-for k_ in range(3): put(sfx, tick(), wt(24, 'clock') - 0.05 + k_ * 0.833, 0.8)                  # so quiet you can hear the clock
-put(sfx, pop(2200), wt(24, 'Zara') - 0.05 + 0.63, 0.5); put(sfx, tick(), wt(24, 'Zara') - 0.05 + 0.63, 0.4)                               # Zara's pencil hits the floor
-put(sfx, scratch(0.5), wt(24, 'slowly'), 0.5)                                                   # ticked the name
-put(sfx, thud(120, 0.2), wt(27, 'Then') - 0.05 + 0.6, 0.45)                                     # Dash's bag on the bench
-for k_ in (0.0, 0.25): put(sfx, chime(2600, 0.25), S0(29) - 0.06 + 0.85 + k_, 0.25)             # plates on the table
-steps(S0(32), wt(32, 'all'), 0.42, 0.2)
-put(sfx, pop(1200), wt(32, 'pencil'), 0.3)
-for w_ in ('Zara', 'Dash', 'Mochi'): put(sfx, scratch(0.16), wt(33, w_) + 0.1, 0.3)
-put(sfx, page(), S0(36) - 0.06 + 0.35, 0.4)
-put(sfx, thud(50, 0.9), S0(37) + 0.45, 0.4)
-put(sfx, chime(784, 1.4), wt(40, 'Right', 1) + 0.05, 0.35); put(sfx, chime(1175, 1.4), wt(40, 'Right', 1) + 0.25, 0.2)
+def shutter(t0, vol=0.6):   # camera click: a sharp tick, the mirror, a second tick; the flash whine after
+    put(sfx, tick(), t0, vol); put(sfx, thud(240, 0.06), t0 + 0.01, vol * 0.6); put(sfx, tick(), t0 + 0.07, vol * 0.8); put(sfx, sweep(3200, 5200, 0.35), t0 + 0.05, vol * 0.12)
+put(sfx, chime(988, 0.8), wt(0, 'class'), 0.35)                                                # the school bell
+shutter(wt(1, 'Click') + 0.05)                                                                 # the photographer's flash (shot 'Click', flash at +0.1)
+put(sfx, whoosh(0.4, 600, 3000), wt(2, 'wall') - 0.1, 0.25)                                     # the photo goes up
+put(sfx, pop(1400), S0(6) + 0.05, 0.45)                                                        # Got it! (the tooth comes out)
+put(sfx, pop(700), wt(7, 'bandage'), 0.2); put(sfx, pop(900), wt(7, 'tooth'), 0.2)
+put(sfx, whoosh(0.4, 600, 3000), wt(8, 'photo') - 0.1, 0.25)
+put(sfx, thud(55, 0.6), wt(10, 'gap') + 0.05, 0.35)                                            # the gap
+steps(S0(14) - 0.06, EL(14), 0.36, 0.18)                                                        # around the puddles
+steps(S0(15) - 0.06, EL(16), 0.55, 0.2, 80)                                                     # down the stairs, step by step
+put(sfx, sweep(900, 600, 0.6), wt(18, 'Blow') + 0.1, 0.18)                                      # blowing on the soup
+# the big kids' ball: a slap at every catch, in each of the three yard shots (their ball clock is shot time + 0, 3 and 6 s)
+YS = [(S0(19) - 0.06, 0.0), (wt(19, 'Zara') - 0.05, 3.0), (S0(20) - 0.06, 6.0)]
+for j_, (s_, off) in enumerate(YS):
+    e_ = YS[j_ + 1][0] if j_ + 1 < len(YS) else S0(21) - 0.06
+    for k_ in range(12):
+        tt = s_ + k_ / 0.55 - off
+        if s_ <= tt < e_: put(sfx, thud(150, 0.12), tt, 0.25)
+put(sfx, tick(), S0(22) - 0.1, 0.4)                                                            # Grandma's torch clicks on
+steps(S0(25) - 0.06, wt(25, 'Mochi'), 0.62, 0.14)                                               # tiptoeing to school
+put(sfx, whoosh(0.5, 500, 2400), wt(30, 'gave') , 0.25)                                         # the camera changes hands
+shutter(S0(32) - 0.06 + 0.12)                                                                  # Click.
+put(sfx, sweep(500, 1600, 0.5), wt(33, 'He') , 0.15)                                            # the penny drops
+put(sfx, whoosh(0.4, 600, 3000), wt(35, 'photo') - 0.1, 0.25)
+put(sfx, sweep(260, 120, 0.7), wt(36, 'thumb'), 0.25)                                           # the giant thumb
+shutter(DUR - 0.55)                                                                            # Monday: Dash takes it again
+put(sfx, chime(784, 1.2), DUR - 0.5, 0.25)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope

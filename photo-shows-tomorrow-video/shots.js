@@ -55,7 +55,7 @@ const mochiTaste = (t, k = 1) => { const c = stand(mochi, BENCHP[0] + 1.6, BENCH
 const SHOOT = [116, -24.5];
 function yardBall(t) { // the big kids throw the ball about; Milo and Zara (with a tray) stand in front of Dash
   stand(BK1, 112.4, -26.2, 0.5, 'happy', YRD); stand(BK2, 119.0, -26.6, -0.5, 'happy', YRD); BK1.aR.sh.rotation.set(-2.2 - sin(t * 3) * 0.5, 0, 0.2); BK2.aL.sh.rotation.set(-1.7, 0, -0.2); BK2.aR.sh.rotation.set(-1.7, 0, 0.2);
-  const u = (t * 0.55) % 1, a = new THREE.Vector3(113.2, 6.2, -24.6), b = new THREE.Vector3(118.2, 5.6, -25.0), p = a.clone().lerp(b, u); p.y += sin(u * PI) * 4.2; BALL.visible = true; BALL.position.copy(p); BALL.rotation.set(t * 6, t * 3, 0); }
+  const w = (t * 0.55) % 2, u = w < 1 ? w : 2 - w, a = new THREE.Vector3(113.2, 6.2, -24.6), b = new THREE.Vector3(118.2, 5.6, -25.0), p = a.clone().lerp(b, u);   // thrown back and forth p.y += sin(u * PI) * 4.2; BALL.visible = true; BALL.position.copy(p); BALL.rotation.set(t * 6, t * 3, 0); }
 const shieldPair = (fm = 'flat', fz = 'flat') => { stand(milo, 103.2, -14.6, PI, fm, YRD); stand(zara, 108.8, -14.6, PI, fz, YRD); stand(dash, 106.0, -12.0, PI, 'smile', YRD); spread(milo, 0.4); spread(zara, 0.4); };
 const BAGP = [398.0, 1.0, 4.6];
 function sleepover(sitUp = 0) { SBAG.visible = true; SBAG.position.set(BAGP[0] + 1.0, 0.04, BAGP[2]); SBAG.scale.set(1, 1.2, 1); PILLOW.visible = true; PILLOW.position.set(BAGP[0] - 2.3, 0.04, BAGP[2]); DPACK.forEach(m => m.visible = false);
