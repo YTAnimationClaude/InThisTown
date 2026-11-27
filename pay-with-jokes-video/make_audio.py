@@ -33,18 +33,19 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; DREAM = [[-3, 0, 4, 7], [-7, -3, 0, 5], [-5, -1, 2, 7], [-4, 0, 3, 8]]
-bed(0.3, S0(4) - 0.1, 88, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.5)                                                   # the rule: a tiptoe tune
-bed(S0(4), S0(10) - 0.2, 104, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.45)                                              # daytime, the kids' theories
-drone(S0(10), S0(13) - 0.1, (-27, -20, -15), 0.5); bed(S0(10) + 0.2, S0(11) - 0.1, 70, SNEAK, [0, None, 2, None, 1, None, None, None], 0.35, bass=False)
-bed(S0(13), S0(14) - 0.1, 96, SNEAK, [0, None, 1, None, 2, None, 1, None], 0.45)                                  # following them
-drone(S0(14), S0(19) - 0.1, (-24, -17, -12, -5), 0.55); bed(S0(14) + 0.3, S0(19) - 0.3, 60, DREAM, [0, None, None, 2, None, 3, None, None], 0.32, bass=False)   # the hill
-drone(S0(19), wt(25, 'still') - 0.05, (-29, -22, -17), 0.6); bed(S0(21), wt(25, 'still') - 0.2, 72, TENSE, [0, None, None, None, 1, None, None, None], 0.3, bass=False)
-drone(wt(25, 'then'), S0(26) - 0.05, (-30, -23), 0.7)                                                          # every one of them turns
-bed(S0(26), S0(27) - 0.1, 132, TENSE, [0, 1, 2, 1, 0, 1, 3, 1], 0.5)                                              # run
-drone(S0(27), S0(28) - 0.1, (-24, -17, -12), 0.45)
-bed(S0(28), S0(32) - 0.1, 84, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False)                      # morning, behaving
-bed(S0(32), wt(34, 'already') - 0.1, 96, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.4)
-drone(wt(34, 'already'), DUR - 0.2, (-27, -21, -16, -10), 0.65)                                                  # the last image
+bed(0.3, S0(7) - 0.1, 100, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.45)                                               # the rule: a bouncy shop tune
+bed(S0(7), S0(12) - 0.1, 92, SNEAK, [0, None, 2, 1, 0, None, 3, 1], 0.4)                                         # Dash and his terrible jokes
+bed(S0(12), S0(17) - 0.1, 108, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.4)                                             # Saturday: coaching
+bed(S0(17), S0(18) - 0.1, 84, DREAM, [0, None, 2, None, 3, None, 2, None], 0.35, bass=False)                     # sunset: one perfect joke
+bed(S0(18), S0(20) - 0.1, 116, HAPPY, [0, 1, 2, 1, 0, 1, 4, 1], 0.45)                                            # Monday: marching in
+drone(S0(20), S0(23) - 0.1, (-27, -20, -15), 0.45); bed(S0(21), S0(122) - 0.1, 72, TENSE, [0, None, None, None, 1, None, None, None], 0.3, bass=False)   # the big joke
+drone(S0(122), S0(23) - 0.2, (-29, -22), 0.5)                                                                     # everybody leans in
+# no music under "didn't laugh", the fridge and "Next." (only the hum)
+drone(S0(25), wt(26, 'tripped') - 0.2, (-28, -21, -16), 0.4)
+bed(wt(26, 'tripped'), S0(27) - 0.1, 140, TENSE, [0, 1, 2, 1, 0, 1, 3, 1], 0.45)                                 # trip, spin, apples
+bed(wt(27, 'Then'), S0(28) - 0.1, 70, SNEAK, [0, None, None, 2, None, None, 1, None], 0.3, bass=False)
+bed(S0(28), S0(31) - 0.1, 120, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.5)                                             # Mister Pell laughing
+bed(S0(31), DUR - 0.2, 96, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False)                        # walking home
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -61,25 +62,36 @@ def peel(dur=0.7): return whoosh(dur, 150, 900) * 0.8 + sweep(90, 260, dur) * 0.
 def steps(t0, t1, every=0.71, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
 EL = lambda i: LN[i]['end']
-put(sfx, tick(), wt(1, 'six') - 0.25, 0.4); put(sfx, bong(), wt(1, 'six') - 0.05, 0.5)                          # the clock reaches six
-put(sfx, peel(), wt(1, 'peels') + 0.05, 0.55)
-for k_ in range(3): put(sfx, peel(0.6), S0(2) + 0.04 + k_ * 0.25, 0.3)                                          # everybody's
-put(sfx, peel(0.6), wt(2, 'mailman') + 0.05, 0.4); put(sfx, peel(0.5), wt(2, "mom's"), 0.4)
-put(sfx, whoosh(0.5, 200, 1200), wt(3, 'slip') + 0.9, 0.35)
-put(sfx, thud(120, 0.3), wt(7, 'bowling') + 0.6, 0.35)
-for k_ in range(5): put(sfx, pop(1500 + 180 * k_), wt(7, 'bowling') + 0.72 + 0.05 * k_, 0.25)                  # strike
-for k_ in range(3): put(sfx, pop(2000 + 300 * k_), S0(207) + 0.15 + 0.3 * k_, 0.18)                             # tiptoes
-put(sfx, tick(), wt(11, 'exactly') - 0.1, 0.4); put(sfx, bong(), wt(11, 'exactly') + 0.1, 0.55)
-put(sfx, peel(0.6), wt(11, 'sat'), 0.6); put(sfx, peel(0.8), S0(12) + 0.05, 0.5)
-steps(wt(12, 'walked'), EL(12) + 0.2, 0.5, 0.12, 120)
-steps(S0(14), wt(14, 'under'), 0.55, 0.15)
-steps(S0(18), wt(18, 'Every', 1), 0.4, 0.3, 80)                                                                  # the rehearsal, in step
-put(sfx, chime(392, 1.6), wt(20, 'It', 1), 0.25)
-put(sfx, sweep(600, 300, 0.4), wt(23, 'scratched', 0) - 0.35, 0.25)
-put(sfx, thud(50, 0.8), wt(25, 'still'), 0.6)
-steps(S0(26), EL(26) - 0.3, 0.26, 0.2, 110)
-put(sfx, chime(1568, 0.8), wt(32, 'waved') - 0.1, 0.2)
-put(sfx, sweep(880, 220, 1.2), wt(34, 'already') - 0.1, 0.35); put(sfx, chime(311, 2.2), wt(34, 'already'), 0.4); put(sfx, chime(330, 2.2), wt(34, 'waving'), 0.35)
+def chaching(t, vol=0.4):                                                                                      # the till: a bell and a drawer
+    put(sfx, chime(2093, 0.9), t, vol); put(sfx, chime(2637, 0.8), t + 0.06, vol * 0.7); put(sfx, thud(140, 0.2), t + 0.12, vol * 0.8)
+    for k_ in range(6): put(sfx, tick(), t + 0.15 + 0.035 * k_, vol * 0.35)
+def knock(t, vol=0.45): put(sfx, thud(180, 0.18), t, vol); put(sfx, tick(), t, vol * 0.3)
+def hum(t0, t1, vol=0.18):
+    n = int((t1 - t0) * SR); tt = np.arange(n) / SR; y = (np.sin(2 * np.pi * 60 * tt) + 0.5 * np.sin(2 * np.pi * 120 * tt) + 0.2 * np.sin(2 * np.pi * 180 * tt)) * np.minimum(1, tt / 0.3) * np.minimum(1, (t1 - t0 - tt) / 0.3); put(sfx, y, t0, vol)
+def rumble(t, dur=0.9, vol=0.4): n = int(dur * SR); tt = np.arange(n) / SR; y = sweep(70, 45, dur) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt)); put(sfx, y, t, vol)
+def boing(t, vol=0.3): put(sfx, sweep(300, 900, 0.35), t, vol)
+chaching(wt(0, 'jokes') + 0.1, 0.35)
+chaching(wt(2, 'laughs') + 0.4, 0.45)
+chaching(S0(4) + 0.4, 0.3)
+boing(wt(6, 'face') - 0.05); chaching(wt(6, 'face') + 0.45, 0.3)
+rumble(wt(8, 'hungry'), 0.9, 0.5)
+knock(wt(9, 'knock', 0) + 0.02); knock(wt(9, 'knock', 1) + 0.02)
+put(sfx, sweep(500, 250, 0.5), wt(115, 'asleep'), 0.18)                                                         # Mochi drifts off
+put(sfx, chime(1568, 1.2), wt(17, 'perfect'), 0.25)
+steps(S0(18) + 0.1, EL(18), 0.36, 0.25, 90)                                                                      # marching in
+put(sfx, chime(1975, 0.7), EL(18) - 0.1, 0.3); put(sfx, chime(2349, 0.7), EL(18) - 0.02, 0.22)                  # the shop door's bell
+put(sfx, thud(90, 0.25), wt(20, 'flat') - 0.05, 0.35)                                                            # hands flat on the counter
+hum(wt(23, 'Somewhere') - 0.2, S0(25) - 0.1, 0.22)                                                               # the fridge
+steps(wt(25, 'walked') + 0.2, wt(26, 'tripped') - 0.15, 0.4, 0.2, 100)
+put(sfx, thud(110, 0.35), wt(26, 'tripped') - 0.08, 0.6); put(sfx, thud(70, 0.4), wt(26, 'tripped') + 0.05, 0.5)  # foot hits the crate, the crate goes over
+put(sfx, whoosh(0.6, 300, 2500), wt(26, 'spun') - 0.1, 0.45); put(sfx, whoosh(0.35, 600, 3000), wt(26, 'grabbed') - 0.05, 0.3)
+put(sfx, thud(55, 0.6), wt(26, 'missed') + 0.4, 0.8)                                                             # flat on his face
+for k_ in range(22): put(sfx, thud(160 + rng.integers(0, 120), 0.12), wt(26, 'missed') + 0.15 + rng.random() * 1.3, 0.18 + rng.random() * 0.12)   # apples everywhere
+put(sfx, sweep(900, 1400, 0.18), wt(27, 'strange') + 0.1, 0.2); put(sfx, sweep(1000, 1600, 0.15), wt(27, 'strange') + 0.35, 0.18)            # a snort behind the counter
+chaching(S0(29) + 0.12, 0.55)
+for k_ in range(2): put(sfx, thud(200, 0.14), wt(30, 'two') + 0.25 + 0.2 * k_, 0.3)                          # two apples in change
+put(sfx, chime(1319, 1.4), wt(31, 'stopped'), 0.2)
+put(sfx, chime(784, 1.6), EL(32) + 0.05, 0.35); put(sfx, chime(1175, 1.6), EL(32) + 0.2, 0.3)                  # the button
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope

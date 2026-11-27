@@ -163,7 +163,7 @@ S(23, (t, d) => { inShop({ line: true }); A(dash, DP.x, DP.z, PI, IY); holdTill(
 // 24 Next.
 S(24, (t, d) => { inShop({ line: true }); A(dash, DP.x, DP.z, PI, IY); holdTill(1, 1); cuPell(t, d, { dist: 5.6, yaw: 0.05, push: 0.1 }); });
 // 25 Dash's shoulders dropped. He turned around and walked straight for the door. And he didn't see the crate of apples.
-S(25, (t, d) => { inShop({ line: true }); A(dash, DP.x, DP.z, PI, IY); face(dash, 'sad'); slump(dash, ramp(t, 0.2, 0.6)); cu(dash, t, d, { dist: 4.4, yaw: 0.15, up: -0.2, ty: -0.2, fov: 40, push: 0.3 }); });
+S(25, (t, d) => { inShop({ line: true }); A(dash, DP.x, DP.z, PI, IY); face(dash, 'sad'); slump(dash, ramp(t, 0.2, 0.6)); cu(dash, t, d, { dist: 6.0, yaw: 0.15, up: -0.3, ty: -0.6, fov: 42, push: 0.3 }); });
 S(25, (t, d) => { inShop({ line: true }); const tt = 0.7; if (t < tt) { A(dash, DP.x, DP.z, lerp(PI, RY0, sm(t / tt)), IY); face(dash, 'sad'); slump(dash, 0.6); walkP(dash, t, 4, 0.15); } else dashWalk();
   push([644.6, 9.6, -8.8, 636.0, 3.6, 5.0, 48], [644.4, 9.6, -8.6, 636.0, 3.6, 5.6, 48], t, d); }, 'turned');
 S(25, (t, d) => { inShop({ line: true }); dashWalk(); push([633.0, 1.9, 10.6, 636.4, 1.6, 4.4, 48], [633.2, 1.9, 10.3, 636.4, 1.6, 4.4, 48], t, d); }, 'crate');
@@ -184,7 +184,7 @@ S(28, (t, d) => { inShop({ line: true, pell: 'laughcry' }); dashFloor(t); apples
 S(29, (t, d) => { inShop({ line: true, pell: 'laughcry' }); dashFloor(t); apples(1, 9); laughP(t1, t, 0.6); const k = ramp(t, 0.15, 0.15); t1.aR.sh.rotation.set(-1.05 - 0.4 * pulse(t, 0.0, 0.2), 0, 0.04); t1.aR.el.rotation.x = -0.1; t1.aL.sh.rotation.set(-1.05, 0, -0.06); t1.aL.el.rotation.x = -0.12; till(k, true);
   push([643.6, 5.8, 3.6, 641, 4.6, -5.4, 40], [643.4, 5.8, 3.0, 641, 4.6, -5.4, 38], t, d); });
 // 30 Dash got his loaf. And two apples in change.
-S(30, (t, d) => { inShop({ line: true, pell: 'happy' }); apples(1, 9); A(dash, DP.x, DP.z + 0.4, -0.9, IY); face(dash, 'smile'); BAGON(); till(1, true); push([634.0, 6.2, 5.2, 640.2, 4.6, -0.6, 46], [634.4, 6.1, 4.7, 640.2, 4.6, -0.6, 46], t, d); });
+S(30, (t, d) => { inShop({ line: true, pell: 'happy' }); apples(1, 9); A(dash, DP.x, DP.z + 0.4, -0.55, IY); face(dash, 'smile'); BAGON(); till(1, true); push([634.6, 6.6, 8.2, 641.0, 4.6, 0.2, 48], [635.0, 6.5, 7.6, 641.0, 4.6, 0.2, 48], t, d); });
 S(30, (t, d) => { inShop({ line: true, pell: 'happy' }); apples(1, 9); A(dash, DP.x, DP.z + 0.4, -0.9, IY); face(dash, 'smile'); BAGON(); till(1, true); CHANGE.forEach((a, i) => { a.visible = true; const k = ramp(t, 0.05 + i * 0.18, 0.4); a.position.set(lerp(641.4, 638.9 + i * 0.7, k), CTR.top + 0.3, CTR.z + 0.8); a.rotation.z = k * 6; });
   push([636.0, 5.6, 2.6, 639.2, 3.4, -3.3, 34], [636.2, 5.5, 2.2, 639.2, 3.4, -3.3, 34], t, d); }, 'two');
 // 31 On the way home, we passed the bike in the shop window. Dash stopped, and looked at it for a long time.
