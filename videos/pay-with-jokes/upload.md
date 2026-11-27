@@ -11,3 +11,5 @@ Bread costs one knock-knock joke. What joke would YOU pay with? Drop it below an
 **Thumbnail:** thumbnail.jpg (Dash grinning at the counter, Mister Pell not laughing behind the till; "PAY WITH JOKES").
 
 **publish_at** above is only the next free slot at build time; the publish job sets the real one.
+
+**Voice:** one ElevenLabs generation on 2026-11-27 (build), 36 lines, 2262 characters (eleven_multilingual_v2). Take check: line 1 ("A bike costs a really good one") was heard as "a bite" by the speech checker in both the raw and the pitched take; flagged for the final check, not re-recorded.
