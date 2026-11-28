@@ -11,3 +11,5 @@ Be honest: would your egg have made it through the whole year? 🥚 Zara knitted
 **Thumbnail:** thumbnail.jpg (Milo at his desk holding his egg with MILO on it in pencil; "KEEP IT WARM. NOBODY SAYS WHY").
 
 **publish_at** above is only the next free slot at build time; the publish job sets the real one.
+
+**Voice:** one ElevenLabs generation on 2026-11-28 (build), 38 lines, 2220 characters (eleven_multilingual_v2). Line 5 ("So we carried them everywhere") may sound like "carry": named on the card for the final check.
