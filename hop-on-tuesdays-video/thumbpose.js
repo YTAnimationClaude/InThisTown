@@ -1,7 +1,8 @@
-
-// ---------- thumbnail pose (scene_thumb.js only): the frozen square, the bell mid-swing (nothing from the ending) ----------
-window.thumb = () => { animate(WT(18, 'Left') + 0.1); capEl.style.display = 'none'; ALL.forEach(c => { c.root.visible = false; }); cast = []; TORT.visible = false; ROPE.visible = false;
-  crowd(TF + 5, TF); AF(milo, BX + 0.6, BZ - 5.6, PI + 0.15); face(milo, 'lookR'); AF(zara, BX - 3.0, BZ - 4.6, PI - 0.25); face(zara, 'lookL');
-  dashSand(BX + 3.9, BZ - 4.4, PI + 0.35, 1, 'coolfull'); still0(dash); AF(mochi, BX - 5.6, BZ - 1.8, PI + 0.3); oneFoot(mochi, 0.8); face(mochi, 'flat');
-  BELL.rotation.z = 0.36; md('day'); shadowHalf = 40;
-  cam([BX + 0.8, 5.4, BZ - 24, BX + 0.6, 8.0, BZ - 2, 44]); sunFrom(12, 50, -40); cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return 'ok'; };
+// ---------- thumbnail pose (scene_thumb.js only): Tuesday in the square, grown-ups in mid-hop in front of the town hall steps (nothing from the ending) ----------
+window.thumb = () => { animate(WT(13, 'Nobody') + 0.1); capEl.style.display = 'none'; ALL.forEach(c => { c.root.visible = false; }); cast = []; md('day'); shadowHalf = 40;
+  A(mayor, 0.2, 30.5, PI + 0.1, SQY); hopPose(mayor, 0.5, 1.9); face(mayor, 'puff');
+  A(mom, -4.2, 34.0, PI - 0.25, SQY); hopPose(mom, 0.42, 1.3); momMug(); face(mom, 'happy');
+  A(mail, 4.4, 34.6, PI + 0.3, SQY); hopPose(mail, 0.6, 1.4); face(mail, 'happy');
+  A(t1, -1.2, 38.6, PI - 0.1, SQY); hopPose(t1, 0.35, 1.1); face(t1, 'grump');
+  A(milo, 5.4, 24.6, PI - 0.5, SQY); face(milo, 'shock'); milo.neck.rotation.x = -0.2; milo.neck.rotation.y = -0.4;
+  cam([0.6, 1.0, 16.5, 0.2, 7.6, 36, 56]); sunFrom(-12, 45, -40); cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return 'ok'; };
