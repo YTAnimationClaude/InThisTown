@@ -16,9 +16,9 @@ function onShoe(c, b, leg = 'lR', o = {}) { b.visible = true; POST.push(() => { 
 const yawOf = (o) => { const f = new THREE.Vector3(0, 0, 1).applyQuaternion(o.quaternion); return Math.atan2(f.x, f.z); };
 const inCup = (b, o = {}) => (e) => { bird(b, e.position.x, e.position.y + 0.25, e.position.z, o.ry ?? yawOf(e), { sit: 1, s: 0.82, ...o }); };
 // ---------- the assembly in front of the school ----------
-const PELL_STEP = [84, -19.0, 0.8];
+const PELL_STEP = [84, -18.85, 0.8];
 // up the steps: walk, lift onto the low step, forward, lift onto the top step, forward (never through a step's edge)
-const STEPK = [[0, -16.8, 0.2], [0.3, -16.95, 0.2], [0.45, -16.95, 0.9], [0.75, -19.0, 0.9], [0.86, -19.0, 0.8], [1, -19.0, 0.8]];
+const STEPK = [[0, -16.8, 0.2], [0.3, -16.95, 0.2], [0.45, -16.95, 0.9], [0.75, -18.85, 0.9], [0.86, -18.85, 0.8], [1, -18.85, 0.8]];
 const stepPath = (k) => { let i = 0; while (i < STEPK.length - 2 && STEPK[i + 1][0] <= k) i++; const [k0, z0, y0] = STEPK[i], [k1, z1, y1] = STEPK[i + 1], u = sm(Math.min(1, Math.max(0, (k - k0) / (k1 - k0)))); return [lerp(z0, z1, u), lerp(y0, y1, u)]; };
 const ROWS = { mochi: [74.0, -12.6], zara: [78.8, -12.6], milo: [84.0, -12.4], dash: [89.2, -12.6], k3: [97.0, -12.8], k6: [71.0, -9.0], k1: [76.5, -9.0], k2: [81.5, -9.0], k4: [86.5, -9.0], k5: [93.0, -9.0] };
 const KIDC = { milo: () => milo, zara: () => zara, dash: () => dash, mochi: () => mochi, k1: () => k1, k2: () => k2, k3: () => k3, k4: () => k4, k5: () => k5, k6: () => k6 };
@@ -112,7 +112,7 @@ S(14, (t, d) => { cls(); chalk([['SPRING', '#c9f0a8', 1]]); eggClass('smile', { 
 // 15 On the last day of school, the whole school stood in the yard for assembly, and Mister Pell climbed up on the steps.
 S(15, (t, d) => { assembly(0, 'smile'); A(t1, 84.0, -16.8, 0, 0.2); face(t1, 'smile'); asmWide(t, d); });
 S(15, (t, d) => { const p = assembly(0, 'smile'); const k = Math.min(1, t / Math.max(0.5, d * 0.85)), [z, y] = stepPath(k); A(p, 84, z, PI, y); if (k < 0.28 || (k > 0.47 && k < 0.73)) walkP(p, t, 6, 0.22); face(p, 'smile');
-  push([75.0, 6.2, -14.2, 84.0, 4.4, -19.4, 46], [75.4, 6.2, -14.6, 84.0, 4.6, -19.4, 46], t, d); }, 'Mister');
+  push([75.0, 6.2, -14.2, 84.0, 4.4, -18.0, 46], [75.4, 6.2, -14.6, 84.0, 4.6, -18.4, 46], t, d); }, 'Mister');
 // 16 Eggs up, please. Nice and high.
 S(16, (t, d) => { const p = assembly(0, 'smile'); raiseP(p, 'aR', ramp(t, 0.1, 0.5)); pellHigh(p, t, d, { ty: 0.6, fov: 40 }); });
 // 17 So we held them up. Every egg in the school, all at once, in the sun.
@@ -181,8 +181,8 @@ S(32, (t, d) => { assembly(0.0, 'happy', { hatch: OPEN_ALL(9), skip: ['dash'] })
 // 33 It followed him out of the gate, all the way home, and into bed. It never left his side all summer.
 S(33, (t, d) => { town(); const x = 20 + t * 1.6; A(dash, x, 8.6, PI / 2, 0.3); face(dash, 'cool'); walkP(dash, t, 5.5, 0.35); const wx = x - 2.4; bird(DUCK, wx, 0.3, 8.6, PI / 2, { s: 0.85, bob: Math.abs(Math.sin(t * 9)) * 0.06, flap: 0.15, turn: Math.sin(t * 9) * 0.12 }); DUCK.rotation.z = Math.sin(t * 9) * 0.12;
   push([x + 6.0, 4.8, 0.6, x - 1.0, 3.6, 8.6, 50], [x + 7.6, 4.8, 0.6, x + 0.6, 3.6, 8.6, 50], t, d); });
-S(33, (t, d) => { night(); inBed(dash, 'cool', 0.6); BLM.color.set('#ffffff'); bird(DUCK, 414.5, MATY + 0.55, BEDZ - 1.55, -PI / 2 + 0.4, { s: 0.85, sit: 1 }); bedFoot(t, d); }, 'bed');
-S(33, (t, d) => { mood('dusk'); shadowHalf = 30; const c = sitOn(dash, BENCHP[0] - 1.0, BENCHP[1] + 0.75, 0, 1.625); face(c, 'cool'); bird(DUCK, BENCHP[0] + 1.6, 1.625, BENCHP[1] + 0.3, -0.4, { s: 0.85, sit: 1, turn: Math.sin(t) * 0.3 }); push([BENCHP[0] + 1.4, 5.0, BENCHP[1] + 10.6, BENCHP[0] - 0.2, 3.6, BENCHP[1], 46], [BENCHP[0] + 1.2, 4.8, BENCHP[1] + 9.6, BENCHP[0] - 0.2, 3.6, BENCHP[1], 46], t, d); }, 'never');
+S(33, (t, d) => { night(); inBed(dash, 'cool', 0.6); BLM.color.set('#ffffff'); bird(DUCK, 414.9, MATY + 0.55, BEDZ + 1.45, -PI / 2 - 0.5, { s: 0.85, sit: 1 }); push([409.4, 10.4, BEDZ + 3.4, 413.8, 3.6, BEDZ - 0.5, 38], [409.8, 10.1, BEDZ + 3.1, 413.8, 3.6, BEDZ - 0.5, 36], t, d); }, 'bed');
+S(33, (t, d) => { mood('dusk'); shadowHalf = 30; const c = sitOn(dash, BENCHP[0] - 1.0, BENCHP[1] + 0.75, 0, 1.625); face(c, 'cool'); bird(DUCK, BENCHP[0] + 1.6, 1.625, BENCHP[1] + 0.3, -0.4, { s: 0.85, sit: 1, turn: Math.sin(t) * 0.3 }); push([BENCHP[0] + 1.4, 5.6, BENCHP[1] + 11.0, BENCHP[0] + 0.2, 4.2, BENCHP[1], 46], [BENCHP[0] + 1.2, 5.5, BENCHP[1] + 10.2, BENCHP[0] + 0.2, 4.2, BENCHP[1], 46], t, d); }, 'never');
 // 34 And on the first day of the next year, it followed him into class.
 S(34, (t, d) => { cls(30); day0(); eggClass('smile', { skip: ['dash'] }); const z = -1.0 + Math.min(1, t / Math.max(0.6, d - 0.2)) * 0, k = Math.min(1, t / Math.max(0.6, d - 0.3)); const x = 620, zz = 7.2 - k * 5.2; AT(dash, x, zz, PI, 'cool'); dash.root.position.y = 0; dash.o.baseY = 0; walkP(dash, t, 5.5, 0.35);
   bird(DUCK, x + 1.7, 0.0, zz + 1.9, PI, { s: 0.85, bob: Math.abs(Math.sin(t * 9)) * 0.06, flap: 0.15 }); DUCK.rotation.z = Math.sin(t * 9) * 0.12; push([620.0, 6.2, -12.0, 620.0, 2.6, 6.0, 50], [620.0, 6.0, -11.0, 620.0, 2.6, 6.0, 50], t, d); });

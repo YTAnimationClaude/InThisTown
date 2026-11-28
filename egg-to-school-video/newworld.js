@@ -124,7 +124,7 @@ for (let i = 0; i < 5; i++) { const s = sign(['FOR SALE', 'WET PAINT', 'BEWARE',
   box(7.4, 21, 7, TX.brick, 0, 10.5, F - 2.2, g); box(8.2, 0.7, 7.8, CAP, 0, 21.35, F - 2.2, g); const TF = F + 1.3;
   { const rf = new THREE.Mesh(new THREE.ConeGeometry(5.5, 4.6, 4), M('#3b5ea8', { roughness: 0.6, flatShading: true })); rf.rotation.y = PI / 4; rf.position.set(0, 24.0, F - 2.2); rf.castShadow = true; g.add(rf); cyl(0.08, 1.6, '#8d93a8', 0, 27.0, F - 2.2, g, 6); const bl = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), M('#ffd43b', { metalness: 0.7, roughness: 0.3 })); bl.position.set(0, 27.9, F - 2.2); g.add(bl); }
   box(7.6, 0.8, 1.6, CONC, 0, 0.4, TF + 0.8, g); box(8.6, 0.4, 1.2, CONC, 0, 0.2, TF + 2.1, g);
-  box(7.6, 0.8, 0.6, CONC, 0, 0.4, TF + 1.9, g);   // the top step made deeper, so Mister Pell can stand on it clear of the doors (egg-to-school)
+  box(7.6, 0.8, 0.9, CONC, 0, 0.4, TF + 2.05, g);   // the top step made deeper, so Mister Pell can stand on it clear of the doors (egg-to-school)
   box(5.6, 7.4, 0.24, '#1b2a4a', 0, 4.5, TF + 0.02, g); for (const sx of [-1, 1]) { box(2.5, 7.0, 0.3, BLUE, sx * 1.32, 4.3, TF + 0.14, g); box(1.5, 2.3, 0.1, WIN, sx * 1.32, 6.0, TF + 0.3, g); rb(0.24, 0.9, 0.24, M('#ffd43b', { metalness: 0.7, roughness: 0.3 }), sx * 0.36, 4.0, TF + 0.38, g, 0.1); box(0.5, 7.9, 0.7, WHITE, sx * 3.05, 4.75, TF + 0.2, g); }
   box(6.6, 0.6, 0.7, WHITE, 0, 8.4, TF + 0.2, g); box(6.9, 0.5, 2.6, CAP, 0, 9.0, TF + 1.1, g);
   box(6.6, 2.0, 0.2, WHITE, 0, 11.4, TF + 0.06, g); { const sl = label('SCHOOL', 6.2, 1.6, { bg: '#ffffff', fg: '#2a74f0', border: '#2a74f0' }); sl.position.set(0, 11.4, TF + 0.18); g.add(sl); }
