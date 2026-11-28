@@ -1,5 +1,5 @@
 {
-"duration": 115.242,
+"duration": 115.566,
 "draft": true,
 "lines": [
 {
@@ -2498,14 +2498,19 @@
 {
 "id": 37,
 "spk": "pell",
-"text": "Present.",
+"text": "Present, then.",
 "start": 112.849,
-"end": 113.282,
+"end": 113.606,
 "words": [
 {
-"w": "Present.",
+"w": "Present,",
 "s": 112.849,
 "e": 113.239
+},
+{
+"w": "then.",
+"s": 113.282,
+"e": 113.574
 }
 ]
 }

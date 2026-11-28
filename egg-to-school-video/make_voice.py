@@ -41,7 +41,7 @@ L = [  # id, speaker, text, gap after (s), optional {say: text actually spoken, 
  (34, 'milo', 'And on the first day of the next year, it followed him into class.', 0.25),
  (35, 'milo', 'Mister Pell opened the big green book. He looked at the duck for a long time.', 0.25),
  (36, 'pell', 'Duck?', 0.90),
- (37, 'pell', 'Present.', 1.30),
+ (37, 'pell', 'Present, then.', 1.30),
 ]
 def keep(i, spk, text, f):
     """Right after a line is generated: record what it says (audio/voiced.json, as tools/episode.py voice-record does) and,
