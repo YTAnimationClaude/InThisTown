@@ -11,3 +11,5 @@ Be honest: did you ever let go of a balloon when you were little? 🎈 Where do 
 **Thumbnail:** thumbnail.jpg (Mochi at the fair, arms up, her smiley yellow balloon drifting just out of reach; "NEVER LET GO!").
 
 **publish_at** above is only the next free slot at build time; the publish job sets the real one.
+
+**Voice:** one ElevenLabs generation on 2026-11-28 (build), 36 lines, 2351 characters (eleven_multilingual_v2). All lines checked against the script with whisper: no garbled words.
