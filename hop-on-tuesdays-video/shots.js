@@ -91,7 +91,7 @@ S(2, (t, d) => { day(); hopAlong(mom, _T, WT(2, 'Mom') - 0.2, MOMPTS, 0.62, 0.8)
 S(3, (t, d) => { day(); A(mom, -16.9, NW, 0.55, WALK); hopBeat(mom, _T, [WT(3, 'Soft') + 0.25, WT(3, 'sweetie') + 0.2, WT(3, 'secret') + 0.15], 0.55, 0.45); momMug(); face(mom, 'happy'); A(milo, -12.5, NW + 0.1, -0.55, WALK); face(milo, 'smile'); milo.neck.rotation.x = -0.12;
   push([-15.0, 4.8, 5.0, -15.0, 3.2, NW, 58], [-15.0, 4.7, 4.4, -15.0, 3.2, NW, 58], t, d); });
 // 4 The mailman hops his whole route. Forty-two houses. His satchel goes up and down, up and down.
-const MAILPTS = Array.from({ length: 30 }, (_, i) => [-86 + i * 1.8, NW, WALK]);
+const MAILPTS = Array.from({ length: 30 }, (_, i) => [-86 + i * 1.8, NW + 0.3, WALK]);
 S(4, (t, d) => { day(); shadowHalf = 50; hopAlong(mail, _T, LN[4].start - 0.4, MAILPTS, 0.6, 0.95); face(mail, 'smile'); LETTER.visible = false; push([-62, 9.5, 9, -77, 2.5, -9, 50], [-63, 9.0, 8, -77, 2.5, -9, 50], t, d); });
 S(4, (t, d) => { day(); hopAlong(mail, _T, LN[4].start - 0.4, MAILPTS, 0.6, 0.95); face(mail, 'happy'); const x = mail.root.position.x, cx = -86 + ((_T - LN[4].start + 0.4) / 0.6) * 1.8 - 0.9; cam([cx - 10, 4.6, NW + 6.5, cx, 3.2, NW, 40]); }, 'satchel');
 // 5 Tuesday letters come a little shaken up.
@@ -156,7 +156,7 @@ S(22, (t, d) => { md('hall'); caseKids({ z: 'talk' }, { z: 0.3 }); zara.neck.rot
 // 23 Hop.
 S(23, (t, d) => { md('hall'); caseKids({ d: 'smile' }, { z: 0.3, d: 0.05 }); zara.neck.rotation.x = 0.4; dash.neck.rotation.x = 0.0; dash.neck.rotation.y = -0.3; const h = headP(dash); cam([h.x - 4.6, h.y + 0.6, h.z + 5.2, h.x, h.y - 0.1, h.z, 36]); });
 // 24 No. Hope. Look, there's a smudge. Right at the end.
-S(24, (t, d) => { md('hall'); caseKids({ z: 'talk' }, { z: 0 }); zara.root.position.z = -3.4; zara.root.position.x = HI.x - 0.3; zara.neck.rotation.y = 0.3; pointP(zara, -1.75); push([HI.x + 0.8, 6.6, 5.6, HI.x + 0.2, 4.0, -1.8, 46], [HI.x + 0.8, 6.4, 5.0, HI.x + 0.2, 4.0, -1.8, 46], t, d); });
+S(24, (t, d) => { md('hall'); caseKids({ z: 'talk' }, { z: 0 }); zara.root.position.z = -3.4; zara.root.position.x = HI.x - 0.3; zara.neck.rotation.y = 0.12; pointP(zara, -1.75); push([HI.x + 0.8, 6.6, 5.6, HI.x + 0.2, 4.0, -1.8, 46], [HI.x + 0.8, 6.4, 5.0, HI.x + 0.2, 4.0, -1.8, 46], t, d); });
 S(24, (t, d) => { md('hall'); onPaper(0.38, RULEPOS.smudge[1] + 0.03, 5.4, 30, t, d, 0.15); }, 'smudge');
 // 25 We all looked. And there it was. A tiny, faded, smudgy E.
 S(25, (t, d) => { md('hall'); caseKids({ m: 'shock', z: 'flat', d: 'coolshock' }, { m: 0.3, z: 0.3, d: 0.3 }); for (const c of [milo, zara, dash]) c.neck.rotation.x = 0.4; still([HI.x, 6.2, 7.6, HI.x, 4.0, -1.2, 54]); });
@@ -178,10 +178,11 @@ S(30, (t, d) => { day(); crowd(_T); A(milo, -4.6, TOPZ + 0.1, PI, TOPY); A(dash,
 S(30, (t, d) => { day(); crowd(_T); A(zara, 0, TOPZ - 0.2, PI, TOPY); armsUpP(zara, 0.9, sin(_T * 10) * 0.12); face(zara, 'shock'); A(milo, -4.6, TOPZ + 0.1, PI, TOPY); A(dash, 4.6, TOPZ + 0.1, PI, TOPY); push([0, 17.4, 59.3, -1, 2.2, 28, 50], [0, 17.0, 59.2, -1, 2.2, 28, 50], t, d); sunFrom(-20, 55, -45); }, 'You');
 // 31 Every grown-up in the square landed at the same time. Thump.
 S(31, (t, d) => { day(); shadowHalf = 44; crowd(_T, _T < TT ? { sync: TT, skip: [baker] } : { landed: TT, skip: [baker] }); granBench(); A(mochi, 10, 33, PI, SQY); face(mochi, 'happy'); const sk = _T > TT && _T < TT + 0.35 ? sin((_T - TT) * 70) * 0.12 * (1 - (_T - TT) / 0.35) : 0;
-  push([22, 14 + sk, 4, 0, 1.6 + sk, 27, 50], [21.2, 13.4 + sk, 4.8, 0, 1.6 + sk, 27, 50], t, d); });
+  A(zara, 0, TOPZ - 0.2, PI, TOPY); A(milo, -4.6, TOPZ + 0.1, PI, TOPY); A(dash, 4.6, TOPZ + 0.1, PI, TOPY); face(zara, 'flat');
+  push([0, 19.5 + sk, 59.3, 0, 1.2 + sk, 26, 56], [0, 19.0 + sk, 59.2, 0, 1.2 + sk, 26, 56], t, d); sunFrom(-20, 55, -45); });
 // 32 Nobody said a word. The mayor looked down at his feet like he had never seen them before.
 const MAYB = [-4.0, 37.6];
-S(32, (t, d) => { day(); crowd(_T, { landed: TT, skip: [baker] }); granBench(); A(mayor, MAYB[0], MAYB[1], PI, SQY); face(mayor, 'flat'); A(mochi, 10, 33, PI, SQY); face(mochi, 'cat'); still([21.2, 13.4, 4.8, 0, 1.6, 27, 50]); });
+S(32, (t, d) => { day(); crowd(_T, { landed: TT, skip: [baker] }); granBench(); A(mayor, MAYB[0], MAYB[1], PI, SQY); face(mayor, 'flat'); A(mochi, 10, 33, PI, SQY); face(mochi, 'cat'); A(zara, 0, TOPZ - 0.2, PI, TOPY); A(milo, -4.6, TOPZ + 0.1, PI, TOPY); A(dash, 4.6, TOPZ + 0.1, PI, TOPY); face(zara, 'flat'); still([0, 19.0, 59.2, 0, 1.2, 26, 56]); sunFrom(-20, 55, -45); });
 S(32, (t, d) => { day(); crowd(_T, { landed: TT }); A(mayor, MAYB[0], MAYB[1], PI, SQY); face(mayor, 'shock'); mayor.neck.rotation.x = 0.55 * ramp(t, 0.3, 0.7); mayor.body.rotation.x = 0.1 * ramp(t, 0.3, 0.7); still([MAYB[0] + 2.4, 5.0, MAYB[1] - 10.5, MAYB[0], 3.2, MAYB[1], 40]); }, 'mayor');
 // 33 My knees.
 S(33, (t, d) => { day(); crowd(_T, { landed: TT, skip: [t1] }); A(t1, 15, 25.5, -0.5, SQY); face(t1, 'sad'); const k = ramp(t, 0.1, 0.5); t1.body.rotation.x = 0.32 * k; for (const l of [t1.aR, t1.aL]) { l.sh.rotation.x = -0.62 * k; l.el.rotation.x = -0.1; } for (const l of [t1.lR, t1.lL]) { l.sh.rotation.x = -0.18 * k; l.el.rotation.x = 0.3 * k; }
@@ -195,7 +196,7 @@ S(35, (t, d) => { day(); crowd(_T, { landed: TT, skip: [mail] }); A(mayor, MAYB[
 // 36 So now, on Tuesdays, the grown-ups hope. Mom hopes for sunshine. The mailman hopes for lighter letters. And the mayor hopes for an elevator.
 S(36, (t, d) => { day(); shadowHalf = 50; for (const [c, x0, z, v, ph] of [[t2, -36, NW, 2.2, 0], [baker, -22, SW, -2.0, 0.5], [t3, -30, SW, -2.0, 0.9], [t4, -26, NW, 2.2, 0.3]]) { A(c, x0 + v * t, z, v > 0 ? PI / 2 : -PI / 2, WALK); walkP(c, t + ph, 5, 0.42); face(c, 'happy'); }
   push([-54, 8, 15, -32, 2.6, -2, 48], [-52, 7.6, 14, -32, 2.6, -2, 48], t, d); });
-S(36, (t, d) => { day(); A(mom, -21.6, -17.6, 0.25, 1.2); momMug(); face(mom, 'happy'); mom.neck.rotation.x = -0.45; SUN1.visible = false; push([-23.4, 4.0, -7.4, -21.6, 5.0, -17.6, 44], [-23.5, 3.9, -8.0, -21.6, 5.1, -17.6, 44], t, d); }, 'Mom');
+S(36, (t, d) => { day(); A(mom, -24.0, -13.3, 0.25, 0.16); momMug(); face(mom, 'happy'); mom.neck.rotation.x = -0.45; SUN1.visible = false; push([-26.4, 3.4, -3.8, -24.0, 4.4, -13.3, 44], [-26.4, 3.3, -4.4, -24.0, 4.5, -13.3, 44], t, d); sunFrom(8, 50, 30); }, 'Mom');
 S(36, (t, d) => { day(); A(mail, -52 + t * 2.0, NW, PI / 2, WALK); walkP(mail, t, 5, 0.4); face(mail, 'happy'); LETTER.visible = true; mail.aL.sh.rotation.set(-1.0, 0, -0.06); mail.aL.el.rotation.set(-0.6, 0, 0); const x = -52 + t * 2.0; cam([x + 6.2, 4.4, NW + 9.6, x, 3.1, NW, 42]); }, 'mailman');
 S(36, (t, d) => { day(); A(mayor, -2.2, 37.4, 0, SQY); face(mayor, 'sad'); mayor.neck.rotation.x = -0.5; push([-4.6, 3.0, 27.0, -1.6, 7.6, 50, 50], [-4.4, 2.8, 27.8, -1.6, 7.6, 50, 50], t, d); }, 'mayor');
 // 37 And me? I'm hoping nobody ever reads rule number eight.
