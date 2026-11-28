@@ -143,10 +143,10 @@ S(116, (t, d, wt) => { md('moonless'); porch([1, 1, 1]); const tc = wt('mailbox'
   still([-67.6, 4.8, 2.4, -71.4, 3.4, -10, 44]); });
 // 17 Zara came first, still holding her toothbrush.
 const brush = (c = zara) => { BRUSH.visible = true; zara.aR.sh.rotation.set(-1.0, 0, 0.12); zara.aR.el.rotation.set(-0.6, 0, 0); };
-S(17, (t, d) => { md('moonless'); kids(t); kidsFaceRed(1); setRope(0); const w = sm(clamp01(t / d)); A(zara, lerp(RX - 7, RX - 3.4, w), lerp(-38, SZ(3) + 2.4, w), PI - 0.5, 0); walkP(zara, t, 5, 0.35); face(zara, 'smile'); brush();
-  push([RX - 7.5, 5.6, SZ(3) - 4, RX - 4.4, 3.8, -42, 46], [RX - 7.5, 5.5, SZ(3) - 3.4, RX - 4.4, 3.8, -42, 46], t, d); moonSun(); });
+S(17, (t, d) => { md('moonless'); kids(t); kidsFaceRed(1); setRope(0); const w = sm(clamp01(t / d)); A(zara, lerp(RX - 8, RX - 5.6, w), lerp(-38, SZ(3) + 2.0, w), PI - 0.5, 0); walkP(zara, t, 5, 0.35); face(zara, 'smile'); brush();
+  const zx = lerp(RX - 8, RX - 5.6, w), zz = lerp(-38, SZ(3) + 2.0, w), w0 = sm(0), zx0 = RX - 7, zz0 = -38; cam([zx - 4.5, 6.0, zz - 9.5, zx + 0.5, 3.8, zz, 44]); moonSun(); });
 // 18 You're doing it wrong. You have to lean back.
-S(18, (t, d) => { md('moonless'); kids(t); kidsFaceRed(1); setRope(0); A(zara, RX - 3.4, SZ(3) + 2.4, PI - 0.7, 0); face(zara, 'flat'); BRUSH.visible = true; zara.aR.sh.rotation.set(-1.1, 0, 0.1); zara.aR.el.rotation.x = -0.1 + 0.15 * sin(t * 10); cu(zara, t, d, { dist: 7.4, yaw: -0.75, push: 0.4 }); moonSun(); });
+S(18, (t, d) => { md('moonless'); kids(t); kidsFaceRed(1); setRope(0); A(zara, RX - 5.6, SZ(3) + 2.0, PI - 0.7, 0); face(zara, 'flat'); BRUSH.visible = true; zara.aR.sh.rotation.set(-1.1, 0, 0.1); zara.aR.el.rotation.x = -0.1 + 0.15 * sin(t * 10); cu(zara, t, d, { dist: 7.4, yaw: -0.75, push: 0.4 }); moonSun(); });
 // 19 She grabbed the rope behind us. Then the mailman grabbed it behind her.
 const line = (n, t, o = {}) => { const who = [milo, dash, mochi, zara, mail, walker, painter, mom]; for (let i = 0; i < n; i++) { const c = who[i]; puller(c, i, { heave: (o.heave ?? 0.55) + (o.wob ?? 0.25) * sin(t * 6 + i), strain: o.strain ?? 1, ...(o.each ? o.each(i) : {}) }); face(c, o.face ?? 'shock'); } };
 const frontHigh = (t, d, n) => push([RX - 7, 13, PZ - 4, RX, 3, (SZ(0) + SZ(n - 1)) / 2, 50], [RX - 6.6, 12.6, PZ - 3.4, RX, 3, (SZ(0) + SZ(n - 1)) / 2, 50], t, d);
@@ -174,7 +174,7 @@ S(124, (t, d) => { md('night', 1); setMoon(MOON_UP, 13, 0.18); line(8, t, { heav
 // 25 Everybody cheered. Grandma watched from the back porch with a cup of tea.
 S(25, (t, d) => { md('night', 1); setMoon(MOON_UP, 13, 0.18); line(8, t, { heave: 0.5, wob: 0, strain: 0, face: 'happy', each: (i) => ({ cheer: true, air: i }) }); face(dash, 'happy'); face(mail, 'stache'); SORE.visible = true; setRope(9);
   push([RX + 9.5, 9, PZ + 1, RX, 3.4, SZ(4), 52], [RX + 9, 8.8, PZ + 1.6, RX, 3.4, SZ(4), 52], t, d); moonSun(); });
-const granDeck = (f = 'granny') => { A(gran, RX + 2.4, -33.6, PI - 0.2, PORCH); face(gran, f); TEA.visible = true; gran.aR.sh.rotation.set(-1.15, 0, 0.1); gran.aR.el.rotation.set(-0.55, 0, 0); gran.root.updateMatrixWorld(true); upright(TEA, gran); return gran; };
+const granDeck = (f = 'granny') => { A(gran, RX + 1.0, -34.0, PI - 0.2, PORCH); face(gran, f); TEA.visible = true; gran.aR.sh.rotation.set(-1.15, 0, 0.1); gran.aR.el.rotation.set(-0.55, 0, 0); gran.root.updateMatrixWorld(true); upright(TEA, gran); return gran; };
 S(25, (t, d) => { md('night', 1); setMoon(MOON_UP, 13, 0.18); granDeck(); setRope(9, { tied: true }); cu(gran, t, d, { dist: 10.5, yaw: 0.25, ty: -1.3, push: 0.6 }); moonSun(); }, 'Grandma');
 // 26 A little to the left, dears.
 S(26, (t, d) => { md('night', 1); setMoon(MOON_UP, 13, 0.18); granDeck(); gran.aL.sh.rotation.set(-1.5, 0, -0.5 * ramp(t, 0.2, 0.3)); setRope(9, { tied: true }); cu(gran, t, d, { dist: 8.4, yaw: 0.3, ty: -0.9, push: 0.4 }); moonSun(); });
@@ -205,7 +205,7 @@ S(31, (t, d) => { md('inside'); granChair('granny'); gran.neck.rotation.y = -0.2
 S(32, (t, d) => { md('inside'); granChair('granny'); momFront('flat'); const k = pulse(t, 0.1, 0.9); mom.body.position.y -= 0.12 * k; mom.neck.rotation.x = 0.25 * k; cu(mom, t, d, { dist: 7.0, yaw: -0.6, push: 0.3 }); });
 S(32, (t, d) => { md('night', 1); setMoon(MOON_UP); setRope(0, { tied: true }); showGloves('mom', true); const mx = GX + 0.9, mz = GZ + 1.6, z = mz; A(mom, mx, mz, Math.atan2(GX - 1.2 - mx, GZ - 1.0 - mz), 0); face(mom, 'flat'); const k = ramp(t, 0.3, 0.5);
   for (const [a, s2] of [[mom.aR, 1], [mom.aL, -1]]) { a.sh.rotation.set(lerp(-1.2, -2.35, k) + (s2 > 0 ? 0.25 : 0), 0, s2 * 0.2); a.el.rotation.set(-0.3, 0, 0); }
-  mom.root.updateMatrixWorld(true); { const g1 = gripW(mom.aR), g2 = gripW(mom.aL), [lo, hi] = g1.y < g2.y ? [g1, g2] : [g2, g1]; if (k > 0.5) drawPoly(GP, [GOLD_TOP, lo, hi, hi.clone().add(new THREE.Vector3().subVectors(GOLD_SKY, hi).normalize().multiplyScalar(400))]); }
+  mom.root.updateMatrixWorld(true); { const g1 = gripW(mom.aR), g2 = gripW(mom.aL), [lo, hi] = g1.y < g2.y ? [g1, g2] : [g2, g1]; if (k > 0.5) drawPoly(GP, [GOLD_TOP, lo, lo.clone().add(new THREE.Vector3().subVectors(GOLD_SKY, lo).normalize().multiplyScalar(400))]); }
   mom.neck.rotation.x = -0.35 * ramp(t, 0.6, 0.6); push([GX - 4, 3.6, GZ - 3.5, GX + 0.9, 4, GZ + 1.6, 46], [GX - 6, 2.2, GZ - 6, GX + 0.5, 7, GZ + 1, 54], t, d); moonSun(); }, 'And');
 shots.sort((a, b) => a.t - b.t); shots[0].t = 0;
 
