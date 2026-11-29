@@ -33,14 +33,17 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; HERO = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]]
-bed(0.3, S0(7) - 0.1, 92, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.45)                                                   # the jar: a tiptoe mystery tune
-bed(S0(7), S0(11) - 0.1, 112, HAPPY, [0, None, 2, None, 1, 4, 2, None], 0.45)                                     # Dash can't resist anything
-bed(S0(11), S0(15) - 0.1, 84, SNEAK, [0, None, 1, None, 2, None, 1, None], 0.42)                                  # the heist
-drone(S0(15), S0(18) - 0.1, (-27, -20, -15), 0.45)                                                                 # nobody moved
-bed(S0(18) + 0.3, S0(21) - 0.1, 100, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.35, bass=False)               # nothing happened
-drone(S0(21), S0(22) - 0.1, (-27, -20, -15), 0.4); bed(S0(21) + 0.2, S0(22) - 0.3, 58, TENSE, [0, None, None, None, 2, None, None, None], 0.22, bass=False)   # that night
-bed(S0(22), S0(23) - 0.1, 90, HAPPY, [0, None, 1, None, 2, None, None, None], 0.3, bass=False)                     # the next morning
-drone(S0(23), S0(31) - 0.1, (-24, -17, -12, -5), 0.45); bed(S0(24), S0(31) - 0.3, 60, TENSE, [2, None, None, 1, None, 0, None, None], 0.24, bass=False)   # one bite out of everything
+SWEET = [[0, 4, 7], [-3, 0, 4], [5, 9, 12], [7, 11, 14]]; SAD = [[-3, 0, 4], [-7, -3, 0], [-5, -1, 2], [-3, 0, 4]]
+bed(0.3, S0(6) - 0.1, 108, HAPPY, [0, None, 2, 1, None, 2, 4, None], 0.42)                                   # the town and its rule
+bed(S0(6), S0(9) - 0.1, 96, SWEET, [0, None, 2, None, 1, None, 2, None], 0.36, bass=False)                     # Mochi's drawing
+drone(S0(9), S0(13) - 0.1, (-27, -20, -15), 0.42)                                                               # the mean thing, the ding
+bed(S0(13), S0(17) - 0.1, 70, SAD, [0, None, None, 2, None, 1, None, None], 0.3, bass=False)                   # a whole evening of crackers
+drone(S0(16), S0(17) - 0.1, (-24, -17, -12), 0.3)
+bed(S0(17), S0(22) - 0.1, 84, SWEET, [0, None, 2, None, 4, None, 2, None], 0.34, bass=False)                  # Grandma and the gold tray
+bed(S0(22), S0(25) - 0.1, 100, HERO, [0, 2, 1, 2, 0, 3, 2, 1], 0.36)                                          # the longest compliment
+bed(S0(26), S0(30) - 0.1, 116, HAPPY, [0, None, 2, 1, 4, None, 2, None], 0.42)                                 # the tray that kept coming
+bed(S0(30), S0(33) - 0.1, 76, SNEAK, [0, None, 1, None, 2, None, 1, None], 0.28, bass=False)                   # Mister Pell at the window
+bed(S0(34) + 0.2, TL['duration'] - 0.2, 92, SWEET, [0, None, 2, None, 1, None, None, None], 0.3, bass=False)
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -76,26 +79,33 @@ def birds(dur):
         i = int(rng.random() * (n - SR // 4)); out[i:i + m] += sweep(2600 + rng.random() * 900, 3600 + rng.random() * 800, 0.12)[:m] * 0.4
     return out
 EW = lambda i, w, nth=0: wt(i, w, nth)
-put(sfx, bell(), wt(5, 'mailman') + 0.05, 0.25); steps(wt(5, 'mailman'), wt(5, 'Mister'), 0.45, 0.14, 100)          # the shop bell, the mailman's long way round
-put(sfx, pop(1500), S0(6) + 0.1, 0.0)
-for k_ in (0.25, 0.7): put(sfx, pop(700), wt(7, 'Big') - 0.05 + k_ + 0.12, 0.45); put(sfx, chime(1320, 0.4), wt(7, 'Big') - 0.05 + k_ + 0.12, 0.15)   # the big red button
-put(sfx, whoosh(0.3, 400, 2000), wt(10, 'Watch'), 0.25)
-put(sfx, bell(), S0(11), 0.18); steps(S0(11), EL(11), 0.6, 0.08, 110)                                              # a busy Saturday
-steps(S0(13), wt(13, 'Dash'), 0.45, 0.14, 95)                                                                       # the baker walks into the back
-put(sfx, clink(), wt(13, 'Dash') + 0.3, 0.5)                                                                        # the lid comes off
-for w_ in ('ate', 'three', 'bites'): put(sfx, crunch(), wt(14, w_) + 0.1, 0.9)                                     # three bites
-for k_ in range(5): put(sfx, crunch(0.12), wt(14, 'He', 1) + 0.15 + k_ * 0.25, 0.35)                               # chewing
-steps(S0(16), wt(16, 'looked'), 0.45, 0.14, 95)
-put(sfx, flap(), wt(17, 'turned') + 0.2, 0.6); put(sfx, tick(), wt(17, 'closed'), 0.3)                             # the sign turns over
-put(sfx, birds(EL(18) - S0(18) + 0.5), S0(18), 0.12)
-steps(wt(19, 'We'), EL(20) + 0.5, 0.42, 0.12, 110); steps(S0(120), EL(120) + 0.4, 0.22, 0.12, 120)
-put(sfx, cricket(S0(22) - S0(21) - 0.2), S0(21), 0.1)
-for k_ in range(3): put(sfx, ring(0.55), S0(21) + 0.3 + k_ * 0.85, 0.35)                                           # three phone calls
-put(sfx, birds(EL(22) - S0(22)), S0(22), 0.12); steps(S0(22), wt(22, 'knocked') - 0.2, 0.42, 0.14, 110)
-for k_ in (0.0, 0.36, 0.72): put(sfx, knockw(), wt(22, 'knocked') - 0.05 + 0.12 + k_ + 0.1, 0.8)                 # the knock lands when the fist meets the door
-put(sfx, tick(), wt(22, 'door', 1) + 0.3, 0.25)
-put(sfx, chime(523, 1.6), wt(24, 'bite'), 0.25)
-put(sfx, pop(400), S0(31) + 0.05, 0.3)
+def ding(t, vol=0.7): put(sfx, chime(1760, 1.4), t, vol); put(sfx, chime(2637, 1.0), t, vol * 0.5)                              # the oven's bell
+def crunches(t0, n=3, every=0.24, vol=0.6):
+    for k_ in range(n): put(sfx, crunch(0.16), t0 + k_ * every, vol * (0.7 + 0.3 * (k_ % 2)))
+put(sfx, rustle(0.6), S0(0) + 0.2, 0.0)
+crunches(EW(0, 'eat') + 0.35, 3, 0.22, 0.5)                                                                     # a grown-up eats a cracker
+ding(EW(1, 'ding') + 0.05)                                                                                        # the nearest oven goes ding
+put(sfx, creak(0.5, 380), S0(2) + 0.15, 0.35)                                                                    # the oven door swings open
+for k_ in range(3): crunches(S0(3) + 0.55 + 1.1 * k_, 2, 0.2, 0.55)                                              # every single one
+crunches(EW(3, 'burnt') + 0.1, 3, 0.2, 0.45)
+steps(EW(4, 'mailman'), EW(4, 'Twice'), 0.45, 0.12, 110)
+put(sfx, rustle(0.3), EW(5, 'bucket') - 0.3, 0.3); crunches(EW(5, 'bucket') + 0.5, 3, 0.22, 0.5)               # dunk, crunch
+ding(S0(11) + 0.05, 0.85)                                                                                         # Ding.
+put(sfx, creak(0.5, 380), S0(13) + 0.1, 0.35); put(sfx, whoosh(0.5, 300, 1200), S0(13) + 0.4, 0.3)               # Mom pulls out the tray
+crunches(S0(14) + 1.3, 3, 0.22, 0.5); crunches(S0(15) + 0.45, 3, 0.2, 0.5); crunches(EW(15, 'B') + 0.45, 3, 0.2, 0.5); crunches(EW(15, 'Y') + 0.35, 3, 0.2, 0.55)
+for k_ in range(int((EL(14) - EW(14, 'All')) / 0.5)): put(sfx, tick(), EW(14, 'All') + k_ * 0.5, 0.25)          # the clock runs through the evening
+put(sfx, rustle(0.7), EW(17, 'took'), 0.35); put(sfx, rustle(0.9), EW(17, 'smoothed'), 0.3)                       # the crumpled drawing, smoothed flat
+ding(S0(19) + 0.05, 0.85)
+put(sfx, creak(0.5, 420), S0(20) + 0.05, 0.3); put(sfx, whoosh(0.6, 300, 1400), S0(20) + 0.5, 0.3)
+put(sfx, crunch(0.12), EW(20, 'spelling') + 0.5, 0.3)
+for k_ in range(int((EW(24, 'socks') - S0(24)) / 0.5)): put(sfx, tick(), S0(24) + k_ * 0.5, 0.22)
+ding(S0(25) + 0.02, 1.0); put(sfx, bell(), S0(25) + 0.02, 0.4)                                                   # the biggest ding
+put(sfx, creak(0.6, 360), S0(26), 0.3); put(sfx, whoosh(EL(26) - S0(26), 200, 900), S0(26) + 0.2, 0.35)          # the tray keeps coming
+for k_ in range(int((EL(28) - S0(28)) / 1.1)): crunches(S0(28) + 0.6 + k_ * 1.1, 2, 0.2, 0.3)                   # all four of us
+put(sfx, cricket(EL(33) - S0(30)), S0(30), 0.08)
+put(sfx, chime(2637, 0.6), S0(34) + 0.03, 0.35)                                                                    # a very small ding
+crunches(S0(35) + 0.1, 2, 0.2, 0.35)
+put(sfx, pop(700), EL(36) + 0.25, 0.3)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope

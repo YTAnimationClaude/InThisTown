@@ -223,7 +223,7 @@ S(32, (t, d) => { kit('knight'); pellWindow(1, 'flat'); mochiAtSink('happy'); lo
 S(33, (t, d) => { kit('knight'); pellWindow(1, 'flat'); mochiAtSink('happy'); look(pell, -0.1, 0.25); pellCam(t, d, 2.0, 7.0); });
 // 34 Ding. One cookie. A very small one.
 S(34, (t, d) => { kit('knight'); oven(0, 0.7, dingAt(t, 0.02) ? 1 : 0); dingAt(t, 0.02, 1.6); stripOut(1); ovenCam(t, d); });
-S(34, (t, d) => { kit('knight'); oven(1, 0.4); stripOut(1); trayOn(TINY, 708.2, KTOP + 0.02, 143.4); push([706.6, KTOP + 1.2, 145.2, 708.2, KTOP + 0.05, 143.4, 26], [706.85, KTOP + 1.0, 144.9, 708.2, KTOP + 0.05, 143.4, 26], t, d); }, 'One');
+S(34, (t, d) => { kit('knight'); oven(1, 0.4); stripOut(1); trayOn(TINY, 707.7, KTOP + 0.02, 141.9); push([705.2, KTOP + 2.3, 145.2, 707.9, KTOP + 0.3, 141.9, 34], [705.5, KTOP + 2.1, 144.9, 707.9, KTOP + 0.3, 141.9, 34], t, d); }, 'One');
 // 35 Hm. Not bad.
 function pellChews(t, f = 'flat') { pellWindow(1, f); const M0 = mouthAt(pell), fw = fwd(pell), sd = rgt(pell).multiplyScalar(-1); reach(pell, 'L', M0.clone().addScaledVector(sd, 0.75).addScaledVector(fw, 0.25).addScaledVector(_Y, -0.3), [0, -0.85, 0], [1.0, 0.3, 0.2]); const F = fistW(pell, 'L');
   const C = F.clone().lerp(M0, 0.72); holdQ(HTINY, pell, 'L', C, new THREE.Quaternion().setFromEuler(new THREE.Euler(PI / 2, 0, 0))); face(pell, (t * 4) % 1 < 0.5 ? 'flat' : 'talk'); }
