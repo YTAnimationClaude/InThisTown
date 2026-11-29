@@ -120,7 +120,7 @@ const puffed = () => { mochi.body.scale.set(1.12, 1.06, 1.12); };
 S(25, (t, d) => { aft(); room(); mochiIn('catmad'); puffed(); lookTo(mochi, MILOW[0], MILOW[1]); mochi.neck.rotation.x = -0.1; cu(mochi, t, d, { dist: 6.0, yaw: 0.1, push: 1.4 }); });
 // 26 I knew exactly what came next. So I did the only thing I could think of.
 S(26, (t, d) => { aft(); room(); mochiIn('catmad'); puffed(); lookTo(mochi, MILOW[0], MILOW[1]); standC(milo, MILOW[0], MILOW[1], MILOW[2] + 1.6, 'shock'); lookTo(milo, MOCHIIN[0], MOCHIIN[1], 0.4); cu(milo, t, d, { dist: 6.0, yaw: 0.0, push: 0.6 }); });
-S(26, (t, d) => { aft(); room(); mochiIn('catmad'); puffed(); const k = sm(Math.min(1, t / (d * 0.95))); standC(milo, lerp(MILOW[0] + 1.2, HUG.x - 0.6, k), lerp(MILOW[1] + 0.6, HUG.z, k), PI / 2 - 0.3 * (1 - k), 'shock'); if (k < 0.98) runP(milo, t);
+S(26, (t, d) => { aft(); room(); mochiIn('catmad'); puffed(); const k = sm(Math.min(1, t / (d * 0.95))); standC(milo, lerp(MILOW[0] + 1.2, HUG.x - 1.1, k), lerp(MILOW[1] + 0.6, HUG.z, k), PI / 2 - 0.3 * (1 - k), 'shock'); if (k < 0.98) runP(milo, t);
   lookTo(mochi, milo.root.position.x, milo.root.position.z); push([403.4, 6.6, 26.0, 405.6, 3.0, 10.4, 52], [404.0, 6.4, 25.2, 406.6, 3.0, 11.0, 52], t, d); }, 'only');
 // 27 See you later, Mochi! See you later!
 S(27, (t, d) => { aft(); room(); hug(ramp(t, 0, 0.3), 'shock', 'shock'); mochi.body.scale.set(1.12 - 0.12 * ramp(t, 0.1, 0.4), 1.06 - 0.06 * ramp(t, 0.1, 0.4), 1.12 - 0.12 * ramp(t, 0.1, 0.4)); push([HUG.x - 2.6, 5.2, HUG.z + 9.4, HUG.x + 1.0, 4.2, HUG.z, 44], [HUG.x - 2.3, 5.1, HUG.z + 8.6, HUG.x + 1.0, 4.2, HUG.z, 44], t, d); });

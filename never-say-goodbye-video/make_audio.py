@@ -78,7 +78,7 @@ PT = {'hw': wt(11, 'Pop') + 0.02, 'broc': wt(14, 'broccoli') + 0.4, 'blow': wt(1
 def poof(size=1.0):
     """the pop: a bright cork pop, a puff of air and a little sparkle"""
     y = pop(820 / size ** 0.3) * 1.4
-    pf = whoosh(0.28 * size, 900, 5000) * 0.6; ch = chime(1760, 0.6) * 0.18 + chime(2349, 0.5) * 0.12
+    pf = whoosh(0.28 * size, 900, 5000) * 0.6; ch = chime(1760, 0.6) * 0.18; ch[:int(0.5 * SR)] += chime(2349, 0.5) * 0.12
     n = max(len(y), len(pf), len(ch)); out = np.zeros(n); out[:len(y)] += y; out[:len(pf)] += pf; out[:len(ch)] += ch; return out
 for k_, sz, v in (('hw', 1.0, 0.9), ('broc', 0.9, 0.8), ('blow', 1.2, 1.0), ('prints', 1.0, 0.8), ('fly', 0.6, 0.6), ('clock', 1.0, 0.8), ('mess', 1.6, 1.0), ('app', 0.6, 0.55)):
     put(sfx, poof(sz), PT[k_] - 0.01, v)
