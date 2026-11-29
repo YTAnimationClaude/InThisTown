@@ -33,17 +33,20 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; HERO = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]]
-bed(0.3, S0(6) - 0.1, 92, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.5)                                                   # the rule: a tiptoe tune
-bed(S0(6), S0(8) - 0.2, 80, SNEAK, [0, None, 2, None, 1, None, 2, None], 0.4, bass=False)                         # nothing ever moved
-drone(S0(8), S0(12) - 0.1, (-27, -20, -15), 0.55); bed(S0(9), S0(12) - 0.3, 62, TENSE, [0, None, None, 2, None, 1, None, None], 0.35, bass=False)   # the stranger
-bed(S0(12), S0(16) - 0.1, 96, SNEAK, [0, 1, 2, 1, 0, 1, 3, 1], 0.45)
-bed(S0(16), S0(21) - 0.1, 104, SNEAK, [0, 2, 1, 2, 0, 2, 4, 2], 0.5)
-drone(S0(21), S0(24) - 0.1, (-27, -22, -15), 0.5)                                                                 # the door; outside is very quiet
-bed(S0(24), S0(25) - 0.2, 100, SNEAK, [0, None, 1, None, 2, None, 1, None], 0.45)
-drone(S0(25), S0(28) - 0.1, (-24, -17, -12, -5), 0.5); bed(S0(25) + 0.4, S0(28) - 0.4, 66, HERO, [2, None, None, 3, None, 2, None, None], 0.3, bass=False)
-drone(S0(28), wt(29, 'click') - 0.05, (-29, -22, -17), 0.6)
-bed(wt(29, 'click') + 0.1, S0(36) - 0.2, 96, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.42)
-drone(S0(36), DUR - 0.3, (-27, -20, -16), 0.55)
+T13 = wt(13, 'went'); T33 = wt(33, 'switched') + 0.1
+bed(0.3, S0(5) - 0.1, 88, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.45)                                                  # the house that isn't there: a curious tiptoe tune
+bed(S0(5), S0(9) - 0.1, 84, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False)                        # at home, asking around
+bed(S0(9), wt(9, 'Friday') - 0.1, 96, SNEAK, [0, 1, 2, 1, 0, 1, 3, 1], 0.42)                                       # the plan
+bed(wt(9, 'Friday'), T13 - 0.2, 70, SNEAK, [0, None, None, 2, None, 1, None, None], 0.32, bass=False)              # Friday night behind the hedge
+drone(T13 - 0.2, wt(16, 'sun') - 0.1, (-29, -22, -17, -11), 0.55)                                                 # the flag goes up by itself
+bed(wt(16, 'sun'), S0(22) - 0.1, 92, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.3, bass=False)                # dawn and the mailman
+bed(S0(22), S0(25) - 0.1, 104, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.42)                                              # writing the letter, running away
+drone(S0(25), S0(26) - 0.1, (-27, -20, -15), 0.5)                                                                 # a sleepless night
+bed(S0(26), S0(28) - 0.1, 90, SNEAK, [0, None, 1, None, 2, None, 1, None], 0.36)                                  # a new letter
+drone(S0(28), T33 - 0.05, (-24, -17, -12, -5), 0.45); bed(S0(28) + 0.4, T33 - 0.4, 60, TENSE, [2, None, None, 3, None, 2, None, None], 0.26, bass=False)   # the house writes back
+drone(T33, S0(36) - 0.1, (-24, -17, -12, -8), 0.5); bed(T33 + 0.6, S0(36) - 0.2, 66, HERO, [2, None, None, 3, None, 2, None, None], 0.28, bass=False)    # the porch light
+bed(S0(36), DUR - 1.6, 80, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.36)
+drone(DUR - 2.4, DUR - 0.2, (-24, -17, -12), 0.45)
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -65,32 +68,68 @@ def knockw(f=260): n = int(0.14 * SR); t = np.arange(n) / SR; return (np.sin(2 *
 def sweep(f0, f1, dur): n = int(dur * SR); t = np.arange(n) / SR; f = f0 * (f1 / f0) ** (t / dur); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.sin(np.pi * t / dur) ** 0.7
 def steps(t0, t1, every=0.71, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
-put(sfx, thud(80, 0.4), wt(0, 'Ever'), 0.6)                                                   # a door, shut
-put(sfx, pop(700), wt(1, 'Every', 1), 0.3)
-for w_ in ('School', 'bakery'): put(sfx, pop(1000), wt(2, w_), 0.35)
-put(sfx, W, wt(3, 'letters'), 0.25); put(sfx, pop(1100), wt(4, 'Zara'), 0.35); put(sfx, pop(800), wt(4, 'Dash'), 0.35)
-for w_ in ('bird', 'leaf', 'clouds'): put(sfx, tick(), wt(7, w_) - 0.3, 0.25)
-put(sfx, tick(), S0(8) + 0.1, 0.4); put(sfx, tick(), S0(8) + 0.75, 0.4)                       # four o'clock
-for i_ in (8,): tf = wt(i_, 'sun') - 0.05 + 0.15; put(sfx, buzz(0.1), tf, 0.7); put(sfx, buzz(0.08), tf + 0.22, 0.7)
-tf = S0(17) - 0.06 + 0.2; put(sfx, buzz(0.1), tf, 0.7); put(sfx, buzz(0.08), tf + 0.22, 0.7)
-steps(S0(9), EL(11) - 0.9); steps(wt(17, 'And'), EL(17) + 0.1); steps(S0(21), wt(21, 'in'))
-put(sfx, whoosh(0.6, 300, 1800), wt(13, 'curtains') + 0.05, 0.5)
-put(sfx, pop(1300), S0(18), 0.6)
-put(sfx, creak(0.9, 300), wt(22, 'I', 1) + 0.25, 0.5)                                         # the front door
-steps(S0(24), EL(24), 0.6, 0.2)
-put(sfx, thud(60, 0.5), wt(25, 'stopped'), 0.5)
-for k_ in (0.05, 0.3): put(sfx, knockw(300), wt(26, 'It', 1) - 0.05 + k_ + 0.08, 0.7)         # it was wood
-put(sfx, thud(140, 0.2), wt(28, 'leaned') + 0.25, 0.4)
-for k_ in range(3): put(sfx, creak(0.28, 520 + 60 * k_), wt(28, 'And') + 0.1 + k_ * 0.33, 0.35)
-put(sfx, sweep(520, 55, 0.7), wt(28, 'sun') - 0.15, 0.6)                                      # lights out
-put(sfx, tick(), wt(29, 'click'), 0.9); put(sfx, sweep(110, 880, 0.35), wt(29, 'click') + 0.03, 0.4); put(sfx, chime(1320, 1.0), wt(29, 'click') + 0.1, 0.5)
-put(sfx, pop(900), wt(30, 'took') + 0.2, 0.4); put(sfx, pop(1200), wt(30, 'There'), 0.6); put(sfx, chime(1047, 0.8), wt(30, 'Mister'), 0.5)
-put(sfx, W, wt(34, 'pointed'), 0.3); put(sfx, chime(784, 1.2), wt(34, 'It') + 0.1, 0.5)
-put(sfx, chime(2093, 1.4), wt(36, 'cold'), 0.35); put(sfx, chime(2637, 1.4), wt(36, 'cold') + 0.12, 0.25)
-tk = wt(37, 'somebody') + 0.25
-for k_ in (0.0, 0.42, 0.84): put(sfx, knockw(150) + thud(70, 0.14), tk + k_, 1.0)             # somebody knocks
-tk2 = DUR - 1.15
-for k_ in (0.0, 0.42, 0.84): put(sfx, knockw(150) + thud(70, 0.14), tk2 + k_, 1.0)
+def crickets(t0, t1, vol=0.12):
+    r = np.random.default_rng(11); t = t0
+    while t < t1:
+        f = 4200 + r.random() * 900
+        for k_ in range(3): n = int(0.035 * SR); tt = np.arange(n) / SR; put(sfx, np.sin(2 * np.pi * f * tt) * np.sin(np.pi * tt / 0.035) ** 2, t + k_ * 0.06, vol)
+        t += 0.35 + r.random() * 0.5
+def whistle(t0, notes, beat=0.22, vol=0.22):                                                    # the mailman's little tune
+    t = t0
+    for nn in notes:
+        if nn is not None:
+            f = NOTE(nn + 24); n = int(beat * 0.95 * SR); tt = np.arange(n) / SR
+            put(sfx, np.sin(2 * np.pi * f * tt + 0.004 * f * np.sin(2 * np.pi * 6 * tt)) * np.minimum(1, tt / 0.03) * np.minimum(1, (beat * 0.95 - tt) / 0.05), t, vol)
+        t += beat
+def rustle(dur=0.4, vol=0.25): n = int(dur * SR); x = rng.standard_normal(n); y = x - np.convolve(x, np.ones(3) / 3, 'same'); t = np.arange(n) / SR; return y * np.abs(np.sin(2 * np.pi * 9 * t)) * np.sin(np.pi * t / dur) * vol * 4
+def scribble(t0, t1, vol=0.12):
+    for tt in np.arange(t0, t1, 0.16): put(sfx, rustle(0.12, 1), tt, vol)
+def beep(f=2600): n = int(0.09 * SR); t = np.arange(n) / SR; return np.sign(np.sin(2 * np.pi * f * t)) * 0.4 * np.minimum(1, (0.09 - t) / 0.01)
+def clank(): return knockw(420) + 0.6 * knockw(640)
+def boxdoor(t_open, t_close=None):                                                              # the little door: a creak open, a soft clank shut
+    put(sfx, creak(0.4, 520), t_open, 0.3)
+    if t_close is not None: put(sfx, creak(0.5, 470), t_close, 0.25); put(sfx, clank(), t_close + 0.72, 0.5)
+def flagup(t0, dur=0.6): put(sfx, sweep(380, 900, dur), t0, 0.18); put(sfx, tick(), t0 + dur, 0.5)
+# morning deliveries
+steps(0.2, S0(1) - 0.3, 0.42, 0.18)
+steps(S0(2), wt(2, 'opens') - 0.3, 0.42, 0.18)
+boxdoor(wt(2, 'opens') + 0.1, wt(2, 'closes') + 0.35); put(sfx, rustle(0.35), wt(2, 'letter') - 0.1, 0.5)
+boxdoor(wt(4, 'morning') + 0.0)
+put(sfx, rustle(0.35), wt(6, 'write'), 0.4)
+put(sfx, chime(1760, 0.6), wt(7, 'winked'), 0.3)
+# Friday night
+crickets(wt(9, 'Friday'), wt(16, 'sun') + 0.6)
+put(sfx, tick(), wt(9, 'flashlight') + 0.2, 0.8)                                                # flashlight click
+put(sfx, rustle(0.5), wt(9, 'snacks'), 0.5)
+for w_ in ('Ten', 'Eleven'): put(sfx, beep(), wt(12, w_), 0.35); put(sfx, beep(), wt(12, w_) + 0.14, 0.35)
+for k_ in range(4): put(sfx, rustle(0.18, 1), wt(12, 'Dash') + 0.1 + k_ * 0.22, 0.35)
+put(sfx, beep(3100), S0(13) + 0.3, 0.4); put(sfx, beep(3100), S0(13) + 0.44, 0.4)
+flagup(T13, 0.75)
+put(sfx, whoosh(0.8, 200, 900), wt(14, 'wind') - 0.2, 0.12)
+# dawn: birds, the mailman whistling
+for k_, tt in enumerate(np.arange(wt(16, 'sun'), wt(16, 'sun') + 3.0, 0.55)): put(sfx, sweep(2600 + 300 * (k_ % 3), 3600, 0.12), tt, 0.12)
+whistle(wt(16, 'mailman') - 0.2, [7, 9, 11, 12, None, 11, 9, 7, None, 4, 7, None, 9, 7])
+steps(wt(16, 'mailman'), S0(17) + 0.2, 0.42, 0.18)
+boxdoor(wt(17, 'opened') + 0.25); put(sfx, rustle(0.4), wt(17, 'took') + 0.15, 0.5); put(sfx, rustle(0.4), wt(17, 'put') + 0.4, 0.5)
+put(sfx, pop(900), wt(21, 'tipped') + 0.3, 0.3)
+whistle(wt(21, 'walked') - 0.1, [12, 11, 9, 7, None, 9, 11, 12], 0.24, 0.16); steps(wt(21, 'walked'), EL(21), 0.42, 0.15)
+# the kids' letter
+scribble(wt(22, 'Zara'), wt(22, 'Dash') - 0.1); scribble(wt(22, 'Dash'), wt(22, 'I') - 0.1, 0.1)
+boxdoor(S0(24) - 0.3, wt(24, 'box') + 0.45); put(sfx, rustle(0.3), wt(24, 'box'), 0.45); flagup(wt(24, 'flag') + 0.05, 0.5)
+steps(wt(24, 'ran'), S0(25) - 0.1, 0.17, 0.25, 110)
+put(sfx, whoosh(0.7, 150, 700), wt(25, 'saw') - 0.1, 0.2); put(sfx, sweep(300, 820, 0.5), wt(25, 'saw') + 0.1, 0.12)
+# the reply
+steps(S0(26), wt(26, 'letter') - 0.4, 0.38, 0.16)
+boxdoor(wt(26, 'letter') - 0.15); put(sfx, rustle(0.4), wt(26, 'new') + 0.1, 0.5)
+put(sfx, rustle(0.6), S0(28) - 0.1, 0.5)
+put(sfx, chime(1047, 1.2), wt(30, 'tulips'), 0.3)
+# the porch light
+put(sfx, tick(), T33, 1.0); put(sfx, buzz(0.12, 120), T33 + 0.02, 0.35)
+hum = buzz(DUR - T33 - 0.3, 60) * 0.25; put(sfx, hum * np.minimum(1, np.arange(len(hum)) / SR / 0.3), T33 + 0.1, 0.12)
+put(sfx, chime(784, 1.6), T33 + 0.15, 0.35)
+for tt in np.arange(S0(34) + 0.1, EL(34) + 0.2, 0.62): put(sfx, thud(130, 0.12), tt, 0.12)    # tiptoe steps
+boxdoor(S0(36) - 0.3, wt(36, 'Saturday') - 0.1); flagup(wt(36, 'now') - 0.1, 0.5)
+steps(wt(36, 'none'), DUR - 0.5, 0.42, 0.12)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope

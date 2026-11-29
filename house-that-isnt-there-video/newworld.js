@@ -86,7 +86,7 @@ function house(x, o = {}) {
   // yard: stone path, bushes, flowers, fence or hedge, mailbox
   for (let k = 0; k < 4; k++) rb(2.4, 0.16, 1.2, { fab: 'concrete', c: '#c9c2b2' }, x + dx + (k % 2 ? 0.25 : -0.25), 0.08, z + fz + 6.6 + k * 1.6, HP, 0.06);
   bush(x - w / 2 + 1.5, z + fz + 1.6, 1.1); bush(x + w / 2 - 1.5, z + fz + 1.6, 1.0, '#2a8a52'); flowers(x - w / 2 + 4.6, z + fz + 1.2, 3.4, o.flowers || ['#ff5d8f', '#ffffff', '#ffd43b']); flowers(x + w / 2 - 4.6, z + fz + 1.2, 3.4, o.flowers || ['#b39dff', '#ffffff', '#ff8a1f']);
-  if (o.hedge) { hedge(x - w / 2 - 3.5, x + dx - 1.7, -11.4); hedge(x + dx + 1.7, x + w / 2 + 3.5, -11.4); } else if (o.fence !== false) { fence(x - w / 2 - 2, x + dx - 2.2, -11.4); fence(x + dx + 2.2, x + w / 2 + 2, -11.4); }
+  if (o.hedge) { hedge(x - w / 2 - 4.5, x + dx - 1.7, -11.4); hedge(x + dx + 1.7, x + w / 2 + 4.5, -11.4); } else if (o.fence !== false) { fence(x - w / 2 - 2, x + dx - 2.2, -11.4); fence(x + dx + 2.2, x + w / 2 + 2, -11.4); }
   if (o.box !== null) mailbox(x + dx + 4.4, -10.9, o.box || '#2a74f0');
   return { g, door, sign: sg, fz: z + fz, x: x + dx };
 }

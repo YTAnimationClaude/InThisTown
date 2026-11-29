@@ -90,18 +90,19 @@ const MBD = new THREE.Group(); MBD.position.set(0, 3.28, 1.15); MB.add(MBD);
 { const d = new THREE.Mesh(new THREE.ExtrudeGeometry(archShape(), { depth: 0.07, bevelEnabled: false, curveSegments: 16 }), MBC); d.castShadow = d.receiveShadow = true; MBD.add(d);
   rb(0.2, 0.2, 0.16, M('#d9a441', { metalness: 0.7, roughness: 0.3 }), 0, 1.22, 0.14, MBD, 0.07); const n = label('13', 0.92, 0.6, { bg: '#2f6f6a', fg: CREAM }); n.material.polygonOffset = true; n.material.polygonOffsetFactor = -2; n.position.set(0, 0.52, 0.09); MBD.add(n); }
 { const n = label('13', 1.6, 0.66, { bg: '#2f6f6a', fg: CREAM }); n.material.polygonOffset = true; n.material.polygonOffsetFactor = -2; n.rotation.y = -PI / 2; n.position.set(-0.68, 3.72, 0.1); MB.add(n); }
-const MBF = new THREE.Group(); MBF.position.set(0.72, 3.6, -0.78); MB.add(MBF);
-{ const FM = M('#e03131', { roughness: 0.35 }); box(0.06, 0.12, 1.36, FM, 0, 0, 0.6, MBF); box(0.06, 0.52, 0.64, FM, 0, 0.2, 1.06, MBF); const b = cyl(0.1, 0.12, M('#b9bcc6', { metalness: 0.7, roughness: 0.3 }), 0.7, 3.6, -0.78, MB, 12); b.rotation.z = PI / 2; }
+{ const n = label('13', 1.0, 0.5, { bg: '#2f6f6a', fg: CREAM }); n.material.polygonOffset = true; n.material.polygonOffsetFactor = -2; n.rotation.y = PI / 2; n.position.set(0.68, 3.74, 0.5); MB.add(n); }
+const MBF = new THREE.Group(); MBF.position.set(0.77, 3.6, -0.78); MB.add(MBF);
+{ const FM = M('#e03131', { roughness: 0.35 }); box(0.06, 0.12, 1.36, FM, 0, 0, 0.6, MBF); box(0.06, 0.52, 0.64, FM, 0, 0.2, 1.06, MBF); const b = cyl(0.1, 0.16, M('#b9bcc6', { metalness: 0.7, roughness: 0.3 }), 0.73, 3.6, -0.78, MB, 12); b.rotation.z = PI / 2; }
 // letters waiting inside the box (seen when the little door is open)
 const INL = mkEnv(addr(['Number 13', 'Our Street'])), INNEW = mkEnv(addr(['To Milo, Zara', 'and Dash'], 'italic 600 60px Ink', '#3a2412', 170, 70), { aged: true, paper: OLD, stampC: '#2f6b4f', seal: true });
-for (const e of [INL, INNEW]) { MB.add(e); e.position.set(0, 3.35, 0.15); e.rotation.set(-PI / 2, 0, PI / 2); }
+for (const e of [INL, INNEW]) { MB.add(e); e.position.set(0, 3.35, 0.15); e.rotation.set(-PI / 2, 0, -PI / 2); }
 // door 0 shut .. 1 open; flag 0 down .. 1 up
 function mbox(door = 0, flag = 0) { MBD.rotation.x = 1.62 * door; MBF.rotation.x = -PI / 2 * flag; }
 const mbDoorEdge = (k) => { MB.updateMatrixWorld(true); const a = 1.62 * k; return new THREE.Vector3(0, Math.cos(a) * 1.45, Math.sin(a) * 1.45).add(MBD.position).applyMatrix4(MB.matrixWorld); };
 const mbFlagTip = (k) => { MB.updateMatrixWorld(true); const a = -PI / 2 * k, v = new THREE.Vector3(0, 0.2, 1.06).applyAxisAngle(new THREE.Vector3(1, 0, 0), a); return v.add(MBF.position).applyMatrix4(MB.matrixWorld); };
 
 // ---------- the porch light of the house nobody can see ----------
-const PLX = 1.2, PLY = 7.7, PLZ = -20.3;
+const PLX = 1.2, PLY = 9.4, PLZ = -20.3;
 const PL = new THREE.Group(); PL.position.set(PLX, PLY, PLZ); scene.add(PL);
 const PLG = M('#fff1c2', { emissive: '#ffcf70', emissiveIntensity: 0, roughness: 0.25, transparent: true, opacity: 0.92 });
 { const IRON = M('#2b2620', { roughness: 0.5, metalness: 0.4 }); rb(0.8, 1.5, 0.14, IRON, 0, 0, 0, PL, 0.06); box(0.12, 0.12, 0.55, IRON, 0, 0.45, 0.33, PL); box(0.12, 0.5, 0.12, IRON, 0, 0.26, 0.6, PL);
@@ -133,7 +134,7 @@ const CHIP = noHit(mkBag('CHIPS', '#e03131', '#ffd43b')); scene.add(CHIP); CHIP.
 const WRAPS = new THREE.Group(); scene.add(WRAPS); { const r = rng(4); for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.34 + r() * 0.2, 10, 6), M(['#e03131', '#2a74f0', '#2f9d55', '#ff8a1f', '#ffd43b'][i % 5], { roughness: 0.3, metalness: 0.3, flatShading: true })); m.scale.y = 0.22; m.position.set((r() - 0.5) * 3.6, 0.07, (r() - 0.5) * 2.2); m.rotation.y = r() * 6; WRAPS.add(m); } } noHit(WRAPS); WRAPS.visible = false;
 const CRUMBS = Array.from({ length: 10 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 4), M('#f2c36b')); m.scale.y = 0.4; scene.add(m); return noHit(m); });
 // Milo's watch: a strap round his left wrist, a little screen that faces up when he lifts his arm to read it
-const WATCH = new THREE.Group(); WATCH.position.set(0, -0.6, 0); milo.aL.el.add(WATCH); box(1.08, 0.17, 1.08, '#1b1b22', 0, 0, 0, WATCH); box(0.66, 0.4, 0.1, '#2b2d42', 0, 0, 0.58, WATCH);
+const WATCH = new THREE.Group(); WATCH.position.set(0, -0.6, 0); milo.aR.el.add(WATCH); box(1.08, 0.17, 1.08, '#1b1b22', 0, 0, 0, WATCH); box(0.66, 0.4, 0.1, '#2b2d42', 0, 0, 0.58, WATCH);
 const WTIME = ['10:00', '11:00', '12:00'].map(s => { const t = canvasTex(256, 128, (g) => { g.fillStyle = '#c7f0a8'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#14301a'; g.font = '900 96px Cap'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 128, 70); });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.3), new THREE.MeshBasicMaterial({ map: t, fog: false })); m.position.set(0, 0, 0.64); m.rotation.z = PI; WATCH.add(m); return m; });
 function watchTime(i) { WTIME.forEach((m, k) => m.visible = k === i); }
@@ -153,7 +154,7 @@ const BRX = 440, BEDX = 437.5, BEDZ = -4.0, BEDY = 2.2;                         
   const rug = new THREE.Mesh(new THREE.PlaneGeometry(7, 5), M('#7b4b8f', { roughness: 0.95 })); rug.rotation.x = -PI / 2; rug.position.set(BEDX + 5.5, 0.03, BEDZ + 4); rug.receiveShadow = true; scene.add(rug); }
 const bedLight = new THREE.PointLight('#9db8ff', 0, 30, 1.2); bedLight.position.set(BRX + 5, 9, -5); scene.add(bedLight);
 const MILOHOOD = milo.body.children.find(o => o.isMesh && Math.abs(o.position.z + 0.5) < 0.01 && o.position.y > 1.9);
-function inBed(f = 'flat') { Fl(milo, BEDX, BEDY, BEDZ, -PI / 2, PI, 0); if (MILOHOOD) MILOHOOD.visible = false; face(milo, f); }
+function inBed(f = 'flat') { Fl(milo, BEDX, BEDY, BEDZ, -PI / 2, 0, 0); if (MILOHOOD) MILOHOOD.visible = false; face(milo, f); }
 
 // ---------- a table in the living room for writing the letter ----------
 const TBX = 403, TBZ = 2.2, TBY = 2.745;
