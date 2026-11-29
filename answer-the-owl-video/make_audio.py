@@ -75,7 +75,6 @@ put(sfx, chime(880, 1.2), wt(10, 'Nobody', 1), 0.2)
 flaps(S0(11) + 0.1, 5, 0.14, 0.3); put(sfx, thud(140, 0.15), S0(11) + 1.25, 0.25)
 put(sfx, whoosh(0.5, 300, 1500), wt(11, 'pulled') + 0.3, 0.3)
 put(sfx, tick(), wt(17, 'midnight') + 0.45, 0.5); put(sfx, chime(1047, 0.6), wt(17, 'midnight') + 0.5, 0.2)
-put(sfx, knockw(200), wt(17, 'whole') + 0.1, 0.35); put(sfx, knockw(200), wt(17, 'whole') + 0.3, 0.35)        # Mom bangs on the wall
 steps(wt(19, 'Grandma'), wt(19, 'back') - 0.4, 0.45, 0.18, 110); steps(wt(19, 'back') - 0.05, wt(19, 'back') + 1.0, 0.4, 0.18, 110)
 put(sfx, tick(), wt(20, 'three') + 0.1, 0.5)
 put(sfx, whoosh(0.45, 400, 2200), wt(20, 'gave') + 0.1, 0.3)
