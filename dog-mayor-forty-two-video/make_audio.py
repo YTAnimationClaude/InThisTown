@@ -33,16 +33,15 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; DREAM = [[-3, 0, 4, 7], [-7, -3, 0, 5], [-5, -1, 2, 7], [-4, 0, 3, 8]]
-bed(0.3, S0(7) - 0.1, 100, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.45)                                              # a polite town: everybody tips
-bed(S0(7), S0(10) - 0.1, 88, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.45)                                               # Milo walks past them
-bed(S0(10), wt(14, 'swooped') - 0.1, 96, TENSE, [0, None, 1, None, 2, None, 1, None], 0.42)                       # the crows get even
-bed(wt(14, 'swooped'), S0(16) - 0.05, 132, TENSE, [0, 1, 2, 1, 0, 1, 3, 1], 0.5)                                   # the chase
-drone(S0(16), S0(19) - 0.1, (-24, -17, -12, -5), 0.5); bed(S0(17), S0(19) - 0.2, 64, DREAM, [0, None, None, 2, None, 3, None, None], 0.3, bass=False)   # the nest of hats
-bed(S0(19), S0(26) - 0.1, 80, SNEAK, [0, None, 2, None, 1, None, None, None], 0.35, bass=False)                  # Mister Pell's thirty years
-bed(S0(26), S0(27) - 0.1, 92, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False)                     # Mochi says please
-drone(S0(27), wt(31, 'Then') - 0.05, (-27, -20, -15), 0.5); bed(S0(27), S0(28) - 0.1, 76, SNEAK, [0, None, None, None, 1, None, None, None], 0.3, bass=False)
-bed(wt(31, 'Then'), S0(35) - 0.1, 76, DREAM, [0, None, 2, None, 3, None, 2, None], 0.32, bass=False)              # the crow comes down
-bed(S0(35), DUR - 0.2, 100, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.42)                                                # hats come home
+bed(0.3, S0(3) - 0.1, 100, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.45)                                               # a town that loves its mayor
+bed(S0(3), S0(9) - 0.1, 92, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.4)                                                  # Milo looks it up; Noodle eats things
+bed(S0(9), S0(15) - 0.1, 84, SNEAK, [0, None, 2, None, 1, None, 3, None], 0.4)                                    # the hallway of photos
+bed(S0(15), S0(18) - 0.1, 96, TENSE, [0, None, 1, None, 2, None, 1, None], 0.42)                                  # the straw hat
+bed(S0(18), S0(21) - 0.1, 70, SNEAK, [0, None, None, 2, None, None, 1, None], 0.32, bass=False)                  # through the knothole
+drone(S0(22), S0(27) - 0.1, (-24, -17, -12, -5), 0.45); bed(S0(22), S0(27) - 0.2, 64, DREAM, [0, None, None, 2, None, 3, None, None], 0.3, bass=False)   # nine Biscuits
+bed(S0(27), S0(29) - 0.1, 92, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False)                     # Mochi holds up Noodle
+bed(S0(29), S0(33) - 0.1, 108, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.45)                                              # the whole town on Monday
+bed(S0(33), DUR - 0.2, 84, DREAM, [0, None, 2, None, 3, None, 2, None], 0.34, bass=False)                          # the porch, more walks
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -59,29 +58,33 @@ def peel(dur=0.7): return whoosh(dur, 150, 900) * 0.8 + sweep(90, 260, dur) * 0.
 def steps(t0, t1, every=0.71, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
 EL = lambda i: LN[i]['end']
-def caw(f=560, dur=0.3, vol=1.0):                                                                               # a crow: a harsh, falling, buzzy note
-    n = int(dur * SR); t = np.arange(n) / SR; ff = f * (1.15 - 0.4 * t / dur); ph = np.cumsum(ff) / SR; saw = 2 * (ph % 1) - 1
-    y = np.tanh(3 * (saw + 0.35 * rng.standard_normal(n))) * np.minimum(1, t / 0.015) * np.exp(-t / (dur * 0.45)); return y * vol
-def flaps(k=4, gap=0.11): y = np.zeros(int((k * gap + 0.2) * SR)); [y.__setitem__(slice(int(i * gap * SR), int(i * gap * SR) + int(0.14 * SR)), y[int(i * gap * SR):int(i * gap * SR) + int(0.14 * SR)] + whoosh(0.14, 300, 1600)) for i in range(k)]; return y
-def tap(): y = thud(320, 0.09) * 0.6; y[:int(0.08 * SR)] += tick() * 0.3; return y
-put(sfx, caw(), wt(0, 'crows') + 0.25, 0.35); put(sfx, caw(500, 0.25), wt(0, 'crows') + 0.6, 0.25)
-put(sfx, chime(1568, 0.6), wt(4, 'ears') + 0.1, 0.18)                                                            # the crows bow back to Mochi
-for k_ in range(3): put(sfx, pop(1200 + 200 * k_), wt(7, 'birds', 1) + 0.05 * k_, 0.18)                         # heads tilt
-put(sfx, caw(430, 0.4), wt(9, 'watched') + 0.1, 0.3)
-put(sfx, tap(), wt(10, 'fell') + 0.2, 0.5); put(sfx, tap(), wt(10, 'then', 0) + 0.55, 0.5)
-for k_ in range(5): put(sfx, tap(), wt(10, 'whole') + 0.5 + 0.12 * k_, 0.4)
-put(sfx, flaps(6), S0(12) + 0.1, 0.3); put(sfx, caw(600, 0.25), wt(12, 'lamppost') + 0.1, 0.25)
-put(sfx, whoosh(0.5, 300, 2600), wt(14, 'swooped') - 0.1, 0.45); put(sfx, pop(700), wt(14, 'took') - 0.2, 0.4); put(sfx, flaps(5), wt(14, 'took'), 0.3); put(sfx, caw(640, 0.3), wt(14, 'right') + 0.2, 0.3)
-steps(S0(15), S0(16) - 0.2, 0.23, 0.2, 110)                                                                       # running
-put(sfx, chime(784, 1.4), wt(17, 'nest', 0) + 0.05, 0.25)
-put(sfx, whoosh(0.4, 300, 2400), wt(21, 'not') + 0.05, 0.4); put(sfx, flaps(4), wt(21, 'not') + 0.45, 0.25)
-put(sfx, whoosh(0.4, 300, 2400), wt(23, 'and') + 0.05, 0.4); put(sfx, flaps(4), wt(23, 'and') + 0.4, 0.25)
-put(sfx, tick(), wt(28, 'quiet') + 0.3, 0.3)
-put(sfx, flaps(7, 0.13), wt(31, 'then'), 0.35); put(sfx, thud(140, 0.2), wt(31, 'landed') - 0.05, 0.35)
-put(sfx, whoosh(0.35, 800, 3000) * 0.6, wt(32, 'fluffed'), 0.3)
-put(sfx, chime(523, 1.6), wt(34, 'warmer') + 0.1, 0.22)
-for k_ in range(5): put(sfx, thud(180 + 20 * k_, 0.18), S0(35) - 0.06 + 0.2 + k_ * 0.35 + 0.9, 0.3)              # hats land on the porch
-put(sfx, chime(1046, 1.2), wt(37, 'tips') + 0.15, 0.25); put(sfx, caw(700, 0.18), wt(37, 'back') + 0.3, 0.22)
+def chomp(): y = thud(240, 0.1) * 0.7; y[:int(0.08 * SR)] += tick() * 0.35; return y
+def yip(f=900): return sweep(f, f * 1.6, 0.16) * 0.8
+def click(): y = tick() * 0.6; y2 = np.zeros(int(0.05 * SR) + len(y)); y2[:len(y)] += y; y2[int(0.05 * SR):int(0.05 * SR) + len(y)] += y * 0.7; return y2
+def creak(dur=0.9): return sweep(180, 320, dur) * 0.5 + sweep(260, 190, dur) * 0.3
+def brush(dur=0.5): return whoosh(dur, 1500, 5000) * 0.35
+def applause(dur=2.4):
+    n = int(dur * SR); y = np.zeros(n)
+    for _ in range(int(dur * 60)): i = rng.integers(0, n - int(0.05 * SR)); y[i:i + int(0.04 * SR)] += tick()[:int(0.04 * SR)] * rng.uniform(0.3, 1.0)
+    t = np.arange(n) / SR; return y * np.minimum(1, t / 0.15) * np.minimum(1, (dur - t) / 0.6)
+SH = lambda i, w, nth=0: wt(i, w, nth) - 0.05                                                                    # when the shot on this word starts
+put(sfx, thud(120, 0.25), SH(1, 'signs') + 0.8, 0.45)                                                            # the paw comes down on the law
+put(sfx, yip(), wt(7, 'Noodle') + 0.35, 0.3)
+for w_ in ('shoe', 'sock', 'homework'):
+    for k_ in range(3): put(sfx, chomp(), wt(7, w_) + 0.05 + 0.18 * k_, 0.35)
+for w_, n_ in (('brown', 0), ('floppy', 0), ('spot', 0)): put(sfx, click(), SH(10, w_, n_), 0.3)              # each photo snaps into view
+for w_, n_ in (('left', 0), ('left', 1), ('right', 0), ('right', 1), ('left', 2)): put(sfx, click(), SH(12, w_, n_), 0.3)
+put(sfx, chime(1046, 1.0), wt(15, 'corner') + 0.05, 0.25); put(sfx, chime(1046, 1.0), wt(15, 'same') + 0.05, 0.2)
+put(sfx, bong(147, 2.4), wt(17, 'Pell') + 0.05, 0.35)
+for k_ in range(6): put(sfx, brush(0.45), S0(19) + 0.2 + 1.43 * k_, 0.25)                                         # slow brush strokes
+put(sfx, bong(196, 1.6), wt(21, 'stop') - 0.1, 0.28)
+put(sfx, creak(1.0), SH(21, 'Come') + 0.5, 0.4)                                                                 # the gate swings open
+put(sfx, whoosh(0.9, 150, 600), wt(25, 'sighed') + 0.05, 0.35)
+put(sfx, yip(1100), wt(28, 'paperwork') + 0.1, 0.3)
+put(sfx, applause(2.6), wt(30, 'clapped'), 0.55)
+for k_ in range(9): put(sfx, chomp(), SH(31, 'Noodle') + 0.15 + 0.13 * k_, 0.4)                                  # Noodle eats the speech
+put(sfx, thud(110, 0.25), SH(35, 'muddy') + 1.0, 0.45)                                                            # one muddy paw
+put(sfx, chime(784, 1.6), wt(35, 'walks') + 0.1, 0.25); put(sfx, yip(950), wt(35, 'walks') + 0.6, 0.25)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope
