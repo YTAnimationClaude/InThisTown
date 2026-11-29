@@ -32,17 +32,17 @@ def bed(t0, t1, bpm, chords, pattern, vol, kind='pluck', bass=True):
 def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
-HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; FAIR = [[0, 4, 7], [5, 9, 12], [0, 4, 7], [7, 11, 14]]; SAD = [[-3, 0, 4], [-7, -3, 0], [-5, -2, 2], [-4, 0, 3]]; WARM = [[0, 4, 7], [9, 12, 16], [5, 9, 12], [7, 11, 14]]
-WT_ = wt
-bed(0.3, S0(7) - 0.1, 96, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.45)                                                    # the rule: a light, bouncy tune
-STOP = wt(14, 'stopped')
-bed(S0(7), STOP, 118, FAIR, [0, 1, 2, 3, 2, 1, 0, 2], 0.55)                                                         # the fair: a busy organ-grinder tune
-drone(S0(16) - 0.4, S0(17), (-27, -20, -15), 0.4)                                                                    # Grandma
-bed(S0(17), S0(21) - 0.2, 72, SAD, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False); drone(S0(17), S0(21) - 0.2, (-24, -17), 0.3)   # the hill
-drone(S0(21), S0(24) - 0.1, (-27, -22, -15), 0.5); bed(S0(21) + 0.3, S0(24) - 0.4, 56, SAD, [2, None, None, 1, None, None, 0, None], 0.3, bass=False)   # night
-bed(S0(24), S0(26) - 0.1, 104, SAD, [0, 1, 2, 1], 0.4, bass=False)                                                   # the scream
-drone(S0(26), S0(31) - 0.1, (-24, -17, -12, -5), 0.45); bed(S0(26) + 0.5, S0(31) - 0.3, 62, WARM, [2, None, None, 1, None, 0, None, None], 0.28, bass=False)   # the grey balloon, the tag
-bed(S0(31), DUR - 0.3, 78, WARM, [0, None, 2, None, 4, None, 2, None], 0.4); drone(S0(34), DUR - 0.2, (-24, -12, -5), 0.35)       # the yellow one goes up
+EL = lambda i: LN[i]['end']
+HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SPOOKY = [[-3, 0, 4], [-7, -3, 0], [-4, -1, 3], [-5, -1, 2]]; SAD = [[-3, 0, 4], [-7, -3, 0], [-5, -2, 2], [-4, 0, 3]]; WARM = [[0, 4, 7], [9, 12, 16], [5, 9, 12], [7, 11, 14]]
+bed(0.3, S0(10) - 0.1, 84, SPOOKY, [0, None, 2, 1, None, 2, 0, None], 0.4, kind='pluck')                                  # the rule: a sneaky night-time tune
+drone(S0(10), S0(11), (-27, -20, -15), 0.45)                                                                              # nobody has ever tried
+bed(S0(11), S0(23) - 0.2, 66, SPOOKY, [0, None, None, 2, None, None, 1, None], 0.35, bass=False); drone(S0(12), S0(23) - 0.2, (-29, -22), 0.35)   # the long night
+bed(S0(23), S0(27) - 0.2, 108, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.42)                                                      # school, the bench
+drone(S0(27), S0(31), (-27, -20, -15, -8), 0.4)                                                                           # Mochi waits
+bed(S0(31), S0(34) - 0.1, 132, HAPPY, [0, 1, 2, 3, 2, 1, 0, 2], 0.4, bass=False)                                          # the fluster
+bed(S0(34), S0(36) - 0.2, 60, SAD, [0, None, 2, None, 1, None, None, None], 0.3, bass=False); drone(S0(34), S0(36) - 0.2, (-24, -17), 0.3)   # three quiet nights
+drone(S0(36), EL(38) + 0.2, (-27, -22, -15), 0.35)                                                                        # the tap, the throat
+bed(EL(38) + 0.3, DUR - 0.2, 88, WARM, [0, None, 2, None, 4, None, 2, None], 0.4)                                         # Steve
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -58,27 +58,36 @@ def thunder(dur=2.6): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard
 def rain(dur): n = int(dur * SR); x = rng.standard_normal(n); y = x - np.convolve(x, np.ones(5) / 5, 'same'); t = np.arange(n) / SR; return y * np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 1.0) * 0.5
 W = whoosh()
 def chime(f=1320, dur=0.9): n = int(dur * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 1.5 * t) + 0.3 * np.sin(2 * np.pi * f * 2 * t)) * np.exp(-t / 0.28)
-EL = lambda i: LN[i]['end']
 def buzz(dur=0.1, f=110): n = int(dur * SR); t = np.arange(n) / SR; return (np.sign(np.sin(2 * np.pi * f * t)) * 0.5 + 0.5 * rng.standard_normal(n)) * np.sin(np.pi * t / dur)
 def knockw(f=260): n = int(0.14 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 2.4 * t) + 0.2 * rng.standard_normal(n) * np.exp(-t / 0.006)) * np.exp(-t / 0.035)
 def sweep(f0, f1, dur): n = int(dur * SR); t = np.arange(n) / SR; f = f0 * (f1 / f0) ** (t / dur); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.sin(np.pi * t / dur) ** 0.7
 def steps(t0, t1, every=0.71, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
 
-put(sfx, chime(1568, 0.8), wt(0, 'balloon') + 0.05, 0.3)
-put(sfx, pop(1200), wt(1, 'mailman'), 0.25)
-for w_ in ('school', 'bakery'): put(sfx, pop(1000), wt(2, w_), 0.3)
-put(sfx, chime(880, 1.0), wt(2, 'night'), 0.25)
-for w_, f_ in (('blue', 900), ("zara's", 1100), ('Dash', 1300)): put(sfx, pop(f_), wt(3, w_), 0.3)
-put(sfx, W, S0(9) + 0.3, 0.35); put(sfx, chime(2093, 0.9), S0(9) + 0.86, 0.6); put(sfx, chime(2637, 0.9), S0(9) + 0.95, 0.4)   # the ring flies and lands
-put(sfx, sweep(260, 1400, 1.6), wt(10, 'Both') + 0.35, 0.45)                                                       # the string slips
-put(sfx, whoosh(0.5, 300, 2000), wt(12, 'jumped') + 0.1, 0.4); put(sfx, thud(90, 0.3), wt(12, 'jumped') + 0.85, 0.5)
-put(sfx, sweep(520, 70, 0.55), STOP - 0.05, 0.5)                                                                    # the music winds down
-for k_ in (0.35, 0.85): put(sfx, tick(), wt(23, 'twice') + k_, 0.5)
-put(sfx, chime(1047, 1.2), wt(26, 'Grey'), 0.3)
-put(sfx, chime(1319, 1.4), S0(28), 0.25)
-put(sfx, sweep(300, 1200, 1.8), wt(33, 'purpose'), 0.35)
-put(sfx, chime(1568, 1.6), wt(35, 'moved'), 0.45); put(sfx, chime(2093, 1.6), wt(35, 'moved') + 0.15, 0.3); put(sfx, chime(2637, 1.8), wt(35, 'moved') + 0.3, 0.2)
+def hoot(t, vol=0.25): put(sfx, sweep(330, 280, 0.35), t, vol); put(sfx, sweep(320, 270, 0.5), t + 0.42, vol)
+def flaps(t0, n=4, every=0.13, vol=0.4):
+    for k_ in range(n): put(sfx, flap(), t0 + k_ * every, vol)
+put(sfx, chime(1175, 1.0), wt(0, 'owl'), 0.25); hoot(wt(0, 'who') + 0.5, 0.2)
+flaps(wt(1, 'comes'), 6, 0.16, 0.3); flaps(wt(1, 'lands'), 4, 0.12, 0.35); put(sfx, thud(140, 0.15), wt(1, 'lands') + 0.95, 0.25)
+flaps(wt(3, 'next') - 0.2, 5, 0.13, 0.35)
+flaps(S0(103), 5, 0.2, 0.25)
+put(sfx, chime(880, 1.2), wt(10, 'Nobody', 1), 0.2)
+flaps(S0(11) + 0.1, 5, 0.14, 0.3); put(sfx, thud(140, 0.15), S0(11) + 1.25, 0.25)
+put(sfx, whoosh(0.5, 300, 1500), wt(11, 'pulled') + 0.3, 0.3)
+put(sfx, tick(), wt(17, 'midnight') + 0.45, 0.5); put(sfx, chime(1047, 0.6), wt(17, 'midnight') + 0.5, 0.2)
+put(sfx, knockw(200), wt(17, 'whole') + 0.1, 0.35); put(sfx, knockw(200), wt(17, 'whole') + 0.3, 0.35)        # Mom bangs on the wall
+steps(wt(19, 'Grandma'), wt(19, 'back') - 0.4, 0.45, 0.18, 110); steps(wt(19, 'back') - 0.05, wt(19, 'back') + 1.0, 0.4, 0.18, 110)
+put(sfx, tick(), wt(20, 'three') + 0.1, 0.5)
+put(sfx, whoosh(0.45, 400, 2200), wt(20, 'gave') + 0.1, 0.3)
+put(sfx, sweep(900, 600, 0.6), wt(22, 'slowly'), 0.12)
+flaps(wt(22, 'flew'), 6, 0.12, 0.4)
+put(sfx, chime(1568, 0.5), S0(23), 0.15)
+put(sfx, sweep(700, 1400, 0.25), wt(31, 'froze'), 0.2); put(sfx, pop(1400), wt(31, 'eyes') + 0.15, 0.35); put(sfx, sweep(200, 600, 0.4), wt(31, 'feathers') + 0.15, 0.4)
+put(sfx, pop(900), wt(33, 'opened') + 0.2, 0.25); put(sfx, pop(700), wt(33, 'closed') + 0.1, 0.25)
+flaps(wt(33, 'flapped'), 9, 0.07, 0.5); put(sfx, sweep(1200, 400, 1.2), wt(33, 'feather'), 0.12)
+for k_ in (0.0, 0.3): put(sfx, knockw(900), wt(36, 'tap') + k_, 0.5)
+for k_ in (0.0, 0.25, 0.5): put(sfx, thud(260, 0.08), wt(37, 'shuffled') + 0.15 + k_, 0.2)
+put(sfx, chime(1319, 1.6), EL(38) + 0.35, 0.35); put(sfx, chime(1760, 1.6), EL(38) + 0.5, 0.25)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope
