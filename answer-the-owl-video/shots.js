@@ -72,7 +72,7 @@ S(2, (t, d) => { WSN(); owlW(WS.first, { stern: 0.5, lid: 0 }); winIn(WS.first, 
 // 3 And whoever is inside has to say their name. Out loud. Then it moves on to the next house.
 const talks = (c, t, base = 'smile', mouth = 'talk') => face(c, (t % 0.42) < 0.21 ? mouth : base);
 S(3, (t, d) => { WSN(); owlW(WS.first); answer(t2, WS.first, 'smile'); talks(t2, t); winOut(WS.first, t, d); });
-S(3, (t, d, wt) => { WSN(); owlWLeave(WS.first, t, wt('next') - 0.25); answer(t2, WS.first, 'happy'); const k = ramp(t, wt('next'), 0.3); t2.aR.sh.rotation.set(-2.5 * k, 0, 0.25 * k); t2.aR.el.rotation.x = -0.3 * k + 0.25 * sin(t * 9) * k;
+S(3, (t, d, wt) => { WSN(); owlWLeave(WS.first, t, wt('next') - 0.25); answer(t2, WS.first, 'happy'); const k = ramp(t, wt('next'), 0.3); t2.aR.sh.rotation.set(-0.3 * k, 0, 2.5 * k); t2.aR.el.rotation.z = (0.2 + 0.25 * sin(t * 9)) * k;
   push([WS.first - 1.0, 5.6, 11.5, WS.first + 0.8, 5.6, -1, 46], [WS.first - 0.8, 5.7, 10.8, WS.first + 1.6, 5.8, -1, 46], t, d); }, 'Then');
 // 103 It has done this every night for a hundred years. Grandma says it just likes to know who's who.
 S(103, (t, d) => { md('night'); owlStreet(t, 4, -4.5, 15); push([-14, 2.6, 22, -6, 14, -14, 48], [-14.5, 2.7, 21, -8, 14.5, -14, 48], t, d); });

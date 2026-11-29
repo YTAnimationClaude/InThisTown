@@ -19,7 +19,7 @@ L = [  # id, speaker, text, gap after (s), optional {say: text actually spoken, 
  (11, 'milo', "Until Thursday. It was the owl's fourth visit that week, and I was so tired. So I pulled the blanket over my head, and I pretended to be asleep.", 0.35),
  (12, 'stick', 'Who?', 0.40, {'fx': 'aecho=0.8:0.45:80:0.3'}),
  (13, 'milo', "I didn't move.", 0.30),
- (14, 'stick', 'Who?', 0.40, {'say': 'WHO?!', 'fx': 'aecho=0.8:0.45:80:0.3'}),
+ (14, 'stick', 'Who?', 0.40, {'say': 'WHO?!', 'fx': 'atrim=start=0.64,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,aecho=0.8:0.45:80:0.3'}),   # trims a stray sound the take put before the word
  (15, 'milo', "It didn't move either. It just sat on our windowsill, and every time, it got louder.", 0.25),
  (16, 'stick', 'WHO?', 0.35, {'say': 'WHOOOO?!', 'fx': 'aecho=0.8:0.5:90:0.35'}),
  (17, 'milo', 'By midnight, the whole house was awake.', 0.20),
@@ -43,7 +43,7 @@ L = [  # id, speaker, text, gap after (s), optional {say: text actually spoken, 
  (35, 'milo', 'Grandma left her window open. Mister Pell left his porch light on. Mochi kept the feather under her pillow.', 0.35),
  (36, 'milo', 'On the fourth night, there was a tap on our window.', 0.35),
  (37, 'milo', 'The owl was back. It shuffled its feet. It cleared its throat.', 0.40),
- (38, 'stick', 'Steve.', 1.40, {'fx': 'aecho=0.8:0.45:80:0.3'}),
+ (38, 'stick', 'Steve.', 1.40, {'fx': 'atrim=start=0.32,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,aecho=0.8:0.45:80:0.3'}),   # trims a stray sound the take put before the word
 ]
 def keep(i, spk, text, f):
     """Right after a line is generated: record what it says (audio/voiced.json, as tools/episode.py voice-record does) and,
