@@ -35,17 +35,17 @@ S0 = lambda i: LN[i]['start']
 EL = lambda i: LN[i]['end']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; HERO = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]]
 WARM = [[0, 4, 7], [-3, 0, 4], [5, 9, 12], [7, 11, 14]]; SOFT = [[0, 4, 7], [5, 9, 12], [-3, 0, 4], [7, 11, 14]]
-bed(0.3, S0(7) - 0.1, 84, WARM, [0, None, 2, None, 1, None, 2, None], 0.42)                                  # a family dinner
-drone(S0(7), S0(8) - 0.05, (-27, -20, -15), 0.55)                                                            # "It's waiting."
-bed(S0(8), S0(13) - 0.1, 100, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.42)                                          # the ghost theory
-bed(S0(13), S0(15) - 0.1, 76, SNEAK, [0, None, 2, None, 1, None, None, None], 0.36, bass=False)               # the stakeout
-drone(S0(15), S0(18) - 0.1, (-29, -22, -17), 0.6)                                                             # something in the hall
-drone(S0(18), S0(23) - 0.1, (-24, -17, -12), 0.42); bed(S0(18) + 0.3, S0(23) - 0.3, 60, SOFT, [2, None, None, 1, None, 0, None, None], 0.28, bass=False)   # Grandma explains
-drone(S0(23), S0(26) - 0.1, (-27, -20, -15, -8), 0.45); bed(S0(23) + 0.3, S0(26) - 0.3, 58, TENSE, [0, None, None, 2, None, None, 1, None], 0.24, bass=False)   # Mister Pell, alone
-drone(S0(26), S0(32) - 0.1, (-29, -24, -17), 0.6)                                                             # the storm, the knock
-bed(S0(32), S0(35) - 0.2, 80, WARM, [0, None, 2, None, 4, None, 2, None], 0.34, bass=False)                    # he sits down
-drone(S0(35), EL(37) + 0.05, (-24, -17), 0.35)                                                                # the long pause
-bed(EL(37) + 0.15, DUR - 0.2, 72, [[0, 4, 7, 12]], [0, 1, 2, 3, None, None, None, None], 0.4, bass=False)     # "Please."
+bed(0.3, S0(6) - 0.1, 84, WARM, [0, None, 2, None, 1, None, 2, None], 0.42)                                  # the town that never says goodbye
+bed(S0(6), S0(9) - 0.1, 70, SOFT, [0, None, None, 2, None, None, 1, None], 0.3, bass=False)                    # forty math problems
+bed(S0(11), S0(15) - 0.1, 100, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.4)                                            # it really works
+bed(S0(15), EL(18) + 0.2, 96, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.36)                                            # the leaf blower
+bed(S0(118), S0(20) - 0.1, 112, HERO, [0, 1, 2, 3, 2, 1, 2, 3], 0.42)                                           # goodbye to everything
+bed(S0(20), EL(21) + 0.1, 92, SNEAK, [0, None, 2, None, 1, None, 3, None], 0.36)                                # and then I got greedy
+drone(EL(21) + 0.3, S0(26) - 0.05, (-29, -22, -17), 0.55)                                                       # the castle is gone; Mochi takes a breath
+drone(S0(26), S0(27) - 0.05, (-27, -20, -15, -8), 0.6)                                                          # what comes next
+bed(S0(27) + 0.1, EL(31) + 0.3, 66, SOFT, [2, None, None, 1, None, 0, None, None], 0.34, bass=False)            # see you later
+bed(S0(32), EL(34) + 0.1, 96, SNEAK, [0, None, 2, None, 1, None, 3, None], 0.34)                                 # Dash and the pie
+drone(EL(34) + 0.2, DUR - 0.2, (-24, -17, -12), 0.4)                                                             # why don't I want this?
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -72,22 +72,33 @@ def crunch(dur=0.5):
     n = int(dur * SR); y = np.zeros(n); x = rng.standard_normal(n)
     for k_ in range(9): i = int(rng.random() * (n - 2000)); y[i:i + 1600] += x[i:i + 1600] * np.exp(-np.arange(1600) / 300)
     return y * 0.6
-for i_, w_ in ((0, 'dinner'), (0, 'chair'), (1, 'night'), (3, 'family'), (27, 'halfway'), (34, 'ate'), (34, 'potatoes'), (34, 'peas')):
-    put(sfx, clink(2400 + 300 * (len(w_) % 3)), wt(i_, w_) + 0.1, 0.25)
-put(sfx, thud(190, 0.16), wt(1, 'Mashed') - 0.25, 0.35)                                       # the plate goes down
-put(sfx, crunch(0.6), wt(14, 'crackers') - 0.1, 0.5); put(sfx, crunch(0.5), wt(14, 'crackers') + 0.6, 0.4)
-put(sfx, creak(0.7, 260), wt(15, 'creaked') - 0.15, 0.5)
-steps(wt(15, 'Something') + 0.2, LN[17]['start'] + 2.0, 0.62, 0.18, 85)                       # Grandma's slippers
-rs = S0(26); put(sfx, rain(DUR - rs) * 0.5, rs, 0.55)                                           # rain from the storm to the end
-for tt in (S0(26) + 0.5, wt(26, 'every') + 0.15, wt(28, 'Grandma') - 0.3): put(sfx, thunder(2.6), tt, 0.8)
-put(sfx, sweep(420, 60, 0.6), wt(26, 'out') + 0.05, 0.5)                                       # the lights go out
-tk = wt(27, 'knocked') + 0.05
-for k_ in (0.0, 0.32, 0.64): put(sfx, knockw(170) + thud(75, 0.14), tk + k_, 1.0)              # somebody knocks (the door shakes on screen)
-put(sfx, creak(1.0, 300), S0(29) + 0.14, 0.55)                                                 # Mom opens the door
-put(sfx, creak(0.6, 230), wt(32, 'sat') + 0.6, 0.45)                                            # the chair takes his weight
-for k_ in range(3): put(sfx, pop(380 + 40 * k_), wt(34, 'drank') + 0.75 + 0.33 * k_, 0.3)      # gulp, gulp, gulp
-ts = EL(37) + 0.1 + 0.15; put(sfx, whoosh(0.6, 300, 1500), ts, 0.35); put(sfx, clink(3000), ts + 0.62, 0.35)   # the salt slides over
-put(sfx, chime(1047, 1.4), ts + 0.75, 0.3)
+# when each thing went pop (the same words as PT in story.js)
+PT = {'hw': wt(11, 'Pop') + 0.02, 'broc': wt(14, 'broccoli') + 0.4, 'blow': wt(17, 'blower') + 0.35, 'prints': wt(120, 'footprints') + 0.45, 'fly': wt(121, 'fly') + 0.25,
+      'clock': wt(122, 'clock') + 0.25, 'mess': EL(21) + 0.06, 'app': EL(34) + 0.08}
+def poof(size=1.0):
+    """the pop: a bright cork pop, a puff of air and a little sparkle"""
+    y = pop(820 / size ** 0.3) * 1.4
+    pf = whoosh(0.28 * size, 900, 5000) * 0.6; ch = chime(1760, 0.6) * 0.18 + chime(2349, 0.5) * 0.12
+    n = max(len(y), len(pf), len(ch)); out = np.zeros(n); out[:len(y)] += y; out[:len(pf)] += pf; out[:len(ch)] += ch; return out
+for k_, sz, v in (('hw', 1.0, 0.9), ('broc', 0.9, 0.8), ('blow', 1.2, 1.0), ('prints', 1.0, 0.8), ('fly', 0.6, 0.6), ('clock', 1.0, 0.8), ('mess', 1.6, 1.0), ('app', 0.6, 0.55)):
+    put(sfx, poof(sz), PT[k_] - 0.01, v)
+put(sfx, thud(60, 0.4), PT['mess'], 0.5)                                                              # the big one: the whole castle
+# Mister Pell's leaf blower: a loud motor from "started" until it pops
+def motor(dur, f=118):
+    n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); hiss = x - np.convolve(x, np.ones(6) / 6, 'same')
+    tone = np.sign(np.sin(2 * np.pi * f * t + 0.6 * np.sin(2 * np.pi * 7 * t))) * 0.35 + np.sin(2 * np.pi * 2 * f * t) * 0.25
+    return (tone + hiss * 0.5) * np.minimum(1, t / 0.4)
+bs = wt(15, 'started') + 0.1; put(sfx, motor(PT['blow'] - bs), bs, 0.55)
+# the fly buzzes until it pops; the clock ticks until it pops
+fs = S0(121) - 0.1; put(sfx, buzz(PT['fly'] - fs, 190) * 0.6, fs, 0.35)
+for tt in np.arange(S0(122) - 0.2, PT['clock'] - 0.05, 0.5): put(sfx, tick(), tt, 0.5)
+# running to the window; Milo runs to Mochi
+steps(S0(16) + 0.05, EL(16) + 0.1, 0.2, 0.22, 110)
+steps(wt(26, 'only') + 0.1, S0(27), 0.2, 0.22, 110)
+put(sfx, whoosh(1.1, 300, 1400) * 0.8, wt(24, 'breath') + 0.1, 0.45)                                 # Mochi's really big breath
+put(sfx, thud(90, 0.25), S0(27) + 0.05, 0.35)                                                         # the hug
+put(sfx, whoosh(0.5, 400, 2000), wt(23, 'castle') - 0.2, 0.25)                                        # Mochi comes in
+for i_, w_ in ((33, 'cherry'), (33, 'table')): put(sfx, clink(2500), wt(i_, w_) + 0.05, 0.25)          # the pie goes down
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope
