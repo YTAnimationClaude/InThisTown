@@ -31,9 +31,12 @@ rep("    if (kind === 'cat') {", r"""    const mouthO = (y = 172, rx = 15, ry = 
     if (kind === 'sleep') { for (const x of [84, 172]) { g.beginPath(); g.arc(x, 104, 16, 0.1 * PI, 0.9 * PI); g.stroke(); } g.beginPath(); g.arc(128, 168, 12, 0, 7); g.stroke(); }
     if (kind === 'grannysleep') { for (const x of [84, 172]) { g.beginPath(); g.arc(x, 104, 13, 0.1 * PI, 0.9 * PI); g.stroke(); } specs(); blush(); g.beginPath(); g.arc(128, 170, 10, 0, 7); g.stroke(); }
     if (kind === 'talk') { eye(84, 110); eye(172, 110); mouthO(174, 17, 15); }
+    if (kind === 'stachetalk') { eye(84, 108, 13, 20); eye(172, 108, 13, 20); mouthO(186, 17, 16); stache(); }
+    if (kind === 'stachewhistle') { eye(84, 108, 13, 20); eye(172, 108, 13, 20); mouthO(184, 8, 9); stache(); }
+    if (kind === 'grannywink') { eye(84, 110, 10, 14); g.beginPath(); g.arc(172, 104, 13, 0.1 * PI, 0.9 * PI); g.stroke(); specs(); blush(); g.beginPath(); g.arc(128, 156, 34, 0.2 * PI, 0.8 * PI); g.stroke(); }
     if (kind === 'cat') {""")
-rep("faces: ['smile', 'blink', 'happy']", "faces: ['smile', 'blink', 'happy', 'shock', 'sad', 'flat', 'talk']")
-rep("faces: ['happy', 'smile', 'blink']", "faces: ['happy', 'smile', 'blink', 'shock', 'sad', 'flat', 'talk']")
+rep("faces: ['smile', 'blink', 'happy']", "faces: ['smile', 'blink', 'happy', 'shock', 'sad', 'flat', 'talk', 'sleep']")
+rep("faces: ['happy', 'smile', 'blink']", "faces: ['happy', 'smile', 'blink', 'shock', 'sad', 'flat', 'talk', 'sleep']")
 rep("faces: ['cool']", "faces: ['cool', 'coolshock']")
 rep("faces: ['cat', 'blink']", "faces: ['cat', 'blink', 'shock', 'happy', 'sleep']")
 rep("l.ft.rotation.set(-(l.sh.rotation.x + l.el.rotation.x), 0, -(l.sh.rotation.z + l.el.rotation.z));", "l.ft.rotation.set(Math.max(-0.6, Math.min(0.6, -(l.sh.rotation.x + l.el.rotation.x))), 0, -(l.sh.rotation.z + l.el.rotation.z));")
@@ -41,7 +44,12 @@ old = open('../town-video/world.js').read().split('\n')
 tail = '\n'.join(old[115:])
 assert tail.startswith('// ---------- extra actors'), tail[:60]
 assert tail.count("faces: ['granny', 'grannyshock']") == 1
-tail = tail.replace("faces: ['granny', 'grannyshock']", "faces: ['granny', 'grannyshock', 'grannysleep']")
+tail = tail.replace("faces: ['granny', 'grannyshock']", "faces: ['granny', 'grannyshock', 'grannysleep', 'grannywink']")
+for a, b in [("faces: ['stache', 'stachesad']", "faces: ['stache', 'stachesad', 'stachetalk', 'stachewhistle']"),
+             ("mail: (k) => (k === 'shock' || k === 'sad') ? 'stachesad' : 'stache'", "mail: (k) => ({ shock: 'stachesad', sad: 'stachesad', talk: 'stachetalk', whistle: 'stachewhistle' }[k] || 'stache')"),
+             ("g.fillStyle = '#8a5a2b'; g.fillRect(40, 0, 26, 256); stitch(g, '#d9b98a', (g) => { g.moveTo(45, 0); g.lineTo(45, 256); g.moveTo(61, 0); g.lineTo(61, 256); });", ""),
+             ("gran: (k) => (k === 'shock' || k === 'sad') ? 'grannyshock' : 'granny'", "gran: (k) => ({ shock: 'grannyshock', sad: 'grannyshock', wink: 'grannywink', sleep: 'grannysleep' }[k] || 'granny')")]:
+    assert tail.count(a) == 1, a; tail = tail.replace(a, b)
 townie_faces = "faces: ['smile', 'blink', 'happy', 'shock', 'sad', 'flat'], skin: SKIN[0]"
 assert tail.count(townie_faces) == 1
 tail = tail.replace(townie_faces, "faces: ['smile', 'blink', 'happy', 'shock', 'sad', 'flat', 'talk'], skin: SKIN[0]")
@@ -49,7 +57,7 @@ i0 = tail.index("for (const l of [mail.lR, mail.lL]) { l.ft.add(at(rbox(1.0, 0.9
 tail = tail[:i0] + tail[i1 + 1:]
 bag = "body.add(at(rbox(1.5, 1.6, 0.7, { fab: 'knit', c: '#8a5a2b' }, 0.15), 0, 0.9, -0.88));"
 assert tail.count(bag) == 1
-tail = tail.replace(bag, "body.add(at(rbox(1.5, 1.5, 0.6, { fab: 'fleece', c: '#8a5a2b' }, 0.16), 0, 0.95, -0.83), at(rbox(1.56, 0.62, 0.66, { fab: 'fleece', c: '#a8703a' }, 0.14), 0, 1.42, -0.83), at(rbox(0.26, 0.3, 0.08, '#ffd43b', 0.03), 0, 1.12, -1.17), at(rbox(0.9, 0.5, 0.05, '#ffffff', 0.02), 0.1, 1.82, -0.8, 0, 0, 0.12), at(rbox(0.7, 0.4, 0.05, '#fff3c4', 0.02), -0.25, 1.8, -0.9, 0, 0, -0.1));")
+tail = tail.replace(bag, "const LEA = { fab: 'fleece', c: '#8a5a2b' }, LEA2 = { fab: 'fleece', c: '#6e4520' }; body.add(at(rbox(0.95, 0.95, 0.46, LEA, 0.14), 0.47, 0.58, 0.76), at(rbox(0.9, 0.5, 0.05, '#fffdf2', 0.02), 0.5, 1.06, 0.72, 0, 0, 0.1), at(rbox(0.8, 0.45, 0.05, '#fff3c4', 0.02), 0.42, 1.04, 0.8, 0, 0, -0.08), at(rbox(0.99, 0.42, 0.5, LEA2, 0.12), 0.47, 0.9, 0.79, -0.18), at(rbox(0.24, 0.2, 0.06, '#ffd43b', 0.03), 0.47, 0.74, 1.04), at(rbox(0.2, 2.15, 0.06, LEA2, 0.03), -0.05, 1.42, 0.54, 0, 0, 0.98));")
 world = '\n'.join(old[:17]) + "\nawait document.fonts.load('900 40px Cap');\n" + tail + '\n' + open('newworld.js').read() + '\n' + open('actors.js').read() + '\n' + open('oprops.js').read() + '\n' + open('collide.js').read()
 open('scene.js', 'w').write(base + '\n' + world + '\n' + open('shots.js').read())
 import os

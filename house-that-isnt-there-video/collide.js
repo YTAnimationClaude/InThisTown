@@ -1,14 +1,14 @@
-// ---------- full collision check: characters, the Stickler, and every solid object in the world ----------
+// ---------- full collision check: characters and every solid object in the world (held props marked noHit are left out) ----------
 const visDeep = (o) => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
 let STATICS = null;
-function buildStatics() { scene.updateMatrixWorld(true); const skip = new Set(); [...ALL.map(c => c.root), ST.root, rain, tufts].forEach(r => r.traverse(o => skip.add(o)));
-  const dyn = new Set(); [inDoor, mochiDoor, tablePaper, miloSign, miloNewSign, padlock, coins, board, ...newSigns.map(n => n.g), ...newSigns.map(n => n.old), ...donuts, ...DYNP].forEach(r => r.traverse(o => dyn.add(o)));
+function buildStatics() { scene.updateMatrixWorld(true); const skip = new Set(); [...ALL.map(c => c.root), rain, tufts].forEach(r => r.traverse(o => skip.add(o))); scene.traverse(o => { if (o.userData.noCollide) skip.add(o); });
+  const dyn = new Set(); [inDoor, ...DYNP].forEach(r => r.traverse(o => dyn.add(o)));
   STATICS = []; scene.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || skip.has(m)) return; const gt = m.geometry.type; if (gt === 'PlaneGeometry' || gt === 'ShapeGeometry' || (gt === 'SphereGeometry' && m.scale.y < 0.5)) return;
     const lb = localBox(m), wb = worldOBB(m, lb); STATICS.push({ m, lb, dyn: dyn.has(m), w: wb, tag: `${gt.replace('Geometry', '')}@${wb.c.x.toFixed(1)},${wb.c.y.toFixed(1)},${wb.c.z.toFixed(1)}` }); }); }
 function fullCollisions() {
   if (!STATICS) buildStatics(); scene.updateMatrixWorld(true);
   const out = [], add = (a, b, d) => { if (d > 0.005) { const k = a + ' x ' + b; const e = out.find(o => o.pair === k); if (e) e.depth = Math.max(e.depth, d); else out.push({ pair: k, depth: d }); } };
-  const actors = [...new Set(cast)]; if (ST.root.visible) actors.push(ST);
+  const actors = [...new Set(cast)];
   for (const c of actors) for (const l of c.links) { for (const p of l.parts) { p.on = visDeep(p.mesh); if (p.on) p.w = worldOBB(p.mesh, p.lb); } if (l.distal) l.dw = worldOBB(l.node, l.distal); }
   for (const s of STATICS) if (s.dyn) { s.on = visDeep(s.m); if (s.on) s.w = worldOBB(s.m, s.lb); } else s.on = true;
   actors.forEach((c, ci) => { const n = c.o.name;
