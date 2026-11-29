@@ -33,14 +33,17 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; HERO = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]]
-bed(0.3, S0(13) - 0.1, 100, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.45)                                              # a school year of carrying eggs
-bed(S0(13), S0(15) - 0.1, 84, SNEAK, [0, None, 2, None, 1, None, 3, None], 0.36)                                # by spring the eggs feel different
-drone(S0(15), S0(18) - 0.1, (-24, -17, -12), 0.4); bed(S0(15) + 0.2, S0(18) - 0.3, 96, HERO, [0, None, 2, None, 1, None, 2, None], 0.3)   # the assembly
-drone(S0(18), S0(21) - 0.1, (-27, -20, -15), 0.5)                                                               # tap. tap-tap. a crack
-bed(S0(21), S0(26) - 0.1, 112, HERO, [0, 2, 1, 3, 0, 2, 4, 2], 0.45)                                            # everything hatches
-drone(S0(26), S0(28) - 0.1, (-27, -20, -16), 0.5); bed(S0(26) + 0.3, S0(28) - 0.2, 60, TENSE, [0, None, None, 2, None, 1, None, None], 0.28, bass=False)   # only Dash's egg
-bed(S0(28) + 1.2, S0(35) - 0.1, 104, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.42)                                     # a duck, all summer
-drone(S0(35), DUR - 0.3, (-24, -17, -12), 0.35); bed(S0(35) + 0.3, DUR - 0.8, 80, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.3, bass=False)   # roll call
+bed(0.3, S0(2) - 0.1, 100, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.42)                                              # every kid walks to school backwards
+drone(S0(2), S0(4) - 0.1, (-24, -17, -12), 0.32); bed(S0(2) + 0.2, S0(4) - 0.2, 72, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.26, bass=False)   # Mom teaches him (a memory)
+bed(S0(4), S0(11) - 0.1, 104, HAPPY, [0, 2, 1, 3, 0, 2, 4, 2], 0.42)                                            # lamp posts, Zara's steps, the mailman
+bed(S0(11), S0(13) - 0.1, 84, SNEAK, [0, None, 2, None, 1, None, 3, None], 0.34)                                # sick of it; the plan
+drone(S0(13), S0(16) - 0.1, (-27, -20, -15), 0.4); bed(S0(13) + 0.2, S0(16) - 0.2, 60, TENSE, [0, None, None, 2, None, 1, None, None], 0.26, bass=False)   # Mochi will not move
+bed(S0(16), S0(19) - 0.3, 80, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.3, bass=False)                     # he takes her hand
+drone(S0(20) - 0.1, S0(23) - 0.1, (-24, -17, -12, -5), 0.42); bed(S0(20), S0(27) - 0.1, 76, HERO, [0, 2, 4, 2, 1, 2, 4, 2], 0.36)   # every doorstep, every grown-up
+bed(S0(27), S0(30) - 0.1, 96, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.36)                                            # at the gate
+drone(S0(30), S0(32) - 0.1, (-24, -17, -12), 0.36); bed(S0(30) + 0.2, S0(32) - 0.2, 70, HERO, [0, None, 2, None, 4, None, 2, None], 0.3, bass=False)   # Mister Pell on the last doorstep
+bed(S0(32), S0(33) - 0.1, 132, HAPPY, [0, 1, 2, 3, 4, 3, 2, 1], 0.36)                                           # late!
+drone(S0(33), DUR - 0.3, (-24, -17, -12), 0.3); bed(S0(33) + 0.2, DUR - 0.6, 80, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.26, bass=False)
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -75,31 +78,31 @@ def quack(dur=0.3, f0=430):
     y = sum(np.sin(k * ph) / k * np.exp(-((k * f0 - 1150) / 600) ** 2) * 3 for k in range(1, 12))
     return y * np.minimum(1, t / 0.012) * np.exp(-t / (dur * 0.45)) * (1 + 0.4 * np.sin(2 * np.pi * 30 * t))
 def cluck(): n = int(0.11 * SR); t = np.arange(n) / SR; f = 520 * (1 - 0.3 * t / 0.11); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sign(np.sin(ph)) * 0.3 + np.sin(2 * ph) * 0.5) * np.exp(-t / 0.04)
-put(sfx, chime(988, 0.8), wt(0, 'school') + 0.1, 0.3)                                            # the school bell
-for k_ in range(3): put(sfx, tapq(2400), wt(1, 'gave') + 0.25 + k_ * 0.09, 0.25)                  # eggs knock in the tray
-put(sfx, tapq(1800), wt(1, 'White') - 0.05, 0.3)                                                 # the egg set down in its cup
-put(sfx, thud(70, 0.3), wt(10, 'sat'), 0.25); put(sfx, pop(700), wt(10, 'Twice') + 0.45, 0.35)    # Dash, sitting
-put(sfx, tapq(1300), wt(13, 'moved') + 0.07, 0.6)                                                # something moved inside
-for k_ in range(4): put(sfx, tapq(1200), S0(14) + 0.2 + k_ * 0.45, 0.35)                          # push-ups
-steps(wt(15, 'Mister') - 0.05, wt(15, 'Mister') + 2.0, 0.4, 0.22)                                 # up the steps
-put(sfx, whoosh(0.5, 400, 3000), S0(17) + 0.05, 0.3)                                              # every egg goes up
-put(sfx, tapq(1500), wt(18, 'tap') + 0.04, 0.8)                                                   # tap
-for w_, o_ in (('Tap', 0.0), ('Tap-tap', 0.0), ('Tap-tap', 0.18)): put(sfx, tapq(1450), wt(19, w_) + o_, 0.7)
-r_ = np.random.default_rng(9)
-for k_ in range(26): put(sfx, tapq(1100 + r_.random() * 900), wt(19, 'All') + r_.random() * (LN[19]['end'] - wt(19, 'All')), 0.25 + 0.3 * r_.random())   # like the first drops of rain
-put(sfx, crack(0.5), wt(20, 'crack') - 0.05, 0.55); put(sfx, pop(1500), wt(20, 'beak'), 0.45)       # the crack, the beak
-for k_ in range(9): put(sfx, crack(0.25), S0(21) + 0.15 + k_ * 0.12, 0.35); put(sfx, pop(900 + k_ * 90), S0(21) + 0.3 + k_ * 0.12, 0.25)   # everyone hatches
-peeps(S0(21) + 0.4, S0(25) - 0.2, 6, 0.3); peeps(wt(24, 'peeping'), wt(24, 'chick', 2), 14, 0.35, 7)   # a yard full of chicks
-for k_ in range(5): put(sfx, cluck(), S0(25) + 0.3 + k_ * 0.33, 0.3)                              # hens in town
-peeps(S0(26), S0(33) - 0.3, 2.5, 0.2, 11)
-put(sfx, crack(0.6), wt(28, 'cracked') - 0.05, 0.55); put(sfx, pop(800), wt(28, 'out'), 0.45)
-put(sfx, quack(0.22, 520), wt(28, 'beak') + 0.35, 0.5)                                             # its first little quack
-steps(S0(33), wt(33, 'bed') - 0.1, 0.42, 0.2)
-steps(S0(34), LN[34]['end'], 0.42, 0.2)
-put(sfx, thud(120, 0.25), wt(35, 'opened') + 0.1, 0.35)                                           # the big green book
-put(sfx, quack(0.32, 430), LN[36]['end'] + 0.4, 0.9)                                              # Duck? - Quack.
-put(sfx, scratch(0.3), S0(37) - 0.06 + 0.15, 0.5)                                                 # ticked: present
-put(sfx, chime(784, 1.4), LN[37]['end'] + 0.25, 0.3); put(sfx, chime(1175, 1.4), LN[37]['end'] + 0.45, 0.18)
+def clang(f=520, dur=1.2): n = int(dur * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 2.76 * t) + 0.35 * np.sin(2 * np.pi * f * 5.4 * t) + 0.3 * rng.standard_normal(n) * np.exp(-t / 0.01)) * np.exp(-t / 0.35)
+def rustle(dur=0.35): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); y = x - np.convolve(x, np.ones(4) / 4, 'same'); return y * np.sin(np.pi * t / dur) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t)) * 0.7
+steps(0.25, S0(2) - 0.2, 0.71, 0.16)                                                                # a whole street of small backwards steps
+steps(S0(1) + 0.1, wt(1, 'all') - 0.1, 0.71, 0.22, 110)                                             # one step back, then another
+steps(S0(2) + 0.2, S0(4) - 0.3, 0.87, 0.12, 120)                                                    # little steps on the front path
+steps(S0(4), S0(5) + 0.6, 0.71, 0.14)
+put(sfx, clang(470), S0(5) + 0.69, 0.55); put(sfx, thud(80, 0.3), S0(5) + 0.69, 0.4)                # Dash meets the lamp post
+steps(S0(7), S0(9), 0.71, 0.14)
+put(sfx, rustle(0.4), wt(10, 'letters') - 0.05, 0.5); put(sfx, rustle(0.3), wt(10, 'Mind', 1), 0.4)  # the letters held up high
+steps(S0(9), S0(11), 0.65, 0.14)
+steps(S0(11), S0(12) - 0.2, 0.71, 0.16)
+put(sfx, chime(1175, 0.9), wt(12, 'turn') + 0.1, 0.12)                                              # the plan
+put(sfx, chime(988, 0.9), wt(16, 'took') + 0.1, 0.18); put(sfx, chime(1319, 0.9), wt(16, 'hand') + 0.05, 0.14)   # he takes her hand
+put(sfx, whoosh(0.5, 400, 2400), wt(17, 'house') + 0.05, 0.22)                                      # they turn round to face the house
+steps(S0(18), S0(19) + 0.6, 0.71, 0.16)
+put(sfx, chime(784, 1.6), S0(20) - 0.15, 0.25); put(sfx, chime(1175, 1.6), S0(20) + 0.05, 0.18)     # the doorsteps
+steps(S0(22), S0(26), 0.71, 0.1)
+put(sfx, clang(470), S0(26) + 0.89, 0.5); put(sfx, thud(80, 0.3), S0(26) + 0.89, 0.35)              # the lamp post again
+put(sfx, chime(1046, 1.2), S0(27) + 0.05, 0.25); put(sfx, chime(1318, 1.2), S0(27) + 0.3, 0.2)      # the school bell at the gate
+steps(S0(28) + 0.85, S0(29) - 0.2, 0.2, 0.18, 130)                                                  # Mochi runs up the path
+put(sfx, thud(100, 0.22), wt(29, 'step') + 0.1, 0.45)                                               # one more step backwards
+put(sfx, creak(0.6, 380), S0(32) + 0.2, 0.3)                                                        # Mister Pell's front door
+steps(wt(32, 'teacher') - 0.1, wt(32, 'eleven') - 0.1, 0.16, 0.25, 120)                             # running in his shoes
+for k_ in range(3): put(sfx, tick(), wt(32, 'eleven') + k_ * 0.5, 0.4)                               # the school clock
+put(sfx, chime(784, 1.4), LN[33]['end'] + 0.25, 0.25); put(sfx, chime(1175, 1.4), LN[33]['end'] + 0.45, 0.16)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope

@@ -127,7 +127,7 @@ S(27, (t, d) => { day(); gateIn(k2, t, 0.5, { face: 'happy' }); push([GX - 3.6, 
 const MG = [GX + 1.4, -9.0];
 S(28, (t, d) => { day(); const tg = 0.45, r = Math.max(0, t - tg); A(milo, MG[0], MG[1], SOUTH, WALK); face(milo, 'happy');
   const run = Math.max(0, r - 0.4), z = MG[1] - 2.8 * run, x0 = MG[0] - HG - 0.7 * ramp(r, 0, 0.3); A(mochi, lerp(x0, GX - 1.2, sm(Math.min(1, Math.max(0, -9.4 - z) / 1.6))), z, t < tg ? SOUTH : lerp(SOUTH, -PI, sm(Math.min(1, r / 0.4))), z < -10.8 ? SPATH : WALK);
-  if (t < tg) holdHands(); else milo.aL.sh.rotation.set(-0.24 * (1 - ramp(r, 0, 0.3)), 0, -0.09); if (run > 0) runP(mochi, run, 11); face(mochi, 'happy');
+  if (t < tg) holdHands(); else milo.aL.sh.rotation.set(-0.24 * (1 - ramp(r, 0, 0.3)), 0, -0.01 - 0.08 * ramp(r, 0.25, 0.3)); if (run > 0) runP(mochi, run, 11); face(mochi, 'happy');
   push([GX - 1.0, 5.2, -19.0, GX - 1.2, 2.8, -9, 50], [GX - 1.0, 5.0, -18.4, GX - 1.2, 2.8, -9, 50], t, d); });
 S(28, (t, d) => { day(); const z = Math.max(-15.9, -12.8 - 2.6 * t); A(mochi, GX - 1.2, z, -PI, SPATH); runP(mochi, t + 1, 11); face(mochi, 'happy'); cam([GX + 5.5, 4.8, -18.6, GX - 1.2, 3.0, z, 50]); }, "didn't");
 // 29 Five years I'd waited to turn around. And at the gate, I took one more step backwards. Just one.
