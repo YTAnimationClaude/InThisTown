@@ -12,3 +12,4 @@
 **Publishing:** `publish_at` above is a placeholder (the next free slot when the episode was built); the publish job picks the real next free slot among 03:00, 11:00 and 19:00 Central European time.
 
 **Voice:** the girl in the old kitchen (lines 16, 18, 20, 22, 25) is Grandma's own voice taken five semitones up with an `fx` filter, so she sounds like Grandma as a child; no new voice was added.
+- Voice: one generation on 2026-11-29, 36 lines, 2264 characters (eleven_multilingual_v2). Take check (whisper large-v3): line 9 is heard as "I went down to my socks" (script: "in my socks"), line 25 as "step over this time" (script: "step over it this time"); line 24 may start "When" instead of "Then". Not re-recorded (one generation); named on the final-check card.

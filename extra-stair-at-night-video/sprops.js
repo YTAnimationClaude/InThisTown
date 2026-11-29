@@ -238,5 +238,5 @@ box(5.6, 0.35, 0.3, '#f4f1e8', 961.5, 11.1, -5.92); box(5.6, 0.45, 0.6, '#f4f1e8
 BVIEW.scale.set(0.72, 0.84, 1);
 // which props show; called every frame before the shot
 const SDYN = [KG.now, KG.old, STD, STN, STO, MUG, MUG2, JAR, CHECK, BLK, DOORUP];
-function sreset() { HMUGW.visible = false; XSTEP.forEach(m => { m.position.y = m.userData.y0 ??= m.position.y; }); MUG.visible = MUG2.visible = JAR.visible = CHECK.visible = BLK.visible = false; SPOONG.visible = false; MUG.userData.mm.forEach(m => m.visible = false); MUG2.userData.mm.forEach(m => m.visible = false);
+function sreset() { HMUGW.visible = false; XSTEP.forEach(m => { m.position.y = m.userData.y0 ??= m.position.y; }); MUG.visible = MUG2.visible = JAR.visible = CHECK.visible = BLK.visible = false; SPOONG.visible = false; MUG.userData.mm.forEach(m => { m.visible = false; m.position.y = 0.93; }); MUG2.userData.mm.forEach(m => m.visible = false);
   MUG.rotation.set(0, 0, 0); MUG2.rotation.set(0, 0, 0); if (MUG.parent !== scene) scene.add(MUG); socks(false); POTMILK.material.color.set('#fbf7ee'); POTMILK.rotation.z = 0; }
