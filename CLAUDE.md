@@ -51,7 +51,7 @@ Original ~2-minute vertical (1080×1920) 3D animated stories for the YouTube cha
 ## Build steps (per video folder)
 
 0. Before any voice exists: `python3 ../tools/episode.py draft .` → a provisional `timeline.json` estimated from the script in `make_voice.py`, so steps 2 to 4 (and the thumbnail) run without the voice. `make_voice.py` replaces it with the real timings.
-1. `python3 make_voice.py` → `timeline.json`, `audio/voice.wav`
+1. `python3 make_voice.py` → `timeline.json`, `audio/voice.wav`. It ends with the stutter check (`tools/stray_check.py`) and stops if a short piece of a word is left alone before a pause; the copy in `costume-video/` has it, keep it in every episode's copy
 2. `python3 build.py` → `scene.js` (generated, not committed)
 3. `node check.js 15` → must print OK
 4. `node sheet.js 0.15 …`, `0.5`, `0.88` → review stills at the start, middle and end of every shot
@@ -106,3 +106,4 @@ Lessons from the owner's feedback, one per line, newest last (see "Owner feedbac
 - **Every character always sounds the same (2026-11-22):** the voices, pitch offsets and tempos in `make_voice.py` are shared by every episode (Mom is Sarah +1.5 semitones); copy them unchanged. **Mister Pell is always +1.0 semitones, rate 0.95: `'pell': ('pqHfZKP75CvOlQylNhV4', 1.0, 0.95)`** (owner's decision, 2026-11-26: "the one in the latest episodes", i.e. food, ground and outside); the older +1.5 in the costume, steps and smart folders is not used again.
 - **One review, the final check (2026-11-26):** no script-and-stills review and no Approve voice; the Keep pays for the build's one voice generation, Request changes for re-recording changed lines; problems are fixed at the final check. Full rule: "Voice credits".
 - **One shared rig (2026-11-22):** every episode builds on `character-preview/scene.js` through `build.py`'s patch points; never a rebuilt copy of the rig.
+- **No stutter at the start of a line (2026-12-08, owner on the Shorts channels: "when the voice starts a new phrase, it says the first letter of the new word, like a stutter"):** no short piece of a word may be left alone before a pause. Lines are trimmed by their sound, never at the voice service's word times (they run up to 0.1 s late), and never voiced with the next line's text as context (ElevenLabs `next_text`). Code default: `tools/stray_check.py`, run at the end of `make_voice.py` (`costume-video/make_voice.py`, the copy every episode starts from), stops the build when it hears one; fix the trim and rebuild from the saved lines, never a new generation.

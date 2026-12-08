@@ -123,3 +123,9 @@ voice = np.concatenate([voice, np.zeros(int(0.4 * SR), np.float32)])
 sf.write('audio/voice.wav', np.clip(voice * 2.2, -1, 1), SR)
 json.dump({'duration': round(len(voice) / SR, 3), 'lines': lines}, open('timeline.json', 'w'), indent=0)
 print('TOTAL', len(voice) / SR, 'words', sum(len(l['words']) for l in lines))
+# Stutter check (owner, 2026-12-08: "it says the first letter of the new word, like a stutter"): no short piece of a word
+# left alone before a pause. Stops here; fix the trim and rebuild from the saved lines (free), never generate a line again.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); from stray_check import strays
+_found = strays(np.clip(voice * 2.2, -1, 1), SR)
+for _x in _found: print(f"STUTTER at {_x['at']:.2f}s: a {_x['length'] * 1000:.0f} ms sound alone before a {_x['pause_after']:.2f}s pause")
+if _found and os.environ.get('STUTTER_OK') != '1': sys.exit('STOP: the voice stutters (see above); fix the trim and rebuild from the saved lines, never a new generation')
