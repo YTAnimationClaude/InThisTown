@@ -180,7 +180,7 @@ S(16, (t, d) => { night(); grownLine(t, -17); still([5.0, 2.0, -6.4, -6, 2.8, -9
 const lineCam = (c, t) => { const p = wpos(c.body); cam([p.x + 8.4, p.y + 2.2, p.z + 8.2, p.x + 0.2, p.y + 1.2, p.z, 40]); };
 S(17, (t, d) => { night(); grownLine(t, 16.3); face(mail, 'smile'); lineCam(mail, t); });
 S(17, (t, d) => { night(); grownLine(t, 20.2); lineCam(gran, t); }, 'grandma');
-S(17, (t, d) => { night(); grownLine(t, 24.1); lineCam(dad, t); }, 'dad');
+S(17, (t, d) => { night(); grownLine(t, 21.5); lineCam(dad, t); }, 'dad');
 S(17, (t, d) => { night(); grownLine(t, 21); face(mom, 'happy'); const p = wpos(mom.body); cam([p.x + 7.4, p.y + 1.6, p.z + 7.4, p.x + 0.2, p.y + 1.0, p.z, 40]); }, 'end');
 // 18 So I put on my shoes, and I followed them. Past the bakery. Past the school. All the way to the playground.
 S(18, (t, d) => { night(); const x = -16 + t * 1.3; A(milo, x, -9.4, PI / 2, SIDE); sneakP(milo, _T); face(milo, 'flat'); still([x + 9.5, 4.0, -1.2, x, 3.4, -9.4, 46]); });
@@ -220,17 +220,17 @@ S(19, (t, d) => { parkAll(_T); miloHides('shock'); still([107.4, 4.6, -15.6, 102
 S(20, (t, d) => { parkAll(_T); miloHides('shock'); push([97.0, 13.5, -6.0, 117.0, 2.8, -24.0, 52], [97.4, 13.8, -6.6, 117.0, 2.8, -24.0, 52], t, d); });
 S(20, (t, d) => { parkAll(_T); miloHides('happy'); push([132.0, 14.0, -2.0, 117.0, 2.6, -22.0, 52], [131.0, 13.0, -3.0, 117.0, 2.6, -22.0, 52], t, d); }, 'playing');
 // 21 The mailman and Grandma were on the seesaw.
-S(21, (t, d) => { parkAll(_T); miloHides('happy'); push([102.8, 10.4, -3.6, 112.6, 2.4, -18.6, 52], [103.2, 10.2, -4.2, 112.6, 2.4, -18.6, 52], t, d); });
+S(21, (t, d) => { parkAll(_T); miloHides('happy'); push([104.2, 9.6, -11.4, 113.6, 2.4, -19.4, 54], [104.5, 9.4, -11.9, 113.6, 2.4, -19.4, 54], t, d); });
 // 22 (Grandma) Bump me higher! Higher!
 S(22, (t, d) => { parkAll(_T, { granF: 'laugh' }); const p = ssPt(-5.5, 3.6); still([p.x + 5.0, 4.6, p.z + 8.0, p.x + 0.4, 3.4, p.z, 42]); });
 // 23 Dash's dad was on the merry-go-round, spinning until he fell off. Then he got right back on.
 S(23, (t, d) => { parkAll(_T); still([121.6, 7.2, -4.0, 127.0, 2.8, -15.0, 56]); });
 S(23, (t, d, wt) => { const T = _T, t0 = wt('fell') - 0.15; parkAll(T, { dad: false }); const k = clamp((t - t0) / 0.7);
   const a0 = -PI / 2 - (_T - t + t0) * MGW; const sx = MG.x + 1.95 * Math.cos(a0), sz = MG.z + 1.95 * Math.sin(a0);
-  if (k <= 0) { mgRider(dad, -PI / 2 - MGR.rotation.y, { f: 'laugh' }); } else { const ex = MG.x + 5.0, ez = MG.z + 3.6, x = lerp(sx, ex, eo(k)), z = lerp(sz, ez, eo(k)), y = lerp(3.3, 0.86, k) + sin(k * PI) * 1.6;
+  if (k <= 0) { mgRider(dad, -PI / 2 - MGR.rotation.y, { f: 'laugh' }); } else { const ex = MG.x + 5.9, ez = MG.z + 3.85, x = lerp(sx, ex, eo(k)), z = lerp(sz, ez, eo(k)), y = lerp(3.3, 0.86, k) + sin(k * PI) * 1.6;
     Fl(dad, x, k < 1 ? y : 0.86, z, -PI / 2 * eo(k), lerp(-0.4, -PI / 2, k), 0); face(dad, 'laugh'); dad.aR.sh.rotation.set(-2.6, 0, 0.5); dad.aL.sh.rotation.set(-2.6, 0, -0.5); dad.lR.sh.rotation.x = 0.3 * sin(t * 9); dad.lL.sh.rotation.x = -0.3 * sin(t * 9); }
   still([121.4, 6.8, -3.2, 129.0, 2.2, -13.8, 56]); }, 'spinning');
-S(23, (t, d) => { parkAll(_T, { dad: false }); const ex = MG.x + 5.0, ez = MG.z + 3.6, up = ramp(t, 0.15, 0.45), run = clamp((t - 0.6) / 0.6), hop = clamp((t - 1.2) / 0.4);
+S(23, (t, d) => { parkAll(_T, { dad: false }); const ex = MG.x + 5.9, ez = MG.z + 3.85, up = ramp(t, 0.15, 0.45), run = clamp((t - 0.6) / 0.6), hop = clamp((t - 1.2) / 0.4);
   if (t < 0.6) { Fl(dad, ex, 0.86 + 1.74 * sin(up * PI / 2) + 0.4 * sin(up * PI), ez, -PI / 2 * (1 - up), -PI / 2, 0); face(dad, 'laugh'); }
   else if (run < 1) { A(dad, lerp(ex, MG.x + 5.0, run), ez, -PI / 2, 0.1); runP(dad, _T); face(dad, 'laugh'); }
   else if (hop < 1) { const aL = -PI / 2 - (_T - t + 1.6) * MGW, tx = MG.x + 1.95 * Math.cos(aL), tz = MG.z + 1.95 * Math.sin(aL); const x = lerp(MG.x + 5.0, tx, hop), y = 2.75 + 0.6 * hop + sin(hop * PI) * 1.2; Fl(dad, x, y, lerp(ez, tz, hop), 0, -PI / 2, 0); sitP(dad, 0.6 * sin(hop * PI)); dad.lR.sh.rotation.x = dad.lL.sh.rotation.x = -0.6 * sin(hop * PI); face(dad, 'laugh'); }
@@ -245,7 +245,7 @@ S(25, (t, d) => { parkAll(_T, { momUp: ramp(t, 0.05, 0.35), momF: 'laugh' }); st
 S(26, (t, d) => { parkAll(_T, { momUp: 1 }); miloHides('flat'); still([107.4, 4.6, -15.6, 102.3, 3.6, -10.6, 38]); });
 S(26, (t, d) => { parkAll(_T, { momUp: 1 }); still([112.4, 5.6, -20.0, 118.4, 5.4, -31.0, 48]); }, 'every');
 // 27 Nobody said be careful. Nobody said it's getting late. Nobody said five more minutes, and then we go home.
-S(27, (t, d) => { parkAll(_T, { momUp: 1 }); still([102.8, 10.4, -3.6, 112.6, 2.4, -18.6, 52]); });
+S(27, (t, d) => { parkAll(_T, { momUp: 1 }); still([104.2, 9.6, -11.4, 113.6, 2.4, -19.4, 54]); });
 S(27, (t, d) => { parkAll(_T, { momUp: 1, dad: 'on' }); still([120.0, 8.4, -3.4, 126.5, 2.6, -15.6, 56]); }, 'nobody', 1);
 S(27, (t, d) => { parkAll(_T, { momUp: 1 }); miloHides('flat'); push([96.0, 16.0, 2.0, 117.0, 3.0, -22.0, 50], [97.0, 15.0, 0.6, 117.0, 3.0, -22.0, 50], t, d); }, 'nobody', 2);
 // 28 So that's why they never fight bedtime. For them, bedtime is when the day starts.
