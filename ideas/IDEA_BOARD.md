@@ -43,11 +43,12 @@ The owner found that titles on the Idea Boards work better as openings than the 
 3. **Short and sayable:** about 8 to 15 words, easy to say aloud.
 4. **Often the title, said aloud after "In this town,", is the best opening line**; the opening line may say more than the title, never less.
 5. **Never the ending.** The twist stays for the end.
+6. **It opens a question the viewer must have answered** (learn, 2026-12-17: every published episode whose hook made viewers need to know why or what happens got over 100 views, median 1,221; 6 of the 15 weaker hooks stalled under 100): a hidden reason, a cost, a danger or a secret, not just a pretty oddity. "In this town, every house has one door nobody opens" asks why; "In this town, somebody pulls up the moon" only describes.
 
 ## Rules for every session
 - **Writes need the version.** Read an idea (`get`, `list` or `query`) and pass its `version` as `if_version` on every `update`. Creating a new idea needs none. Write up to 50 ideas per `batch`.
 - **No repeats, and never anything already published.** Before adding ideas, read the whole board (`list`, paging with `query.cursor`), the episodes already in the repository (`*-video/` folders, `videos/`, and the `video/*` branches), and the channel's real YouTube upload list: `ideas/youtube_uploads.sh` prints every video on the channel (it runs the publishing workflow's read-only `uploads` mode; videos uploaded by hand have no other record). Skip anything with the same rule or the same story, in any status, including dropped ideas, even if the title is different. Check the upload list again right before making a video.
-- **Ideas follow the channel's story rules (CLAUDE.md):** "In this town, …" opening, Milo narrating in the first person, the usual cast, varied tone and endings, no repeated button joke, never ending on the opening line.
+- **Ideas follow the channel's story rules (CLAUDE.md):** "In this town, …" opening, Milo narrating in the first person, the usual cast, varied tone (eerie, high-stakes or funny with a hook; no gentle whimsy without threat or mystery: CLAUDE.md, "Story rules") and endings, no repeated button joke, never ending on the opening line.
 - **Claim before you make.** A worker marks the idea taken (`worker`, `worker_started`, with `if_version`) before it starts a job, so two sessions never make the same episode; it skips an idea another live worker holds (`ideas/AUTOMATION.md`, "How a worker starts").
 - **Keep the board current.** Update the status the moment it changes, so the owner always sees where every idea is.
 
