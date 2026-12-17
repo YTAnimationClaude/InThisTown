@@ -33,17 +33,18 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; HERO = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]]
-bed(0.3, S0(6) - 0.1, 92, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.5)                                                   # the rule: a tiptoe tune
-bed(S0(6), S0(8) - 0.2, 80, SNEAK, [0, None, 2, None, 1, None, 2, None], 0.4, bass=False)                         # nothing ever moved
-drone(S0(8), S0(12) - 0.1, (-27, -20, -15), 0.55); bed(S0(9), S0(12) - 0.3, 62, TENSE, [0, None, None, 2, None, 1, None, None], 0.35, bass=False)   # the stranger
-bed(S0(12), S0(16) - 0.1, 96, SNEAK, [0, 1, 2, 1, 0, 1, 3, 1], 0.45)
-bed(S0(16), S0(21) - 0.1, 104, SNEAK, [0, 2, 1, 2, 0, 2, 4, 2], 0.5)
-drone(S0(21), S0(24) - 0.1, (-27, -22, -15), 0.5)                                                                 # the door; outside is very quiet
-bed(S0(24), S0(25) - 0.2, 100, SNEAK, [0, None, 1, None, 2, None, 1, None], 0.45)
-drone(S0(25), S0(28) - 0.1, (-24, -17, -12, -5), 0.5); bed(S0(25) + 0.4, S0(28) - 0.4, 66, HERO, [2, None, None, 3, None, 2, None, None], 0.3, bass=False)
-drone(S0(28), wt(29, 'click') - 0.05, (-29, -22, -17), 0.6)
-bed(wt(29, 'click') + 0.1, S0(36) - 0.2, 96, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.42)
-drone(S0(36), DUR - 0.3, (-27, -20, -16), 0.55)
+SPOOK = [[-3, 0, 4], [-5, -2, 2], [-4, -1, 3], [-3, 0, 4]]; WONDER = [[0, 4, 7], [-3, 0, 4], [5, 9, 12], [7, 11, 14]]
+EL = lambda i: LN[i]['end']
+bed(0.3, S0(6) - 0.1, 92, SPOOK, [0, 2, 1, 2, 0, 1, 3, 1], 0.5)                                                  # the rule: a tiptoe Halloween tune
+bed(S0(6), S0(9) - 0.1, 76, SPOOK, [0, None, 2, None, 1, None, 2, None], 0.4, bass=False)                        # nobody has ever watched
+bed(S0(9), S0(12) - 0.2, 96, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.45)                                              # the plan
+drone(S0(12), S0(15) - 0.1, (-27, -20, -15), 0.45)                                                                # waiting
+drone(S0(15), S0(17) - 0.1, (-29, -22, -16), 0.6); bed(S0(16), S0(17) - 0.2, 60, TENSE, [0, None, None, 2, None, 1, None, None], 0.35, bass=False)   # midnight
+bed(S0(17), S0(25) - 0.2, 84, WONDER, [0, None, 2, None, 4, None, 2, None], 0.42)                                # it carves us
+drone(S0(25), S0(30) - 0.1, (-30, -23, -18, -11), 0.6); bed(S0(26), S0(30) - 0.3, 58, TENSE, [0, None, None, 2, None, 1, None, None], 0.35, bass=False)   # three in the morning
+bed(S0(30), S0(32) - 0.2, 70, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False)                     # morning
+bed(S0(32), S0(36) - 0.2, 100, SNEAK, [0, 1, 2, 1, 0, 1, 3, 1], 0.45)                                            # the van
+bed(S0(36), DUR - 0.2, 104, HAPPY, [0, 2, 4, 2, 0, 2, 4, 5], 0.5)                                                 # Theo
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -65,32 +66,37 @@ def knockw(f=260): n = int(0.14 * SR); t = np.arange(n) / SR; return (np.sin(2 *
 def sweep(f0, f1, dur): n = int(dur * SR); t = np.arange(n) / SR; f = f0 * (f1 / f0) ** (t / dur); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.sin(np.pi * t / dur) ** 0.7
 def steps(t0, t1, every=0.71, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
-put(sfx, thud(80, 0.4), wt(0, 'Ever'), 0.6)                                                   # a door, shut
-put(sfx, pop(700), wt(1, 'Every', 1), 0.3)
-for w_ in ('School', 'bakery'): put(sfx, pop(1000), wt(2, w_), 0.35)
-put(sfx, W, wt(3, 'letters'), 0.25); put(sfx, pop(1100), wt(4, 'Zara'), 0.35); put(sfx, pop(800), wt(4, 'Dash'), 0.35)
-for w_ in ('bird', 'leaf', 'clouds'): put(sfx, tick(), wt(7, w_) - 0.3, 0.25)
-put(sfx, tick(), S0(8) + 0.1, 0.4); put(sfx, tick(), S0(8) + 0.75, 0.4)                       # four o'clock
-for i_ in (8,): tf = wt(i_, 'sun') - 0.05 + 0.15; put(sfx, buzz(0.1), tf, 0.7); put(sfx, buzz(0.08), tf + 0.22, 0.7)
-tf = S0(17) - 0.06 + 0.2; put(sfx, buzz(0.1), tf, 0.7); put(sfx, buzz(0.08), tf + 0.22, 0.7)
-steps(S0(9), EL(11) - 0.9); steps(wt(17, 'And'), EL(17) + 0.1); steps(S0(21), wt(21, 'in'))
-put(sfx, whoosh(0.6, 300, 1800), wt(13, 'curtains') + 0.05, 0.5)
-put(sfx, pop(1300), S0(18), 0.6)
-put(sfx, creak(0.9, 300), wt(22, 'I', 1) + 0.25, 0.5)                                         # the front door
-steps(S0(24), EL(24), 0.6, 0.2)
-put(sfx, thud(60, 0.5), wt(25, 'stopped'), 0.5)
-for k_ in (0.05, 0.3): put(sfx, knockw(300), wt(26, 'It', 1) - 0.05 + k_ + 0.08, 0.7)         # it was wood
-put(sfx, thud(140, 0.2), wt(28, 'leaned') + 0.25, 0.4)
-for k_ in range(3): put(sfx, creak(0.28, 520 + 60 * k_), wt(28, 'And') + 0.1 + k_ * 0.33, 0.35)
-put(sfx, sweep(520, 55, 0.7), wt(28, 'sun') - 0.15, 0.6)                                      # lights out
-put(sfx, tick(), wt(29, 'click'), 0.9); put(sfx, sweep(110, 880, 0.35), wt(29, 'click') + 0.03, 0.4); put(sfx, chime(1320, 1.0), wt(29, 'click') + 0.1, 0.5)
-put(sfx, pop(900), wt(30, 'took') + 0.2, 0.4); put(sfx, pop(1200), wt(30, 'There'), 0.6); put(sfx, chime(1047, 0.8), wt(30, 'Mister'), 0.5)
-put(sfx, W, wt(34, 'pointed'), 0.3); put(sfx, chime(784, 1.2), wt(34, 'It') + 0.1, 0.5)
-put(sfx, chime(2093, 1.4), wt(36, 'cold'), 0.35); put(sfx, chime(2637, 1.4), wt(36, 'cold') + 0.12, 0.25)
-tk = wt(37, 'somebody') + 0.25
-for k_ in (0.0, 0.42, 0.84): put(sfx, knockw(150) + thud(70, 0.14), tk + k_, 1.0)             # somebody knocks
-tk2 = DUR - 1.15
-for k_ in (0.0, 0.42, 0.84): put(sfx, knockw(150) + thud(70, 0.14), tk2 + k_, 1.0)
+def scrape(dur=0.5, f0=1800): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); y = x - np.convolve(x, np.ones(3) / 3, 'same'); return y * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t)) * np.sin(np.pi * t / dur) ** 1.5 * 0.7
+def snore(dur=1.2): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); k = 220; y = np.convolve(x, np.ones(k) / k, 'same') * 18; return y * np.sin(np.pi * t / dur) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 38 * t))
+def rumble(dur): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); k = 300; y = np.convolve(x, np.ones(k) / k, 'same') * 16 + 0.4 * np.sin(2 * np.pi * 42 * t); return y * np.minimum(1, t / 0.6) * np.minimum(1, (dur - t) / 0.5)
+def rattle(dur=0.8): n = int(dur * SR); t = np.arange(n) / SR; return (np.sign(np.sin(2 * np.pi * 31 * t)) * 0.5 + 0.5 * rng.standard_normal(n)) * np.exp(-t / 0.35) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * t)) * 0.6
+def bong(f=196, dur=1.6): n = int(dur * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 2.76 * t) + 0.25 * np.sin(2 * np.pi * f * 5.4 * t)) * np.exp(-t / 0.5)
+# the town
+put(sfx, scrape(0.6), wt(0, 'faces') + 0.05, 0.5); put(sfx, chime(1047, 1.0), wt(0, 'faces') + 0.55, 0.35)
+put(sfx, tick(), wt(1, 'bed') + 0.08, 0.6); put(sfx, tick(), wt(1, 'bed') + 0.42, 0.5)                                # lights out
+put(sfx, chime(1568, 0.9), wt(1, 'morning'), 0.3)
+put(sfx, pop(1000), wt(3, 'mustache'), 0.35); put(sfx, pop(1200), wt(3, 'glasses'), 0.35); put(sfx, pop(700), wt(4, 'teeth'), 0.45)
+put(sfx, whoosh(0.7, 300, 1600), wt(6, 'Grown-ups') + 0.15, 0.45)                                                   # curtains
+# the night watch
+for i_, w_ in ((12, 'ten'), (13, 'eleven'), (15, 'midnight'), (25, 'three')): put(sfx, bong(), wt(i_, w_) - 0.1, 0.55)
+for tt in np.arange(S0(12), S0(13), 0.5): put(sfx, tick(), tt, 0.18)
+for tt in np.arange(S0(14) - 0.6, EL(14) + 0.4, 1.6): put(sfx, snore(1.1), tt, 0.35)                               # Zara snoring
+put(sfx, rattle(0.9), wt(15, 'shivered'), 0.6)
+put(sfx, scrape(0.5, 900), wt(16, 'peeled'), 0.55); put(sfx, thud(150, 0.15), wt(16, 'peeled') + 1.05, 0.35)          # the peel drops on the shelf
+for w_, n_ in (('Two', 0), ('grin', 0)): put(sfx, scrape(0.55), wt(17, w_, n_) + 0.05, 0.45)
+put(sfx, chime(1319, 0.8), wt(18, "That's"), 0.3)
+put(sfx, sweep(900, 200, 1.2), wt(19, 'smoothed'), 0.4)
+for w_ in ('Kind', 'worried', 'Mom'): put(sfx, scrape(0.4), wt(20, w_) + 0.05, 0.4)
+for w_ in ('crooked', 'nose'): put(sfx, scrape(0.4), wt(21, w_) + 0.05, 0.4)
+for w_ in ('One', 'face', 'like'): put(sfx, pop(900), wt(23, w_), 0.3)
+put(sfx, sweep(700, 120, 0.8), wt(25, 'carved') - 0.2, 0.4); put(sfx, scrape(0.5), wt(25, 'one'), 0.45)
+for w_ in ('Freckles', 'eyebrow', 'grin'): put(sfx, scrape(0.45, 1200), wt(26, w_) + 0.05, 0.45)
+# the morning: the van
+t0 = S0(32); t1 = wt(32, 'stopped') + 0.3; put(sfx, rumble(t1 - t0 + 1.2), t0, 0.7); put(sfx, whoosh(0.5, 2000, 5000), t1, 0.3)
+put(sfx, rattle(0.8), S0(33) + 0.05, 0.6); put(sfx, thud(90, 0.3), S0(33) + 0.75, 0.35)                           # the back rolls up
+put(sfx, thud(80, 0.3), wt(34, 'hopped') + 0.75, 0.6)                                                              # he lands
+put(sfx, chime(1568, 0.9), wt(35, 'waved'), 0.35)
+put(sfx, chime(1047, 1.2), DUR - 1.3, 0.35); put(sfx, chime(1568, 1.2), DUR - 1.1, 0.3)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope

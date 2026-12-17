@@ -75,13 +75,13 @@ S(7, (t, d) => { md('nightin'); granKnits(t); face(gran, 'smile'); gran.neck.rot
 // 8 Bed, Milo. Pumpkins need their privacy.
 S(8, (t, d) => { md('nightin'); curtains(1); A(mom, 396.5, 0.5, 0.2, 0); face(mom, 'smile'); mom.aR.sh.rotation.set(-2.55, 0, 0.35); mom.aR.el.rotation.set(-0.1, 0, 0); cu(mom, t, d, { dist: 8.2, yaw: 0.2, ty: 0.3, push: 0.4 }); });
 // 9 So this Halloween, Zara slept over, and we made a plan.
-S(9, (t, d) => { room(); pw('plain', null, 0); kids('happy', 'happy'); push([WXC - 1, 9.5, 12, WXC, 2.6, -5, 48], [WXC - 0.8, 9.0, 10.5, WXC, 2.6, -5, 48], t, d); });
-S(9, (t, d) => { room(); pw('plain', null, 0); kids('smile', 'happy'); zara.neck.rotation.y = -0.2; milo.neck.rotation.y = 0.2; push([WXC + 0.3, 8.2, -15.8, WXC, 4.2, MZ, 40], [WXC + 0.25, 8.1, -15.0, WXC, 4.2, MZ, 40], t, d); }, 'plan');
+S(9, (t, d) => { room(); kids('happy', 'happy'); push([WXC - 1, 9.5, 12, WXC, 2.6, -5, 48], [WXC - 0.8, 9.0, 10.5, WXC, 2.6, -5, 48], t, d); });
+S(9, (t, d) => { room(); kids('smile', 'happy'); zara.neck.rotation.y = -0.2; milo.neck.rotation.y = 0.2; push([WXC + 0.3, 5.4, -16.8, WXC, 4.4, MZ, 46], [WXC + 0.25, 5.35, -16.0, WXC, 4.4, MZ, 46], t, d); }, 'plan');
 // 10 We stay in the living room. We take turns. And nobody blinks.
-S(10, (t, d) => { room(); pw('plain', null, 0); kids('smile', 'flat'); zara.neck.rotation.y = -0.15; kidCU(zara, t, d, -1); });
-S(10, (t, d) => { room(); pw('plain', null, 0); kids('flat', 'flat'); kidCU(zara, t, d, 1, { sx: 2.6, fov: 36 }); }, 'nobody');
+S(10, (t, d) => { room(); kids('smile', 'flat'); zara.neck.rotation.y = -0.15; kidCU(zara, t, d, -1); });
+S(10, (t, d) => { room(); kids('flat', 'flat'); kidCU(zara, t, d, 1, { sx: 2.6, fov: 36 }); }, 'nobody');
 // 11 We put our pumpkin on the windowsill, outside, facing in. Plain. Round. Waiting.
-S(11, (t, d) => { room(); pw('plain', null, 0); kids('smile', 'smile'); outWin(t, d, [WXC + 1.4, 8.0, -17.5, WXC, 4.4, -6, 40], [WXC + 1.2, 7.8, -16.4, WXC, 4.4, -6, 40]); });
+S(11, (t, d) => { room(); pw('plain', null, 0); kids('smile', 'smile'); outWin(t, d, [WXC + 7.4, 6.6, -18, WXC + 0.4, 4.4, -8.5, 40], [WXC + 6.8, 6.5, -17.2, WXC + 0.4, 4.4, -8.5, 40]); });
 S(11, (t, d) => { room(); pw('plain', null, 0); kids('flat', 'flat'); pumpCU(t, d); }, 'Plain');
 // 12 At ten o'clock, nothing.
 S(12, (t, d) => { room(); pw('plain', null, 0); kids('flat', 'flat'); clockCU(t, d, 10, 0); });
@@ -160,8 +160,8 @@ S(33, (t, d) => { md('morning'); vanBack(t, sm((t - 0.05) / 0.6)); push([VX - 14
 S(33, (t, d) => { md('morning'); vanBack(t); const k = sm(t / d); push([VX - 5.5, 5.4, VZ - 0.6, VX + 3.6, 3.0, VZ - 1.4, 40], [VX - 5.5, 5.3, VZ + 0.3, VX + 3.8, 3.2, VZ + 0.6, 40], t, d); }, 'Boxes');
 S(33, (t, d) => { md('morning'); vanBack(t); push([VX - 3.6, 4.6, VZ - 1.6, VX + 4.6, 2.4, VZ + 1.2, 44], [VX - 3.0, 4.5, VZ - 1.4, VX + 4.6, 2.4, VZ + 1.2, 44], t, d); }, 'bike');
 // 34 And a boy hopped out. Freckles. One eyebrow up. A grin with one tooth missing.
-const ROADY = -0.14, TX0 = VX + 0.6, TX1 = VX - 2.4;
-function theoHop(t, t0 = 0.15, dur = 0.7) { const k = clamp((t - t0) / dur), x = lerp(TX0, TX1, sm(k)), y = lerp(1.56, ROADY, sm(k)); A(theo, x, VZ + 0.2, -PI / 2, k < 1 ? y : ROADY); theo.air = k > 0 && k < 1 ? sin(k * PI) * 1.1 : 0;
+const ROADY = -0.14, TX0 = VX - 0.3, TX1 = VX - 2.6;
+function theoHop(t, t0 = 0.15, dur = 0.7) { const k = clamp((t - t0) / dur), x = lerp(TX0, TX1, sm(k)), y = lerp(1.56, ROADY, sm(k)); A(theo, x, VZ + 0.2, -PI / 2, k < 1 ? y : ROADY); theo.air = k > 0 && k < 1 ? sin(k * PI) * 0.9 : 0;
   if (k > 0 && k < 1) { armsUpP(theo, 0.5 * sin(k * PI)); theo.lR.sh.rotation.x = theo.lL.sh.rotation.x = -0.4 * sin(k * PI); theo.lR.el.rotation.x = theo.lL.el.rotation.x = 0.7 * sin(k * PI); } face(theo, 'theo'); theo.root.visible = t >= t0 - 0.05; }
 S(34, (t, d) => { md('morning'); vanBack(t); theoHop(t, 0.1); push([VX - 10.5, 4.6, VZ + 7.8, VX - 0.6, 3.8, VZ, 44], [VX - 10, 4.5, VZ + 7.2, VX - 0.6, 3.8, VZ, 44], t, d); });
 const theoStands = (ry = -PI / 2) => { A(theo, TX1, VZ + 0.2, ry, ROADY); face(theo, 'theo'); };
@@ -170,8 +170,8 @@ S(34, (t, d) => { md('morning'); vanBack(t); theoStands(-PI / 2 - 0.3); face(the
 // 35 He looked at our window. Then he looked at me. And he waved.
 S(35, (t, d) => { md('morning'); vanBack(t); const k = ramp(t, 0.2, 0.6); theoStands(lerp(-PI / 2 - 0.3, 0.15, k)); push([TX1 + 2.4, 5.2, VZ + 8.8, TX1, 4.6, VZ, 40], [TX1 + 2.2, 5.1, VZ + 8.0, TX1, 4.6, VZ, 40], t, d); });
 const miloAtWin = (f = 'shock') => { A(milo, WXC + 1.7, -6.2, PI, 0); face(milo, f); A(zara, WXC - 3.0, -6.2, PI, 0); face(zara, 'shock'); };
-S(35, (t, d) => { room('morningin'); pw('theo', null, 0); miloAtWin('shock'); POUFS.forEach(p => p.visible = false); push([WXC + 3.6, 5.6, -19.5, WXC + 0.6, 5.0, -8, 40], [WXC + 3.3, 5.5, -18.4, WXC + 0.6, 5.0, -8, 40], t, d); }, 'Then');
-S(35, (t, d) => { md('morning'); vanBack(t); theoStands(0.15); const k = ramp(t, 0.1, 0.3); theo.aR.sh.rotation.set(-0.2 * k, 0, 2.6 * k + sin(t * 9) * 0.25 * k); theo.aR.el.rotation.set(0, 0, 0); cu(theo, t, d, { dist: 9.6, yaw: 0.2, push: 0.5, ty: 0.4, tx: 1.1, up: -0.5, fov: 46 }); }, 'waved');
+S(35, (t, d) => { room('morningin'); pw('theo', null, 0); miloAtWin('shock'); POUFS.forEach(p => p.visible = false); push([WXC + 2.9, 5.6, -15.6, WXC + 1.8, 5.0, -6.2, 34], [WXC + 2.8, 5.55, -14.8, WXC + 1.8, 5.0, -6.2, 34], t, d); }, 'Then');
+S(35, (t, d) => { md('morning'); vanBack(t); theoStands(0.15); const k = ramp(t, 0.1, 0.3); theo.aR.sh.rotation.set(-0.2 * k, 0, 2.6 * k + sin(t * 9) * 0.25 * k); theo.aR.el.rotation.set(0, 0, 0); cu(theo, t, d, { dist: 9.6, yaw: -0.35, push: 0.5, ty: 0.4, tx: 1.1, up: -0.5, fov: 46 }); }, 'waved');
 // 36 His name was Theo. By lunchtime, he was on our porch steps, and Mochi was teaching him her grin.
 S(36, (t, d) => { md('morning'); vanBack(t); theoStands(0.15); cu(theo, t, d, { dist: 6.4, yaw: 0.25, push: 0.5 }); });
 const porchEnd = (mf = 'happy', tf = 'theo') => { md('morning'); oursAt(); PT[2].set('theo', null, 0); put(PT[2].g, PTX.ours + 1.1, PY, PZ); A(theo, HX.ours + 1.5, -17.4, -0.9, PORCH); face(theo, tf); A(mochi, HX.ours - 1.9, -17.4, 0.9, PORCH); face(mochi, mf); };
@@ -179,7 +179,7 @@ S(36, (t, d) => { porchEnd('smile'); push([HX.ours - 0.2, 7.0, -1.5, HX.ours - 0
 S(36, (t, d) => { porchEnd('happy'); push([HX.ours - 0.2, 5.2, -6.6, HX.ours - 0.2, 4.6, -17.4, 44], [HX.ours - 0.2, 5.1, -7.6, HX.ours - 0.2, 4.6, -17.4, 44], t, d); }, 'Mochi');
 // 37 More teeth, Theo. More teeth!
 S(37, (t, d) => { porchEnd('happy', 'theo'); cu(mochi, t, d, { dist: 6.6, yaw: -0.85, push: 0.4 }); });
-S(37, (t, d) => { porchEnd('happy', 'theogrin'); theo.air = pulse(t, 0.1, 0.4) * 0.25; push([HX.ours - 0.2, 5.0, -8.4, HX.ours - 0.2, 4.6, -17.4, 40], [HX.ours - 0.2, 4.9, -9.6, HX.ours - 0.2, 4.6, -17.4, 40], t, d); }, 'More', 1);
+S(37, (t, d) => { porchEnd('happy', 'theogrin'); theo.air = pulse(t, 0.1, 0.4) * 0.25; push([HX.ours + 0.8, 5.6, -4.0, HX.ours + 0.8, 4.0, -17.4, 50], [HX.ours + 0.8, 5.4, -5.2, HX.ours + 0.8, 4.0, -17.4, 50], t, d); }, 'More', 1);
 
 shots.sort((a, b) => a.t - b.t); shots[0].t = 0;
 
