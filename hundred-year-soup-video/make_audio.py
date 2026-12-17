@@ -34,16 +34,15 @@ def drone(t0, t1, semis, vol):
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; HERO = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]]
 SWEET = [[0, 4, 7], [-3, 0, 4], [5, 9, 12], [7, 11, 14]]; SAD = [[-3, 0, 4], [-7, -3, 0], [-5, -1, 2], [-3, 0, 4]]
-bed(0.3, S0(6) - 0.1, 108, HAPPY, [0, None, 2, 1, None, 2, 4, None], 0.42)                                   # the town and its rule
-bed(S0(6), S0(9) - 0.1, 96, SWEET, [0, None, 2, None, 1, None, 2, None], 0.36, bass=False)                     # Mochi's drawing
-drone(S0(9), S0(13) - 0.1, (-27, -20, -15), 0.42)                                                               # the mean thing, the ding
-bed(S0(13), S0(17) - 0.1, 70, SAD, [0, None, None, 2, None, 1, None, None], 0.3, bass=False)                   # a whole evening of crackers
-drone(S0(16), S0(17) - 0.1, (-24, -17, -12), 0.3)
-bed(S0(17), S0(22) - 0.1, 84, SWEET, [0, None, 2, None, 4, None, 2, None], 0.34, bass=False)                  # Grandma and the gold tray
-bed(S0(22), S0(25) - 0.1, 100, HERO, [0, 2, 1, 2, 0, 3, 2, 1], 0.36)                                          # the longest compliment
-bed(S0(26), S0(30) - 0.1, 116, HAPPY, [0, None, 2, 1, 4, None, 2, None], 0.42)                                 # the tray that kept coming
-bed(S0(30), S0(33) - 0.1, 76, SNEAK, [0, None, 1, None, 2, None, 1, None], 0.28, bass=False)                   # Mister Pell at the window
-bed(S0(34) + 0.2, TL['duration'] - 0.2, 92, SWEET, [0, None, 2, None, 1, None, None, None], 0.3, bass=False)
+bed(0.3, S0(8) - 0.1, 108, HAPPY, [0, None, 2, 1, None, 2, 4, None], 0.42)                                    # the town, the pot, the cook
+bed(S0(8), S0(14) - 0.1, 96, HERO, [0, None, 2, None, 1, None, 2, None], 0.36)                                 # Dash puts down his spoon
+bed(S0(14), S0(19) - 0.1, 124, HAPPY, [0, 2, 1, 2, 0, 3, 2, 1], 0.42)                                          # Monday to Wednesday, the chanting
+bed(S0(19), S0(25) - 0.1, 84, SWEET, [0, None, 2, None, 4, None, 2, None], 0.32, bass=False)                  # Pell, the rings, Grandma
+drone(S0(25), S0(29) - 0.1, (-27, -20, -15), 0.4)                                                               # clonk, nobody breathed
+bed(S0(29), S0(32) - 0.1, 88, HERO, [0, None, 1, None, 2, None, 4, None], 0.34)                                # the very last spoonful, the note
+drone(S0(32), S0(34) - 0.1, (-24, -17, -12), 0.3)
+bed(S0(34) + 0.2, S0(37) - 0.1, 72, SAD, [0, None, None, 2, None, 1, None, None], 0.28, bass=False)            # the long look, the weekend of scrubbing
+bed(S0(37), TL['duration'] - 0.2, 96, SWEET, [0, None, 2, None, 1, None, None, None], 0.3, bass=False)         # the brand new soup
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -79,33 +78,56 @@ def birds(dur):
         i = int(rng.random() * (n - SR // 4)); out[i:i + m] += sweep(2600 + rng.random() * 900, 3600 + rng.random() * 800, 0.12)[:m] * 0.4
     return out
 EW = lambda i, w, nth=0: wt(i, w, nth)
-def ding(t, vol=0.7): put(sfx, chime(1760, 1.4), t, vol); put(sfx, chime(2637, 1.0), t, vol * 0.5)                              # the oven's bell
-def crunches(t0, n=3, every=0.24, vol=0.6):
-    for k_ in range(n): put(sfx, crunch(0.16), t0 + k_ * every, vol * (0.7 + 0.3 * (k_ % 2)))
-put(sfx, rustle(0.6), S0(0) + 0.2, 0.0)
-crunches(EW(0, 'eat') + 0.35, 3, 0.22, 0.5)                                                                     # a grown-up eats a cracker
-ding(EW(1, 'ding') + 0.05)                                                                                        # the nearest oven goes ding
-put(sfx, creak(0.5, 380), S0(2) + 0.15, 0.35)                                                                    # the oven door swings open
-for k_ in range(3): crunches(S0(3) + 0.55 + 1.1 * k_, 2, 0.2, 0.55)                                              # every single one
-crunches(EW(3, 'burnt') + 0.1, 3, 0.2, 0.45)
-steps(EW(4, 'mailman'), EW(4, 'Twice'), 0.45, 0.12, 110)
-put(sfx, rustle(0.3), EW(5, 'bucket') - 0.3, 0.3); crunches(EW(5, 'bucket') + 0.5, 3, 0.22, 0.5)               # dunk, crunch
-ding(S0(11) + 0.05, 0.85)                                                                                         # Ding.
-put(sfx, creak(0.5, 380), S0(13) + 0.1, 0.35); put(sfx, whoosh(0.5, 300, 1200), S0(13) + 0.4, 0.3)               # Mom pulls out the tray
-crunches(S0(14) + 1.3, 3, 0.22, 0.5); crunches(S0(15) + 0.45, 3, 0.2, 0.5); crunches(EW(15, 'B') + 0.45, 3, 0.2, 0.5); crunches(EW(15, 'Y') + 0.35, 3, 0.2, 0.55)
-for k_ in range(int((EL(14) - EW(14, 'All')) / 0.5)): put(sfx, tick(), EW(14, 'All') + k_ * 0.5, 0.25)          # the clock runs through the evening
-put(sfx, rustle(0.7), EW(17, 'took'), 0.35); put(sfx, rustle(0.9), EW(17, 'smoothed'), 0.3)                       # the crumpled drawing, smoothed flat
-ding(S0(19) + 0.05, 0.85)
-put(sfx, creak(0.5, 420), S0(20) + 0.05, 0.3); put(sfx, whoosh(0.6, 300, 1400), S0(20) + 0.5, 0.3)
-put(sfx, crunch(0.12), EW(20, 'spelling') + 0.5, 0.3)
-for k_ in range(int((EW(24, 'socks') - S0(24)) / 0.5)): put(sfx, tick(), S0(24) + k_ * 0.5, 0.22)
-ding(S0(25) + 0.02, 1.0); put(sfx, bell(), S0(25) + 0.02, 0.4)                                                   # the biggest ding
-put(sfx, creak(0.6, 360), S0(26), 0.3); put(sfx, whoosh(EL(26) - S0(26), 200, 900), S0(26) + 0.2, 0.35)          # the tray keeps coming
-for k_ in range(int((EL(28) - S0(28)) / 1.1)): crunches(S0(28) + 0.6 + k_ * 1.1, 2, 0.2, 0.3)                   # all four of us
-put(sfx, cricket(EL(33) - S0(30)), S0(30), 0.08)
-put(sfx, chime(2637, 0.6), S0(34) + 0.03, 0.35)                                                                    # a very small ding
-crunches(S0(35) + 0.1, 2, 0.2, 0.35)
-put(sfx, pop(700), EL(36) + 0.25, 0.3)
+SH = lambda i, w=None, nth=0: (wt(i, w, nth) - 0.05) if w else (LN[i]['start'] - 0.06)        # when a shot starts (as shots.js cuts it)
+def plop(f=180, dur=0.3): n = int(dur * SR); t = np.arange(n) / SR; ff = f * (1 + 2.5 * np.exp(-t / 0.04)); ph = 2 * np.pi * np.cumsum(ff) / SR; return np.sin(ph) * np.exp(-t / 0.08) * np.minimum(1, t / 0.003)
+def pour(dur): n = int(dur * SR); x = rng.standard_normal(n); y = np.convolve(x, np.ones(6) / 6, 'same') - np.convolve(x, np.ones(40) / 40, 'same'); t = np.arange(n) / SR; return y * np.minimum(1, t / 0.15) * np.minimum(1, (dur - t) / 0.2) * (0.8 + 0.2 * np.sin(2 * np.pi * 7 * t))
+def bubbles(dur, rate=5):
+    n = int(dur * SR); out = np.zeros(n)
+    for k_ in range(int(dur * rate)):
+        i = int(rng.random() * max(1, n - SR // 3)); b_ = plop(140 + rng.random() * 160, 0.18); out[i:i + len(b_)] += b_[:n - i] * (0.3 + 0.4 * rng.random())
+    return out
+def slurp(dur=0.35): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); y = x - np.convolve(x, np.ones(4) / 4, 'same'); f = 0.5 + 0.5 * np.sin(np.pi * t / dur); return y * f * (0.5 + 0.5 * np.sin(2 * np.pi * 18 * t)) * 0.8
+def clonk(): n = int(1.2 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * 196 * t) + 0.7 * np.sin(2 * np.pi * 523 * t) + 0.4 * np.sin(2 * np.pi * 1187 * t)) * np.exp(-t / 0.35)
+def scrape(dur): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); y = x - np.convolve(x, np.ones(2) / 2, 'same'); return y * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 1.6 * t))) * np.minimum(1, t / 0.05) * np.minimum(1, (dur - t) / 0.1)
+def squeak(): n = int(0.18 * SR); t = np.arange(n) / SR; f = 1500 + 600 * np.sin(np.pi * t / 0.18); ph = 2 * np.pi * np.cumsum(f) / SR; return np.sin(ph) * np.sin(np.pi * t / 0.18) * 0.6
+def clap(): n = int(0.09 * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); return (x - np.convolve(x, np.ones(3) / 3, 'same')) * np.exp(-t / 0.018)
+def eats(t0, t1, rate, ph0=0.0, vol=0.35):                                                    # a slurp each time the spoon reaches the mouth (eatAt: u = t * rate, mouth at u = 0.45)
+    k_ = 0
+    while True:
+        tt = t0 + (0.45 + k_ - ph0) / rate
+        if tt > t1: break
+        if tt > t0: put(sfx, slurp(0.3), tt, vol)
+        k_ += 1
+# 0 the town, then the pot bubbling while the cook stirs
+steps(SH(0) + 0.2, SH(0, 'soup') - 0.1, 0.42, 0.12, 110)
+for (a_, b_) in [(SH(0, 'soup'), SH(2, 'bucket')), (SH(6), SH(7, 'nobody') + 3.0)]: put(sfx, bubbles(b_ - a_, 4), a_, 0.22)
+put(sfx, pour(SH(2, 'carrots') - (SH(1, 'every') + 0.75)), SH(1, 'every') + 0.75, 0.35)      # the bucket of water
+for d_ in (0.55, 0.77, 0.97): put(sfx, plop(220), SH(2, 'carrots') + d_, 0.55)                # carrots
+put(sfx, plop(110, 0.45), SH(2, 'onion') + 0.6, 0.9); put(sfx, rustle(0.4), SH(2, 'onion') + 0.62, 0.25)   # the whole onion
+for k_ in range(4): put(sfx, clink(), SH(3) + 0.5 + k_ * 0.9, 0.12)                           # spoons in the lunchroom
+put(sfx, clink(), SH(8) + 1.4, 0.45)                                                           # Dash puts down his spoon
+put(sfx, whoosh(0.4, 300, 1500), SH(9) + 0.05, 0.2)
+put(sfx, bubbles(2.5, 3), SH(10), 0.2)
+put(sfx, thud(90, 0.25), SH(13, 'gave') + 0.2, 0.3)
+eats(SH(14), SH(14, 'tuesday'), 0.9); eats(SH(14, 'tuesday'), SH(15), 1.0)                     # Monday, Tuesday
+eats(SH(15), SH(15, 'stack'), 1.2); eats(SH(15, 'stack'), SH(17), 1.2, vol=0.25)
+for k_ in range(6): put(sfx, clink(), SH(15, 'stack') + 0.2 + k_ * 0.12, 0.18)                # the tower of bowls
+for tt in np.arange(SH(17, 'chanting'), SH(19), 0.35): put(sfx, clap(), tt, 0.35)            # the whole lunchroom clapping
+steps(SH(19) + 0.2, SH(19) + 1.4, 0.45, 0.12, 105)
+put(sfx, sweep(300, 120, SH(21) - SH(20, 'watched')), SH(20, 'watched'), 0.12)               # the soup goes down
+put(sfx, chime(1320, 0.6), EW(22, 'pointed') + 0.1, 0.18)
+put(sfx, whoosh(0.5, 200, 900), SH(25) + 0.1, 0.25); put(sfx, clonk(), EW(25, 'clonk') - 0.05, 0.9); put(sfx, thud(70, 0.3), EW(25, 'clonk') - 0.05, 0.5)   # the ladle hits the bottom
+put(sfx, scrape(SH(29, 'ate') - SH(29, 'scraped') - 0.1), SH(29, 'scraped') + 0.05, 0.3)       # scraping the very last spoonful
+put(sfx, slurp(0.5), SH(29, 'ate') + 0.467 * (SH(30) - SH(29, 'ate') - 0.2) - 0.1, 0.35)
+put(sfx, whoosh(0.7, 200, 1000), SH(30) + 0.3, 0.25); put(sfx, plop(300, 0.2), SH(30) + 1.2, 0.2)
+put(sfx, rustle(0.8), SH(32) + 0.1, 0.4)                                                         # Dash peels the note off and opens it
+put(sfx, rustle(0.4), SH(33), 0.25)
+put(sfx, rustle(0.5), SH(35) + 0.2, 0.3)
+for tt in np.arange(SH(36) + 0.2, SH(36, 'monday') - 0.2, 0.35): put(sfx, squeak(), tt, 0.25)   # scrubbing all weekend
+put(sfx, chime(2637, 1.2), SH(36, 'monday') + 0.2, 0.4); put(sfx, chime(3520, 1.0), SH(36, 'monday') + 0.5, 0.3)   # shiny
+put(sfx, bubbles(SH(37, 'grandma') - SH(37), 4), SH(37), 0.2)
+put(sfx, slurp(0.4), SH(37, 'grandma') + 0.522 * (SH(38) - SH(37, 'grandma')) - 0.1, 0.3)
+put(sfx, pop(700), EL(38) + 0.25, 0.3)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope
