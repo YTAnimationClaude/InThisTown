@@ -90,7 +90,7 @@ const SKX = 84.6, SKZ = -9.0, DKX = 88.4, DKZ = -9.2;
 const schoolKids = (fm = 'smile', fd = 'flat') => { A(milo, SKX, SKZ, 0.7, SW); A(dash, DKX, DKZ, -0.7, SW); face(milo, fm); face(dash, fd); };
 const MAILX = (t, x0, v = 2.2) => x0 + t * v;
 function mailWalks(x, t, z = 8.4, ry = -PI / 2, f = 'smile', env = true) { A(mail, x, z, ry, SW); walkP(mail, t, 4.6, 0.34); face(mail, f); if (env) { const h = handW(mail, mail.aR); holdAt(ENV_TOWN, h, V3(0, -1, 0), side(mail)); } return mail; }
-function capTouch(c, k) { k = Math.min(1, k); const h = wpos(c.neck); const tip = h.clone().add(V3(0, 1.55, 0)).add(fwd(c).multiplyScalar(1.4)).add(side(c).multiplyScalar(-1.2)), mid = h.clone().add(V3(0, 0.3, 0)).add(fwd(c).multiplyScalar(1.9)).add(side(c).multiplyScalar(-1.8));
+function capTouch(c, k) { k = Math.min(1, k); const h = wpos(c.neck); const tip = h.clone().add(V3(0, 1.25, 0)).add(fwd(c).multiplyScalar(1.75)).add(side(c).multiplyScalar(-1.1)), mid = h.clone().add(V3(0, 0.6, 0)).add(fwd(c).multiplyScalar(1.9)).add(side(c).multiplyScalar(-2.3));
   const rest = handW(c, c.aL); reach(c, c.aL, k < 0.5 ? rest.lerp(mid, sm(k * 2)) : mid.lerp(tip, sm(k * 2 - 1))); }
 
 // ======================================================================================================
@@ -205,7 +205,7 @@ S(28, (t, d) => { md('dusk'); gate('flat', 'happy'); mail.neck.rotation.x = 0.12
 S(29, (t, d) => { md('dusk'); gate('happy', 'smile'); milo.neck.rotation.x = 0.25 * pulse(t, 0.1, 0.5); cu(milo, t, d, { dist: 6.2, yaw: 0.9, push: 0.4 }); });
 S(29, (t, d) => { bedroom(); inBed('sleep'); const h = wpos(milo.neck).add(V3(0, 0, -0.75)); push([h.x, h.y + 6.6, h.z + 1.8, h.x, h.y, h.z + 0.5, 44], [h.x, h.y + 6.0, h.z + 1.6, h.x, h.y, h.z + 0.5, 44], t, d); }, 'night');
 // 30 When I woke up, it was Wednesday. Neighbours, kids, noise. Like nothing had happened.
-S(30, (t, d) => { md('inday'); WDAY.visible = true; inBed(_T > LN[30].start + 0.5 ? 'shock' : 'sleep'); const h = wpos(milo.neck).add(V3(0, 0, -0.75)); push([h.x, h.y + 6.6, h.z + 1.8, h.x, h.y, h.z + 0.5, 44], [h.x, h.y + 6.0, h.z + 1.6, h.x, h.y, h.z + 0.5, 44], t, d); });
+S(30, (t, d) => { md('inday'); WDAY.visible = true; inBed(_T > LN[30].start + 0.25 ? 'shock' : 'sleep'); const h = wpos(milo.neck).add(V3(0, 0, -0.75)); push([h.x, h.y + 6.6, h.z + 1.8, h.x, h.y, h.z + 0.5, 44], [h.x, h.y + 6.0, h.z + 1.6, h.x, h.y, h.z + 0.5, 44], t, d); });
 S(30, (t, d) => { dayAt(); shadowHalf = 60; busy(_T); A(gran, -14, -9.0, 0.3, SW); face(gran, 'smile'); push([-20, 9, 14, -2, 2.4, -6, 54], [-18.6, 8.6, 13, -2, 2.4, -6, 54], t, d); }, 'Neighbours');
 S(30, (t, d) => { md('inday'); SUN1.visible = true; A(mom, 399.0, -4.6, 0.25, 0); face(mom, 'happy'); A(mochi, 402.4, -3.0, -0.4, 0); face(mochi, 'happy'); mochi.air = Math.abs(sin(t * 8)) * 0.5; push([400.0, 6.8, 9.6, 400.0, 5.4, -4.5, 56], [400.0, 6.7, 8.8, 400.0, 5.4, -4.5, 56], t, d); }, 'Like');
 // 31 Outside school, Dash gave me a funny look.
@@ -217,7 +217,7 @@ S(33, (t, d) => { dayAt(); schoolKids('happy', 'flat'); cu(milo, t, d, { dist: 6
 // 34 Across the street, the mailman was on his round. He didn't look up. He just touched his cap.
 const mailX34 = (T) => 92 - (T - LN[34].start) * 1.4;
 S(34, (t, d) => { dayAt(); shadowHalf = 60; schoolKids('smile', 'flat'); milo.neck.rotation.y = -0.5; dash.neck.rotation.y = 0.6; mailWalks(mailX34(_T), _T, 8.4, -PI / 2, 'smile'); push([80.0, 6.5, -19.0, 89.5, 3.6, 8.4, 50], [80.4, 6.4, -18.5, 89.5, 3.6, 8.4, 50], t, d); });
-S(34, (t, d) => { dayAt(); shadowHalf = 40; const T0 = WT(34, 'touched'); mailWalks(mailX34(_T), _T, 8.4, -PI / 2, 'smile'); capTouch(mail, pulse(_T, T0 - 0.1, 1.2) * 1.6); cu(mail, t, d, { dist: 8.0, yaw: -0.55, push: 0.3 }); }, 'touched');
+S(34, (t, d) => { dayAt(); shadowHalf = 40; const T0 = WT(34, 'touched'); mailWalks(mailX34(_T), _T, 8.4, -PI / 2, 'smile'); capTouch(mail, pulse(_T, T0 - 0.1, 1.0) * 1.8); cu(mail, t, d, { dist: 8.0, yaw: -0.15, push: 0.3, up: 0.4 }); }, 'touched');
 // 35 And now, every Monday night, I leave a sandwich in our mailbox. Tuesdays are long, and Gerald eats everything.
 const EV35 = { open: WT(35, 'leave') - 0.3, act: WT(35, 'sandwich') + 0.25, close: WT(35, 'mailbox') + 0.4, put: SANDW };
 S(35, (t, d) => { night(); MBSPOT.intensity = 160; boxAct(milo, _T, EV35); face(milo, 'smile'); push([-7.0, 5.6, 13.4, -4.4, 4.0, 8.4, 46], [-6.8, 5.5, 13.0, -4.4, 4.0, 8.4, 44], t, d); });
