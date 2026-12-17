@@ -20,7 +20,7 @@ L = [  # id, speaker, text, gap after (s), optional {say: text actually spoken, 
  (13, 'milo', 'Outside, the whole street was empty. No neighbours. No kids. Nobody.', 0.30),
  (14, 'milo', 'Then I heard somebody whistling.', 0.30),
  (15, 'milo', 'It was the mailman, strolling right down the middle of the road.', 0.20),
- (16, 'mailman', "Well, well. Good morning, Milo. You're up.", 0.25),
+ (16, 'mailman', "Well, well. Good morning, Milo. You're up.", 0.25, {'fx': 'atrim=end=1.40,afade=t=out:st=1.30:d=0.10'}),   # a click after "up" (stutter check)
  (17, 'milo', 'Where is everybody? What day is it?', 0.20),
  (18, 'mailman', 'Tuesday, son. My day.', 0.25),
  (19, 'milo', 'Your day?', 0.25),
