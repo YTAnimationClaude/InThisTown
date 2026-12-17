@@ -800,12 +800,15 @@ def uploads(http=None):
         if not page:
             break
     for k in range(0, len(ids), 50):
-        _, _, r = http.request("GET", "https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails"
+        _, _, r = http.request("GET", "https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails,statistics"
                                f"&id={','.join(ids[k:k + 50])}", headers=yt.auth)
         for v in r.get("items", []):
             st = v["status"]
             when = st.get("publishAt") or v["snippet"]["publishedAt"]
             print(f"UPLOAD\t{v['id']}\t{when}\t{st['privacyStatus']}\t{v['contentDetails']['duration']}\t{v['snippet']['title']}")
+            stt = v.get("statistics", {})
+            print(f"STATS\t{v['id']}\tviews={stt.get('viewCount', '?')}\tlikes={stt.get('likeCount', '?')}"
+                  f"\tcomments={stt.get('commentCount', '?')}")
     print(f"{len(ids)} videos")
 
 
