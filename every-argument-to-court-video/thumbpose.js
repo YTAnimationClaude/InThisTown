@@ -1,7 +1,7 @@
 
 // ---------- thumbnail pose (scene_thumb.js only) ----------
-window.thumb = () => { animate(0); cast = []; ALL.forEach(c => { c.root.visible = false; }); capEl.style.display = 'none'; oreset();
-  md('court'); judgeAt('flat', 0.9); gallery(0, [], { f: 'shock' });
-  A(milo, CX - 2.2, -8.6, PI + 0.5, 0); face(milo, 'shock'); A(mochi, CX + 2.2, -8.6, PI - 0.5, 0); face(mochi, 'shock'); pointP(milo, -1.45); pointP(mochi, -1.45); milo.aR.sh.rotation.y = 0.5; mochi.aR.sh.rotation.y = -0.5;
-  put(SLICE, CX, 2.81, -11.3, 0.4);
-  cam([600, 6.6, -1.5, 600, 5.6, -16, 50]); cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return 'ok'; };
+window.thumb = () => { animate(0); farHidden.forEach(o => { o.visible = true; }); farHidden = []; cast = []; ALL.forEach(c => { c.root.visible = false; }); capEl.style.display = 'none'; oreset();
+  md('court'); NAMECARDS.visible = true; judgeAt('shock', 0.95); gallery(0, [], { f: 'shock' });
+  A(milo, CX - 3.3, -9.2, 0.9, 0); face(milo, 'talk'); A(mochi, CX + 3.3, -9.2, -0.9, 0); face(mochi, 'shock'); pointP(milo, -1.85); mochi.aL.sh.rotation.set(-1.85, 0, -0.1); mochi.aL.el.rotation.set(-0.05, 0, 0);
+  put(SLICE, CX, 2.81, -11.5, 0.9);
+  cam([600, 8.2, 3.0, 600, 4.9, -13, 46]); cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return 'ok'; };

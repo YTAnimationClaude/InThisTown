@@ -53,7 +53,7 @@ function reach(c, arm, F, grip = [0, -0.85, 0], pole = [0.8, -0.6, -0.1]) { cons
 function upright(o, c) { o.parent.updateWorldMatrix(true, false); o.parent.getWorldQuaternion(_rq); _rq2.setFromAxisAngle(new THREE.Vector3(0, 1, 0), c.root.rotation.y); o.quaternion.copy(_rq.invert().multiply(_rq2)); }
 
 // ---------- pie, plates, crumbs ----------
-const PLR = 0.95;
+const PLR = 1.15;
 const PLATEM = M('#fbfbf8', { roughness: 0.28 }), RIMM = M('#c8553d', { roughness: 0.35 });
 function mkPlate(r = PLR) { const g = new THREE.Group();
   g.add(lathe([[0, 0], [r * 0.6, 0], [r * 0.64, 0.015], [r * 0.68, 0.045], [r - 0.05, 0.09], [r, 0.11], [r - 0.012, 0.125], [r - 0.06, 0.115], [r * 0.68, 0.07], [r * 0.64, 0.058], [0, 0.058]], 72, PLATEM));
@@ -75,7 +75,7 @@ function crumbs(parent, n, rx, rz, seed, s = 1, y = 0) { const r = rng(seed); fo
 // the last slice, on its plate
 const SLICE = new THREE.Group(); scene.add(SLICE); SLICE.add(mkPlate()); { const p = mkPie(0.85, 0.75); p.position.set(-0.32, 0.06, 0.28); p.rotation.y = 0.2; SLICE.add(p); }
 // exhibit A: the same plate, crumbs and a red smear
-const CRUMBPLATE = new THREE.Group(); scene.add(CRUMBPLATE); CRUMBPLATE.add(mkPlate()); crumbs(CRUMBPLATE, 70, 0.45, 0.45, 5, 0.55, 0.06);
+const CRUMBPLATE = new THREE.Group(); scene.add(CRUMBPLATE); CRUMBPLATE.add(mkPlate(1.35));      // shown at 0.85 scale on the shelf, so it matches the slice's plate there crumbs(CRUMBPLATE, 70, 0.45, 0.45, 5, 0.55, 0.06);
 { const sm = new THREE.Mesh(new THREE.CircleGeometry(0.22, 24), M('#8e0f24', { roughness: 0.3 })); sm.rotation.x = -PI / 2; sm.scale.set(1.6, 0.7, 1); sm.position.set(0.12, 0.062, -0.1); CRUMBPLATE.add(sm); }
 // the new pie: whole, then two halves on two plates
 const WHOLE = new THREE.Group(); scene.add(WHOLE); { const tin = lathe([[0, 0], [1.05, 0], [1.2, 0.3], [1.26, 0.32], [1.2, 0.34], [1.05, 0.04], [0, 0.04]], 64, M('#b9bcc6', { metalness: 0.6, roughness: 0.35 })); WHOLE.add(tin); const p = mkPie(1.12, TAU - 0.001); p.position.y = 0.04; WHOLE.add(p); }

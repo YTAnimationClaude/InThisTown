@@ -34,7 +34,7 @@ function gallery(t, skip = [], o = {}) { const S1 = new Set(skip); const put2 = 
   if (!S1.has(gran)) { if (o.knit === false) { sit(gran, 594.5, 3.0, o.gf || 'smile'); } else granKnits(t); }
   put2(t1, 590, 3.0); put2(walker, 605.5, 3.0); put2(mail, 610, 3.0); put2(k1, 585.5, 7.6); put2(t2, 594.5, 7.6); put2(painter, 590, 7.6); put2(k2, 605.5, 7.6); put2(dash, 610, 7.6);
   if (!S1.has(walker)) disguise(false, false); }
-function cheer(c, t, ph = 0) { armsUpP(c, 1, sin(t * 9 + ph) * 0.18); for (const [l, s] of [[c.aR, 1], [c.aL, -1]]) l.sh.rotation.z = s * (0.22 + sin(t * 9 + ph) * 0.06); face(c, 'happy'); }
+function cheer(c, t, ph = 0) { armsUpP(c, 1, 0.25 + sin(t * 9 + ph) * 0.15); for (const [l, s] of [[c.aR, 1], [c.aL, -1]]) l.sh.rotation.z = s * (0.04 + sin(t * 9 + ph) * 0.02); face(c, 'happy'); }
 const courtWide = (t, d, a = [600, 10.5, 17, 600, 4.6, -16, 52], b = [600, 10, 15.5, 600, 4.6, -16, 52]) => push(a, b, t, d);
 const judgeCam = (t, d, o = {}) => cu(judge, t, d, { dist: 8.6, yaw: 0, fov: 38, ty: -0.4, push: 0.6, ...o });
 function trial(t, f = {}) { md('court'); NAMECARDS.visible = true; judgeAt(f.j || 'smile', f.k || 0); atTable(milo, LEFTX - 2.3, f.milo || 'smile'); atTable(zara, LEFTX + 2.3, f.zara || 'smile'); atTable(mochi, RIGHTX, f.mochi || 'flat'); MPAPER.visible = true; put(MPAPER, RIGHTX + 1.4, 2.81, -7.4, 0.2); }
@@ -45,17 +45,17 @@ const CHX = 30;
 function walkTo(c, x0, z0, x1, z1, t, d, f = 'smile') { const k = Math.min(1, t / d), x = lerp(x0, x1, k), z = lerp(z0, z1, k); A(c, x, z, Math.atan2(x1 - x0, z1 - z0), 0.3); walkP(c, t, 5, 0.4); face(c, f); return c; }
 
 // ---------- Milo's house ----------
-const SHELF = V(SHELFX, 7.71, -7.35);
+const SHELF = V(SHELFX, 7.71, -6.82);
 const kidsAtTable = (mf = 'smile', kf = 'smile', z = -2.6) => { A(milo, TBX - 2.2, z, 0, 0); face(milo, mf); A(mochi, TBX + 2.2, z, 0, 0); face(mochi, kf); };
 // Mom (or the judge, at midnight) puts the slice on the top shelf / reaches for it with her right hand
 // k: 0 = the plate held out over the shelf's front edge (above her head), 1 = pushed home
-function toShelf(c, k = 1) { A(c, SHELFX - 1.6, -4.4, PI, 0); c.root.updateMatrixWorld(true); const F = V(SHELFX - 0.25, 7.86, lerp(-5.3, -5.95, k)); reach(c, c.aL, F); put(SLICE, F.x + 0.25, SHELF.y, F.z - 1.4); }
+function toShelf(c, k = 1) { A(c, SHELFX - 1.6, -4.4, PI, 0); c.root.updateMatrixWorld(true); const F = V(SHELFX - 0.25, 7.86, lerp(-4.6, -5.17, k)); reach(c, c.aL, F); put(SLICE, F.x + 0.25, SHELF.y, F.z - 1.65); }
 
 // 0 In this town, every argument goes to court. Even the small ones.
 S(0, (t, d, wt) => { md('day'); push([22, 3.2, 12, 30, 9.5, -20, 50], [24, 3.6, 8, 30, 9.5, -20, 46], t, d); walkTo(t1, 19.5, -9.4, 26, -9.4, t + 1, 6); walkTo(k2, 38, -8.6, 33, -8.6, t + 1.4, 6); });
-const marbleKids = (f = 'shock') => { A(k1, CX - 2.1, -9.35, PI, 0); face(k1, f); A(k2, CX + 2.1, -9.35, PI, 0); face(k2, f); put(MARBLE, CX, 2.97, -11.2); };
+const marbleKids = (f = 'shock') => { A(k1, CX - 2.35, -9.35, PI, 0); face(k1, f); A(k2, CX + 2.35, -9.35, PI, 0); face(k2, f); put(MARBLE, CX, 2.97, -11.2); };
 S(0, (t, d) => { md('court'); judgeAt('flat', bangK(t, [0.55])); marbleKids(); gallery(t, [k1, k2]); push([600, 6.4, -8.6, 600, 6.6, -20.8, 50], [600, 6.5, -9.8, 600, 6.6, -20.8, 46], t, d); }, 'court');
-S(0, (t, d) => { md('court'); judgeAt('flat'); marbleKids('flat'); k1.aL.sh.rotation.set(-1.3, 0, -0.1); k2.aR.sh.rotation.set(-1.3, 0, 0.1); gallery(t, [k1, k2]);
+S(0, (t, d) => { md('court'); judgeAt('flat'); marbleKids('flat'); k1.aL.sh.rotation.set(-1.52, 0, -0.06); k2.aR.sh.rotation.set(-1.52, 0, 0.06); gallery(t, [k1, k2]);
   push([604.5, 7.6, -19.8, 600, 3.6, -9.2, 58], [604.2, 7.4, -19.4, 600, 3.6, -9.2, 56], t, d); }, 'Even');
 // 1 The courthouse is right next to the bakery, and it is never, ever empty.
 S(1, (t, d) => { md('day'); push([4, 6.5, 12, 6, 6.5, -20, 46], [22, 6.5, 12, 30, 7, -20, 46], t, d); walkTo(t2, 22, -9.4, 28, -9.4, t, 5.5); walkTo(mail, 41, -7.6, 35, -7.6, t + 1.2, 6); });
@@ -72,7 +72,7 @@ S(4, (t, d) => { case2(t); zara.aR.sh.rotation.set(-1.5, 0.55 * ramp(t, 0.4, 0.3
 // 5 Eleven pushes is not a crime.
 S(5, (t, d) => { case2(t); dash.neck.rotation.z = 0.1; spreadA(dash, 0.5); cu(dash, t, d, { dist: 6.8, yaw: -0.2 }); });
 // 6 The limit is ten, Dash.
-S(6, (t, d) => { case2(t, 'flat'); zara.aR.sh.rotation.set(-1.8, 0, 0.75); zara.aR.el.rotation.x = -0.1; cu(zara, t, d, { dist: 6.8, yaw: 0.25, ty: 0.3 }); });
+S(6, (t, d) => { case2(t, 'flat'); for (const [l, sg] of [[zara.aR, 1], [zara.aL, -1]]) { l.sh.rotation.set(-1.25, 0, -sg * 0.03); l.el.rotation.x = -0.7; } cu(zara, t, d, { dist: 6.8, yaw: 0.25, ty: 0.3 }); });
 // 106 Grandma once sued the rain. She won.
 const rainGran = (t, f = 'smile') => { md('rain'); A(gran, CHX + 1, -9.4, 0.2, 0.3); face(gran, f); gran.aR.sh.rotation.set(-0.35, 0, 0.55); gran.aR.el.rotation.set(-0.7, 0, 0); UMB.visible = true; UMB.rotation.set(1.105, 0, -0.513); };
 S(106, (t, d) => { rainGran(t); push([CHX - 5, 4.6, 6, CHX + 1, 5.5, -14, 48], [CHX - 4, 4.6, 4.5, CHX + 1, 5.5, -14, 48], t, d); });
@@ -96,17 +96,17 @@ const tug = (t) => { room(); put(SLICE, TBX, TBY + 0.01, TBZ - 0.1, 0.4); kidsAt
 S(12, (t, d) => { tug(t); cu(mochi, t, d, { dist: 6.4, yaw: -0.35, ty: -0.2 }); });
 S(13, (t, d) => { tug(t); cu(milo, t, d, { dist: 6.4, yaw: 0.35, ty: -0.2 }); });
 // 14 We were still yelling at bedtime. So Mom put the pie on the top shelf, and said we'd settle it in the morning. In court.
-S(14, (t, d) => { md('evening'); lampLight.intensity = 40; curtains(1); put(SLICE, TBX, TBY + 0.01, TBZ - 0.1, 0.4); kidsAtTable('shock', 'shock', -2.9); for (const [c, s] of [[milo, 1], [mochi, -1]]) { c.root.rotation.y = s * 0.25; c.air = Math.abs(sin(t * 9 + s)) * 0.18; armsUpP(c, 0.35 + 0.08 * sin(t * 8 + s), 0); for (const l of [c.aR, c.aL]) l.el.rotation.x = -0.5; }
+S(14, (t, d) => { md('evening'); lampLight.intensity = 40; curtains(1); put(SLICE, TBX, TBY + 0.01, TBZ - 0.1, 0.4); kidsAtTable('shock', 'shock', -2.9); milo.root.position.x -= 0.4; mochi.root.position.x += 0.4; for (const [c, s] of [[milo, 1], [mochi, -1]]) { c.air = Math.abs(sin(t * 9 + s)) * 0.18; armsUpP(c, 0.55 + 0.06 * sin(t * 8 + s), 0); for (const l of [c.aR, c.aL]) l.el.rotation.x = -0.5; }
   push([404, 6.2, 11, 404, 4.4, -2.6, 48], [404, 6, 9.6, 404, 4.4, -2.6, 46], t, d); });
 S(14, (t, d) => { md('evening'); lampLight.intensity = 40; curtains(1); toShelf(mom, sm(t / (d * 0.7))); face(mom, 'flat');
   push([406.2, 6.4, -2.6, 412.8, 6.8, -6.4, 50], [406.6, 6.4, -3.0, 412.8, 6.8, -6.4, 50], t, d); }, 'So');
 S(14, (t, d) => { md('evening'); lampLight.intensity = 40; curtains(1); put(SLICE, SHELF.x, SHELF.y, SHELF.z); A(mom, SHELFX - 0.6, -4.6, 0.5, 0); face(mom, 'flat'); mom.aR.sh.rotation.set(-1.5, 0, 0.15); mom.aR.el.rotation.x = -0.1; cu(mom, t, d, { dist: 7.4, yaw: -0.6, ty: 0.1 }); }, 'court');
 // 15 But in the morning, the pie was gone. All that was left was a plate of crumbs.
 const morningKids = (f = 'shock') => { A(milo, 409.4, -3.2, 0.15, 0); face(milo, f); A(mochi, 413.8, -3.2, -0.15, 0); face(mochi, f); };
-S(15, (t, d) => { room(); put(CRUMBPLATE, SHELF.x, SHELF.y, SHELF.z); morningKids(); push([411.6, 5.6, 8.6, 411.6, 5.8, -5, 50], [411.6, 5.6, 7.4, 411.6, 5.8, -5, 50], t, d); });
-S(15, (t, d) => { room(); put(CRUMBPLATE, SHELF.x, SHELF.y, SHELF.z); morningKids(); push([412.6, 9.6, -3.9, SHELF.x, SHELF.y, SHELF.z, 36], [412.7, 9.3, -4.6, SHELF.x, SHELF.y, SHELF.z, 34], t, d); }, 'All');
+S(15, (t, d) => { room(); put(CRUMBPLATE, SHELF.x, SHELF.y, SHELF.z, 0, 0.852); morningKids(); push([411.6, 5.6, 8.6, 411.6, 5.8, -5, 50], [411.6, 5.6, 7.4, 411.6, 5.8, -5, 50], t, d); });
+S(15, (t, d) => { room(); put(CRUMBPLATE, SHELF.x, SHELF.y, SHELF.z, 0, 0.852); morningKids(); push([412.6, 9.6, -3.9, SHELF.x, SHELF.y, SHELF.z, 36], [412.7, 9.3, -4.6, SHELF.x, SHELF.y, SHELF.z, 34], t, d); }, 'All');
 // 16 He ate it!   17 She ate it!
-const accuse = (who) => { room(); put(CRUMBPLATE, SHELF.x, SHELF.y, SHELF.z); A(milo, 406.6, -3.8, PI / 2, 0); face(milo, who === milo ? 'talk' : 'shock'); A(mochi, 411.6, -3.8, -PI / 2, 0); face(mochi, who === mochi ? 'shock' : 'flat'); pointP(who, -1.55); };
+const accuse = (who) => { room(); put(CRUMBPLATE, SHELF.x, SHELF.y, SHELF.z, 0, 0.852); A(milo, 406.6, -3.8, PI / 2, 0); face(milo, who === milo ? 'talk' : 'shock'); A(mochi, 411.6, -3.8, -PI / 2, 0); face(mochi, who === mochi ? 'shock' : 'flat'); pointP(who, -1.55); };
 S(16, (t, d) => { accuse(mochi); mochi.air = Math.abs(sin(t * 10)) * 0.15; cu(mochi, t, d, { dist: 6.6, yaw: 0.55, ty: -0.2 }); });
 S(17, (t, d) => { accuse(milo); milo.air = Math.abs(sin(t * 10)) * 0.15; cu(milo, t, d, { dist: 6.6, yaw: -0.55, ty: -0.2 }); });
 // 18 So at nine o'clock sharp, it was Milo versus Mochi. The whole town came to watch. Grandma brought her knitting.
@@ -125,7 +125,7 @@ S(121, (t, d) => { trial(t, { mochi: 'flat' }); plateOnExhibit(); gallery(t); CR
 S(20, (t, d) => { trial(t, { j: 'talk' }); plateOnExhibit(); gallery(t); judge.aL.sh.rotation.set(-1.2, 0, -0.5); judge.aL.el.rotation.x = -0.2; push([600, 10.4, 17.2, 600, 4.6, -14, 54], [600, 10, 15.4, 600, 4.6, -14, 52], t, d); });
 // 21 Zara held up the plate. Crumbs. Cherry crumbs.
 // Zara holds the plate by its rim, one fist on each side
-function holdPlate(t, k = 1) { const y = lerp(2.81, 4.45, k), z = lerp(-11.5, -10.5, k); put(CRUMBPLATE, CX, y, z); A(zara, CX, -8.7, PI, 0); face(zara, 'smile'); zara.root.updateMatrixWorld(true); reach(zara, zara.aR, V(CX - 1.46, y + 0.06, z), [0, -0.85, 0], [0.3, -0.9, 0]); reach(zara, zara.aL, V(CX + 1.46, y + 0.06, z), [0, -0.85, 0], [0.3, -0.9, 0]); }
+function holdPlate(t, k = 1) { const y = lerp(2.81, 4.45, k), z = lerp(-11.5, -10.5, k); put(CRUMBPLATE, CX, y, z); A(zara, CX, -8.7, PI, 0); face(zara, 'smile'); zara.root.updateMatrixWorld(true); reach(zara, zara.aR, V(CX - 1.86, y + 0.08, z), [0, -0.85, 0], [0.5, -0.8, 0]); reach(zara, zara.aL, V(CX + 1.86, y + 0.08, z), [0, -0.85, 0], [0.5, -0.8, 0]); }
 S(21, (t, d) => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3); atTable(mochi, RIGHTX, 'flat'); gallery(t); holdPlate(t, 0.55 + 0.45 * sm((t - 0.1) / 0.8)); push([600, 7.2, -16, 600, 4.4, -6, 52], [600, 7, -15, 600, 4.4, -6, 50], t, d); });
 S(21, (t, d) => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3); atTable(mochi, RIGHTX, 'flat'); gallery(t); holdPlate(t, 1); push([600, 7.4, -12.8, CX, 4.5, -10.4, 34], [600, 7.0, -12.2, CX, 4.5, -10.4, 30], t, d); }, 'Crumbs');
 // 22 Your Honor, my client was asleep by eight. He snores. Everybody knows he snores.
@@ -151,7 +151,7 @@ S(26, (t, d) => { trial(t); plateOnExhibit(); gallery(t, [dash], { knit: false, 
 S(26, (t, d) => { trial(t, { mochi: 'shock', milo: 'shock' }); plateOnExhibit(); gallery(t, [dash], { f: 'shock' }); witness('shock'); milo.neck.rotation.y = -0.5 * ramp(t, 0.1, 0.3); mochi.neck.rotation.y = 0.5 * ramp(t, 0.1, 0.3); push([607.6, 8.4, -2.0, 592.2, 5.0, -4.6, 40], [607.4, 8.3, -2.4, 592.2, 5.0, -4.6, 40], t, d); }, 'Mochi');
 // 27 Zara followed the crumbs. Across the floor. Up the steps. All the way to the judge's sleeve.
 const trailScene = (t, zx, zz, ry, f = 'smile') => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3, 'shock'); atTable(mochi, RIGHTX, 'shock'); gallery(t, [dash], { f: 'shock' }); witness('shock'); put(CRUMBPLATE, CX + 0.2, 2.81, -11.5); TRAIL.visible = true; A(zara, zx, zz, ry, 0); face(zara, f); zara.neck.rotation.x = 0.4; };
-S(27, (t, d) => { trailScene(t, CX + 0.2, -9.4, PI - 0.2); push([607.0, 5.6, -13.6, 601.0, 2.4, -9.4, 50], [606.6, 5.4, -13.2, 601.0, 2.4, -9.4, 50], t, d); });
+S(27, (t, d) => { trailScene(t, CX + 0.2, -9.15, PI - 0.2); push([607.0, 5.6, -13.6, 601.0, 2.4, -9.4, 50], [606.6, 5.4, -13.2, 601.0, 2.4, -9.4, 50], t, d); });
 S(27, (t, d) => { const k = sm(t / d); trailScene(t, lerp(CX + 5.5, CX + 10.5, k), lerp(-11.6, -15.0, k), PI - 0.97); walkP(zara, t, 4.5, 0.3); push([CX + 13.5, 2.6, -17.4, CX + 6, 1.4, -12.2, 52], [CX + 13.3, 2.5, -17.2, CX + 6, 1.4, -12.2, 52], t, d); }, 'Across');
 S(27, (t, d) => { trailScene(t, CX + 15.0, -14.6, PI - 0.5); push([CX + 9.4, 4.4, -13.2, CX + 12.6, 1.2, -19.6, 50], [CX + 9.8, 4.6, -14.0, CX + 12.2, 1.6, -19.8, 50], t, d); }, 'Up');
 S(27, (t, d) => { trailScene(t, CX + 15.0, -14.6, PI - 0.5); const s = wpos(judge.aR.el); push([s.x + 2.6, s.y + 2.4, s.z + 0.2, s.x, s.y - 0.1, s.z + 0.6, 34], [s.x + 2.1, s.y + 2.0, s.z + 0.3, s.x, s.y - 0.1, s.z + 0.6, 32], t, d); SLEEVEC.visible = true; }, 'All');
@@ -167,10 +167,10 @@ S(30, (t, d, wt) => { trialEnd(t, 'flat', bangK(t, [wt('guilty') + 0.3])); judge
 S(30, (t, d) => { trialEnd(t, 'smile', 0); push([600, 10.4, 17.2, 600, 5, -14, 54], [600, 10, 15.6, 600, 5, -14, 54], t, d); }, 'fines');
 function trialEnd(t, jf = 'smile', k = 0, g = {}) { md('court'); NAMECARDS.visible = true; judgeAt(jf, k); SLEEVEC.visible = true; atTable(milo, LEFTX - 2.3, g.milo || 'shock'); atTable(zara, LEFTX + 2.3, g.zara || 'smile'); atTable(mochi, RIGHTX, g.mochi || 'shock'); gallery(t, [], g); MPAPER.visible = true; put(MPAPER, RIGHTX + 1.4, 2.81, -7.4, 0.2); put(CRUMBPLATE, CX + 0.2, 2.81, -11.5); }
 // 31 Everybody clapped. Mister Pell cried a little.
-S(31, (t, d) => { trialEnd(t, 'happy', 0, { f: 'happy', milo: 'happy', mochi: 'happy' }); for (const [c, ph] of [[t1, 0], [k1, 1], [t2, 2], [painter, 3], [mail, 4], [k2, 5], [dash, 6]]) cheer(c, t, ph); push([615, 7.5, -3.5, 593, 3.4, 6.5, 54], [614.4, 7.3, -2.8, 593, 3.4, 6.5, 54], t, d); });
+S(31, (t, d) => { trialEnd(t, 'happy', 0, { f: 'happy', milo: 'happy', mochi: 'happy' }); for (const [c, ph] of [[k1, 1], [t2, 2], [painter, 3], [mail, 4], [k2, 5], [dash, 6]]) cheer(c, t, ph); push([615, 7.5, -3.5, 593, 3.4, 6.5, 54], [614.4, 7.3, -2.8, 593, 3.4, 6.5, 54], t, d); });
 S(31, (t, d) => { trialEnd(t, 'happy', 0, { f: 'happy' }); face(walker, 'sad'); TEARS.visible = true; TEARS.position.y = -0.25 * ((t * 0.8) % 1); cu(walker, t, d, { dist: 5.4, yaw: 0.15, ty: -0.2 }); }, 'Mister');
 // 131 Justice. Beautiful, beautiful justice.
-S(131, (t, d) => { trialEnd(t, 'happy', 0, { f: 'happy' }); face(walker, 'sad'); TEARS.visible = true; TEARS.position.y = -0.25 * ((t * 0.8) % 1); walker.aR.sh.rotation.set(-1.0, 0, -0.3); walker.aR.el.rotation.x = -0.7; cu(walker, t, d, { dist: 5.2, yaw: -0.1, ty: -0.2 }); });
+S(131, (t, d) => { trialEnd(t, 'happy', 0, { f: 'happy' }); face(walker, 'sad'); TEARS.visible = true; TEARS.position.y = -0.25 * ((t * 0.8) % 1); walker.aR.sh.rotation.set(-1.0, 0, 0.08); walker.aR.el.rotation.x = -0.7; cu(walker, t, d, { dist: 5.2, yaw: -0.1, ty: -0.2 }); });
 // 32 That afternoon, Mom baked a brand new cherry pie. She cut it right down the middle. With a ruler.
 const newPie = (t, mf = 'happy') => { room(); put(WHOLE, TBX, TBY + 0.01, TBZ - 0.1); A(mom, TBX + 4.4, TBZ + 0.4, -PI / 2, 0); face(mom, mf); kidsAtTable('happy', 'happy'); };
 S(32, (t, d) => { newPie(t); push([404, 7.6, 12.5, 404, 3.8, -1, 48], [404, 7.2, 10.8, 404, 3.8, -1, 46], t, d); });
