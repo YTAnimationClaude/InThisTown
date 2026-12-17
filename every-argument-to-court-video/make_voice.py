@@ -38,7 +38,7 @@ L = [  # id, speaker, text, gap after (s), optional {say: text actually spoken, 
  (27, 'milo', "Zara followed the crumbs. Across the floor. Up the steps. All the way to the judge's sleeve.", 0.45),
  (28, 'mom', 'The court... was hungry.', 0.30),
  (29, 'milo', 'Mom banged her gavel. Three more crumbs fell out.', 0.20),
- (30, 'mom', 'The court finds the court guilty. The court fines itself one pie.', 0.30),
+ (30, 'mom', 'The court finds the court guilty. The court fines itself one pie.', 0.30, {'fx': "asplit=2[a][b];[a]atrim=end=1.877[a1];[b]atrim=start=1.919,asetpts=PTS-STARTPTS[b1];[a1][b1]concat=n=2:v=0:a=1,apad=whole_len=145691"}),  # the take put a d into 'fines' (closure at 1.877-1.919 s): cut out, padded back to the same length
  (31, 'milo', 'Everybody clapped. Mister Pell cried a little.', 0.20),
  (131, 'pell', 'Justice. Beautiful, beautiful justice.', 0.30),
  (32, 'milo', 'That afternoon, Mom baked a brand new cherry pie. She cut it right down the middle. With a ruler.', 0.20),
