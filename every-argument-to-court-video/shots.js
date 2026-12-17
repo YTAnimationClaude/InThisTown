@@ -20,7 +20,7 @@ const room = () => { md('inday'); SUN1.visible = true; };
 const JZ = -20.8, JY = 2.2;
 // the gavel sits in her right fist; k = 0 resting (head on the desk side), 1 lifted high
 // forearms lie flat on the desk; k lifts the gavel arm (0 = resting, 1 = high)
-function gavelArm(k = 0) { judge.aR.sh.rotation.set(lerp(-0.77, -1.95, k), 0, 0.1); judge.aR.el.rotation.set(-0.8, 0, 0); GAVEL.visible = true; }
+function gavelArm(k = 0) { judge.aR.sh.rotation.set(lerp(-0.77, -1.5, k), 0, 0.1); judge.aR.el.rotation.set(-0.8, 0, 0); GAVEL.visible = true; }
 // hits: contact times; the hammer rises for 0.22 s, then falls for 0.1 s
 const bangK = (t, hits) => hits.reduce((a, h) => { const u = t - (h - 0.32); if (u < 0 || u > 0.32) return a; return Math.max(a, u < 0.22 ? sm(u / 0.22) : 1 - (u - 0.22) / 0.1); }, 0);
 function judgeAt(f = 'smile', k = 0) { A(judge, CX, JZ, 0, JY); face(judge, f); judge.aL.sh.rotation.set(-0.77, 0, -0.1); judge.aL.el.rotation.set(-0.8, 0, 0); gavelArm(k); return judge; }
@@ -68,11 +68,11 @@ S(3, (t, d) => { case1(t, 'shock'); armsUpP(walker, 0.55 + 0.1 * sin(t * 7)); fo
 S(3, (t, d) => { case1(t, 'shock', 'sad'); mail.neck.rotation.x = 0.2; cu(mail, t, d, { dist: 6.8, yaw: -0.3 }); }, 'All', 1);
 // 4 Zara sued Dash for taking too many turns on the swing.
 const case2 = (t, zf = 'flat', df = 'smile') => { md('court'); judgeAt('flat'); atTable(zara, RIGHTX, zf); atTable(dash, LEFTX, df); gallery(t, [dash]); };
-S(4, (t, d) => { case2(t); zara.aR.sh.rotation.set(-1.5, 0.55 * ramp(t, 0.4, 0.3), 0.1); push([612.5, 7.0, -11.5, 597.5, 4.2, -4.6, 54], [612.0, 6.9, -11.0, 597.5, 4.2, -4.6, 54], t, d); });
+S(4, (t, d) => { case2(t); zara.root.rotation.y = PI + 0.4 * ramp(t, 0.4, 0.3); zara.aR.sh.rotation.set(-1.5, 0, -0.04); push([612.5, 7.0, -11.5, 597.5, 4.2, -4.6, 54], [612.0, 6.9, -11.0, 597.5, 4.2, -4.6, 54], t, d); });
 // 5 Eleven pushes is not a crime.
 S(5, (t, d) => { case2(t); dash.neck.rotation.z = 0.1; spreadA(dash, 0.5); cu(dash, t, d, { dist: 6.8, yaw: -0.2 }); });
 // 6 The limit is ten, Dash.
-S(6, (t, d) => { case2(t, 'flat'); for (const [l, sg] of [[zara.aR, 1], [zara.aL, -1]]) { l.sh.rotation.set(-1.25, 0, -sg * 0.03); l.el.rotation.x = -0.7; } cu(zara, t, d, { dist: 6.8, yaw: 0.25, ty: 0.3 }); });
+S(6, (t, d) => { case2(t, 'flat'); zara.neck.rotation.z = 0.08; cu(zara, t, d, { dist: 6.8, yaw: 0.25, ty: 0.3 }); });
 // 106 Grandma once sued the rain. She won.
 const rainGran = (t, f = 'smile') => { md('rain'); A(gran, CHX + 1, -9.4, 0.2, 0.3); face(gran, f); gran.aR.sh.rotation.set(-0.35, 0, 0.55); gran.aR.el.rotation.set(-0.7, 0, 0); UMB.visible = true; UMB.rotation.set(1.105, 0, -0.513); };
 S(106, (t, d) => { rainGran(t); push([CHX - 5, 4.6, 6, CHX + 1, 5.5, -14, 48], [CHX - 4, 4.6, 4.5, CHX + 1, 5.5, -14, 48], t, d); });
@@ -116,7 +116,7 @@ S(18, (t, d) => { trial(t); plateOnExhibit(); gallery(t); cu(gran, t, d, { dist:
 // 19 Zara was my lawyer. Mochi was her own lawyer. She brought a crayon.
 S(19, (t, d) => { trial(t, { zara: 'happy' }); plateOnExhibit(); gallery(t); zara.aR.sh.rotation.set(-0.2, 0, 0.1); cu(zara, t, d, { dist: 7, yaw: -0.3, ty: -0.2 }); });
 S(19, (t, d) => { trial(t); plateOnExhibit(); gallery(t); cu(mochi, t, d, { dist: 8.2, yaw: 0.35, ty: -0.6, fov: 42 }); }, 'Mochi');
-S(19, (t, d) => { trial(t, { mochi: 'happy' }); plateOnExhibit(); gallery(t); CRAYON.visible = true; mochi.aR.sh.rotation.set(-2.0 * ramp(t, 0.05, 0.3), 0, 0.1); mochi.aR.el.rotation.x = -0.6 * ramp(t, 0.05, 0.3); cu(mochi, t, d, { dist: 9.6, yaw: 0.2, ty: 0.9, up: 0.6, fov: 44 }); }, 'She');
+S(19, (t, d) => { trial(t, { mochi: 'happy' }); plateOnExhibit(); gallery(t); CRAYON.visible = true; mochi.aR.sh.rotation.set(-2.0, 0, 0.1); mochi.aR.el.rotation.x = -0.6; cu(mochi, t, d, { dist: 9.6, yaw: 0.2, ty: 0.9, up: 0.6, fov: 44 }); }, 'She');
 // 119 Objection!   120 We haven't started yet.   121 Objection anyway.
 S(119, (t, d) => { trial(t, { mochi: 'shock' }); plateOnExhibit(); gallery(t); CRAYON.visible = true; mochi.aR.sh.rotation.set(-2.6, 0, 0.12); mochi.aR.el.rotation.x = -0.3; mochi.air = Math.abs(sin(t * 12)) * 0.2; cu(mochi, t, d, { dist: 9.6, yaw: 0.3, ty: 0.9, up: 0.6, fov: 44 }); });
 S(120, (t, d) => { trial(t, { j: 'flat' }); plateOnExhibit(); gallery(t); judgeCam(t, d, { dist: 7.4 }); });
@@ -124,10 +124,10 @@ S(121, (t, d) => { trial(t, { mochi: 'flat' }); plateOnExhibit(); gallery(t); CR
 // 20 The court will now look at Exhibit A.
 S(20, (t, d) => { trial(t, { j: 'talk' }); plateOnExhibit(); gallery(t); judge.aL.sh.rotation.set(-1.2, 0, -0.5); judge.aL.el.rotation.x = -0.2; push([600, 10.4, 17.2, 600, 4.6, -14, 54], [600, 10, 15.4, 600, 4.6, -14, 52], t, d); });
 // 21 Zara held up the plate. Crumbs. Cherry crumbs.
-// Zara holds the plate by its rim, one fist on each side
-function holdPlate(t, k = 1) { const y = lerp(2.81, 4.45, k), z = lerp(-11.5, -10.5, k); put(CRUMBPLATE, CX, y, z); A(zara, CX, -8.7, PI, 0); face(zara, 'smile'); zara.root.updateMatrixWorld(true); reach(zara, zara.aR, V(CX - 1.86, y + 0.08, z), [0, -0.85, 0], [0.5, -0.8, 0]); reach(zara, zara.aL, V(CX + 1.86, y + 0.08, z), [0, -0.85, 0], [0.5, -0.8, 0]); }
-S(21, (t, d) => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3); atTable(mochi, RIGHTX, 'flat'); gallery(t); holdPlate(t, 0.55 + 0.45 * sm((t - 0.1) / 0.8)); push([600, 7.2, -16, 600, 4.4, -6, 52], [600, 7, -15, 600, 4.4, -6, 50], t, d); });
-S(21, (t, d) => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3); atTable(mochi, RIGHTX, 'flat'); gallery(t); holdPlate(t, 1); push([600, 7.4, -12.8, CX, 4.5, -10.4, 34], [600, 7.0, -12.2, CX, 4.5, -10.4, 30], t, d); }, 'Crumbs');
+// Zara holds the plate up over her head, resting on her two fists
+function holdPlate(t, k = 1) { const y = lerp(6.25, 6.45, k) + 0.08 * sin(t * 3), z = -9.2; put(CRUMBPLATE, CX, y, z); A(zara, CX, -8.7, PI, 0); face(zara, 'smile'); zara.root.updateMatrixWorld(true); reach(zara, zara.aR, V(CX - 1.6, y - 0.18, z), [0, -0.85, 0], [0.6, -0.7, 0]); reach(zara, zara.aL, V(CX + 1.6, y - 0.18, z), [0, -0.85, 0], [0.6, -0.7, 0]); }
+S(21, (t, d) => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3); atTable(mochi, RIGHTX, 'flat'); gallery(t); holdPlate(t, sm(t / 0.6)); push([600, 7.2, -16, 600, 4.4, -6, 52], [600, 7, -15, 600, 4.4, -6, 50], t, d); });
+S(21, (t, d) => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3); atTable(mochi, RIGHTX, 'flat'); gallery(t); holdPlate(t, 1); push([600, 9.4, -13.0, CX, 6.0, -9.2, 36], [600, 9.2, -12.4, CX, 6.0, -9.2, 32], t, d); }, 'Crumbs');
 // 22 Your Honor, my client was asleep by eight. He snores. Everybody knows he snores.
 S(22, (t, d) => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3, 'happy'); atTable(mochi, RIGHTX, 'flat'); gallery(t); plateOnExhibit(); A(zara, CX - 2.8, -9.6, PI - 0.4, 0); face(zara, 'smile'); zara.aR.sh.rotation.set(-1.3, 0, 0.1); cu(zara, t, d, { dist: 7.2, yaw: 0.1, ty: 0.1 }); });
 S(22, (t, d) => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3, 'happy'); atTable(mochi, RIGHTX, 'flat'); gallery(t, [], { f: 'happy' }); for (const c of [t1, k1, t2, painter, walker, mail, k2]) c.neck.rotation.x = 0.18 * sin(t * 6 + c.o.name.length); plateOnExhibit(); A(zara, CX - 2.8, -9.6, PI - 0.4, 0); face(zara, 'smile');
@@ -144,15 +144,16 @@ const midnight = () => { md('midnight'); lampLight.intensity = 55; curtains(0); 
 S(25, (t, d) => { midnight(); put(SLICE, SHELF.x, SHELF.y, SHELF.z); A(dash, 404.6, -10.6, 0, 0.04); face(dash, 'shock'); dash.neck.rotation.y = sin(t * 1.4) * 0.15; push([404.2, 5.4, 0.5, 404.6, 5.4, -9, 46], [404.3, 5.4, -1, 404.6, 5.4, -9, 46], t, d); }, 'looked');
 S(25, (t, d) => { midnight(); toShelf(judge, 1 - 0.5 * sm(t / d)); face(judge, 'flat'); push([410.6, 3.6, 4.2, 413, 6.6, -7, 48], [410.8, 3.6, 3.4, 413, 6.6, -7, 48], t, d); }, 'Somebody');
 S(25, (t, d) => { midnight(); toShelf(judge, 0.5 - 0.3 * sm(t / d)); face(judge, 'flat'); push([411.6, 1.6, -0.6, 412.8, 6.8, -6.2, 54], [411.7, 1.6, -1.2, 412.8, 6.8, -6.2, 54], t, d); }, 'Somebody', 1);
-S(25, (t, d) => { midnight(); toShelf(judge, 0.2 - 0.2 * sm(t / d)); face(judge, 'flat'); push([410.4, 6.8, -3.4, 412.2, 7.3, -5.9, 38], [410.7, 6.9, -3.8, 412.2, 7.3, -5.9, 36], t, d); }, 'With');
+S(25, (t, d) => { midnight(); toShelf(judge, 0.2 - 0.2 * sm(t / d)); face(judge, 'flat'); push([415.3, 6.8, -2.6, 413.0, 7.4, -5.0, 42], [415.2, 6.9, -3.0, 413.0, 7.4, -5.0, 40], t, d); }, 'With');
 // 26 The whole room went quiet. Even Grandma stopped knitting. Mochi isn't tall. Neither am I.
 S(26, (t, d) => { trial(t, { mochi: 'shock', milo: 'shock', zara: 'shock' }); plateOnExhibit(); gallery(t, [dash], { f: 'shock' }); witness('shock'); still([600, 10.4, 17.2, 600, 4.4, -12, 56]); });
 S(26, (t, d) => { trial(t); plateOnExhibit(); gallery(t, [dash], { knit: false, gf: 'shock' }); witness('shock'); cu(gran, t, d, { dist: 6.0, yaw: 0.2, ty: -0.3, up: 0.3 }); }, 'Even');
-S(26, (t, d) => { trial(t, { mochi: 'shock', milo: 'shock' }); plateOnExhibit(); gallery(t, [dash], { f: 'shock' }); witness('shock'); milo.neck.rotation.y = -0.5 * ramp(t, 0.1, 0.3); mochi.neck.rotation.y = 0.5 * ramp(t, 0.1, 0.3); push([607.6, 8.4, -2.0, 592.2, 5.0, -4.6, 40], [607.4, 8.3, -2.4, 592.2, 5.0, -4.6, 40], t, d); }, 'Mochi');
+S(26, (t, d) => { trial(t, { mochi: 'shock', milo: 'shock' }); plateOnExhibit(); gallery(t, [dash], { f: 'shock' }); witness('shock'); mochi.neck.rotation.y = -0.55 * ramp(t, 0.05, 0.3); cu(mochi, t, d, { dist: 6.8, yaw: -0.3, ty: -0.2 }); }, 'Mochi');
+S(26, (t, d) => { trial(t, { mochi: 'shock', milo: 'shock' }); plateOnExhibit(); gallery(t, [dash], { f: 'shock' }); witness('shock'); mochi.neck.rotation.y = -0.55; milo.neck.rotation.y = 0.55 * ramp(t, 0.05, 0.3); cu(milo, t, d, { dist: 6.8, yaw: 0.3, ty: -0.2 }); }, 'Neither');
 // 27 Zara followed the crumbs. Across the floor. Up the steps. All the way to the judge's sleeve.
 const trailScene = (t, zx, zz, ry, f = 'smile') => { md('court'); NAMECARDS.visible = true; judgeAt('flat'); atTable(milo, LEFTX - 2.3, 'shock'); atTable(mochi, RIGHTX, 'shock'); gallery(t, [dash], { f: 'shock' }); witness('shock'); put(CRUMBPLATE, CX + 0.2, 2.81, -11.5); TRAIL.visible = true; A(zara, zx, zz, ry, 0); face(zara, f); zara.neck.rotation.x = 0.4; };
 S(27, (t, d) => { trailScene(t, CX + 0.2, -9.15, PI - 0.2); push([607.0, 5.6, -13.6, 601.0, 2.4, -9.4, 50], [606.6, 5.4, -13.2, 601.0, 2.4, -9.4, 50], t, d); });
-S(27, (t, d) => { const k = sm(t / d); trailScene(t, lerp(CX + 5.5, CX + 10.5, k), lerp(-11.6, -15.0, k), PI - 0.97); walkP(zara, t, 4.5, 0.3); push([CX + 13.5, 2.6, -17.4, CX + 6, 1.4, -12.2, 52], [CX + 13.3, 2.5, -17.2, CX + 6, 1.4, -12.2, 52], t, d); }, 'Across');
+S(27, (t, d) => { const k = sm(t / d); trailScene(t, lerp(CX + 5.0, CX + 8.6, k), lerp(-11.3, -13.75, k), PI - 0.97); walkP(zara, t, 4.5, 0.3); push([CX + 13.5, 2.6, -17.4, CX + 6, 1.4, -12.2, 52], [CX + 13.3, 2.5, -17.2, CX + 6, 1.4, -12.2, 52], t, d); }, 'Across');
 S(27, (t, d) => { trailScene(t, CX + 15.0, -14.6, PI - 0.5); push([CX + 9.4, 4.4, -13.2, CX + 12.6, 1.2, -19.6, 50], [CX + 9.8, 4.6, -14.0, CX + 12.2, 1.6, -19.8, 50], t, d); }, 'Up');
 S(27, (t, d) => { trailScene(t, CX + 15.0, -14.6, PI - 0.5); const s = wpos(judge.aR.el); push([s.x + 2.6, s.y + 2.4, s.z + 0.2, s.x, s.y - 0.1, s.z + 0.6, 34], [s.x + 2.1, s.y + 2.0, s.z + 0.3, s.x, s.y - 0.1, s.z + 0.6, 32], t, d); SLEEVEC.visible = true; }, 'All');
 S(27, (t, d) => { trailScene(t, CX + 15.0, -14.6, PI - 0.5, 'shock'); SLEEVEC.visible = true; face(judge, 'shock'); judgeCam(t, d, { dist: 6.4 }); }, 'sleeve');
@@ -179,14 +180,14 @@ S(32, (t, d) => { newPie(t, 'flat'); put(RULER, TBX, TBY + 0.5, TBZ - 0.1, PI / 
 // 33 Half for me. Half for Mochi. Exactly the same.   34 Mochi looked at her half. Then she looked at mine.
 const halves = (mf = 'happy', kf = 'smile') => { room(); put(HALVES[0], TBX - 1.5, TBY + 0.01, TBZ - 0.2, PI); put(HALVES[1], TBX + 1.5, TBY + 0.01, TBZ - 0.2, 0); A(mom, TBX + 4.4, TBZ + 0.4, -PI / 2, 0); face(mom, 'happy'); kidsAtTable(mf, kf); };
 S(33, (t, d) => { halves(); push([404, 7.6, 13.4, 404, 3.8, -1, 52], [404, 7.4, 12.4, 404, 3.8, -1, 52], t, d); });
-S(33, (t, d) => { halves(); push([404, 8.4, 5.6, 404, 3.0, 0.2, 48], [404, 8.2, 5.0, 404, 3.0, 0.2, 48], t, d); }, 'Exactly');
+S(33, (t, d) => { halves(); push([404, 9.8, 7.2, 404, 3.0, 0.2, 50], [404, 9.6, 6.6, 404, 3.0, 0.2, 50], t, d); }, 'Exactly');
 S(34, (t, d) => { halves('happy', 'flat'); mochi.neck.rotation.x = 0.4; cu(mochi, t, d, { dist: 6.2, yaw: 0.25, ty: -0.4 }); });
 S(34, (t, d) => { halves('happy', 'flat'); mochi.neck.rotation.x = 0.35; mochi.neck.rotation.y = 0.55 * ramp(t, 0.1, 0.4); push([407.5, 4.6, 6, 403.6, 3.6, -1.4, 46], [407.2, 4.5, 5.4, 403.6, 3.6, -1.4, 46], t, d); }, 'Then');
 // 35 Your Honor. His half is bigger.
-S(35, (t, d) => { halves('shock', 'flat'); mochi.root.rotation.y = 0.63; mochi.root.updateMatrixWorld(true); reach(mochi, mochi.aL, V(403.4, 4.1, 0.3)); cu(mochi, t, d, { dist: 5.6, yaw: -0.65, ty: -0.2 }); });
+S(35, (t, d) => { halves('shock', 'flat'); mochi.root.rotation.y = 0.63; mochi.root.updateMatrixWorld(true); reach(mochi, mochi.aL, V(403.4, 4.1, 0.3)); cu(mochi, t, d, { dist: 6.8, yaw: -0.65, ty: -0.3, push: 0.4 }); });
 // 36 Court is back in session.
 S(36, (t, d, wt) => { md('court'); NAMECARDS.visible = true; judgeAt('flat', bangK(t, [wt('session') + 0.35])); atTable(milo, LEFTX - 2.3, 'shock'); atTable(zara, LEFTX + 2.3, 'flat'); atTable(mochi, RIGHTX, 'happy'); gallery(t); MPAPER.visible = true; put(MPAPER, RIGHTX + 1.4, 2.81, -7.4, 0.2); put(HALVES[0], LEFTX, 2.81, -7.3, 0); put(HALVES[1], RIGHTX + 1.4, 2.81, -7.3, PI);
-  push([600, 10.4, 17.2, 600, 5, -14, 54], [600, 10, 15.4, 600, 5, -14, 52], t, d); });
+  push([600, 10.2, 15.6, 600, 5.2, -14, 52], [600, 9.6, 11.8, 600, 5.4, -14, 50], t, d); });
 
 shots.sort((a, b) => a.t - b.t); shots[0].t = 0;
 function spreadA(c, a = 1.45) { c.aR.sh.rotation.set(0, 0, a); c.aL.sh.rotation.set(0, 0, -a); }

@@ -74,8 +74,8 @@ const CRUMBM = [M('#e2a54a', { roughness: 0.8 }), M('#c9822e', { roughness: 0.8 
 function crumbs(parent, n, rx, rz, seed, s = 1, y = 0) { const r = rng(seed); for (let i = 0; i < n; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry((0.035 + r() * 0.05) * s, 0), CRUMBM[i % 5 === 0 ? 2 : i % 2]); c.position.set((r() - 0.5) * 2 * rx, y + 0.03 * s, (r() - 0.5) * 2 * rz); c.rotation.set(r() * 6, r() * 6, r() * 6); c.castShadow = false; parent.add(c); } }
 // the last slice, on its plate
 const SLICE = new THREE.Group(); scene.add(SLICE); SLICE.add(mkPlate()); { const p = mkPie(0.85, 0.75); p.position.set(-0.32, 0.06, 0.28); p.rotation.y = 0.2; SLICE.add(p); }
-// exhibit A: the same plate, crumbs and a red smear
-const CRUMBPLATE = new THREE.Group(); scene.add(CRUMBPLATE); CRUMBPLATE.add(mkPlate(1.35));      // shown at 0.85 scale on the shelf, so it matches the slice's plate there crumbs(CRUMBPLATE, 70, 0.45, 0.45, 5, 0.55, 0.06);
+// exhibit A: the same plate, crumbs and a red smear (built at 1.35 so Zara can hold it on her fists; shown at 0.85 scale on the shelf to match the slice's plate)
+const CRUMBPLATE = new THREE.Group(); scene.add(CRUMBPLATE); CRUMBPLATE.add(mkPlate(1.35)); crumbs(CRUMBPLATE, 46, 0.5, 0.5, 5, 0.95, 0.06);
 { const sm = new THREE.Mesh(new THREE.CircleGeometry(0.22, 24), M('#8e0f24', { roughness: 0.3 })); sm.rotation.x = -PI / 2; sm.scale.set(1.6, 0.7, 1); sm.position.set(0.12, 0.062, -0.1); CRUMBPLATE.add(sm); }
 // the new pie: whole, then two halves on two plates
 const WHOLE = new THREE.Group(); scene.add(WHOLE); { const tin = lathe([[0, 0], [1.05, 0], [1.2, 0.3], [1.26, 0.32], [1.2, 0.34], [1.05, 0.04], [0, 0.04]], 64, M('#b9bcc6', { metalness: 0.6, roughness: 0.35 })); WHOLE.add(tin); const p = mkPie(1.12, TAU - 0.001); p.position.y = 0.04; WHOLE.add(p); }
@@ -195,7 +195,7 @@ MOODS.court = { ...MOODS.inside, sky: MOODS.day.sky, fog: '#e9dcc0', far: 900, h
 MOODS.evening = { ...MOODS.inside, sky: MOODS.dusk.sky, win: '#ffb36b', wi: 0.7, hi: 1.7, ex: 1.08 }; CLOUDCOL.evening = CLOUDCOL.dusk;
 MOODS.midnight = { sky: MOODS.night.sky, fog: '#16264f', far: 300, hs: '#a9b8e8', hg: '#4a4058', hi: 1.75, sc: '#b8ccff', si: 1.6, win: '#2a3a66', wi: 0.4, li: 0.6, ex: 1.04 }; CLOUDCOL.midnight = CLOUDCOL.night;
 const DYNP = [POUF, ...CURT, SLICE, CRUMBPLATE, WHOLE, ...HALVES, RULER, TRAIL, FALLC, MPAPER, MARBLE, NAMECARDS];
-const NOCOLLIDE = [GAVEL, FALLC];
+const NOCOLLIDE = [GAVEL, FALLC, TRAIL];
 [walker, mail, gran, milo, zara, dash, mom, mochi, judge, k1, k2, t1, t2, painter].forEach(registerColliders);
 function oreset() { curtains(0); POUF.visible = false; KNIT.visible = false; KNIT.userData.n.forEach(n => n.visible = false); disguise(false, false); SUNM.opacity = 1; SUN1.visible = false;
   for (const o of [NAMECARDS, SLICE, CRUMBPLATE, WHOLE, ...HALVES, RULER, RULERH, TRAIL, FALLC, MPAPER, MARBLE, GAVEL, SLEEVEC, CRAYON, TEARS, UMB]) o.visible = false; courtLights.forEach(l => l.intensity = 0); lampLight.intensity = 0; }

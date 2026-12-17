@@ -65,12 +65,12 @@ def knockw(f=260): n = int(0.14 * SR); t = np.arange(n) / SR; return (np.sin(2 *
 def sweep(f0, f1, dur): n = int(dur * SR); t = np.arange(n) / SR; f = f0 * (f1 / f0) ** (t / dur); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.sin(np.pi * t / dur) ** 0.7
 def steps(t0, t1, every=0.71, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
-def gavel(t, vol=1.0): put(sfx, knockw(170) + thud(90, 0.18), t, vol); put(sfx, knockw(340) * 0.4, t + 0.004, vol * 0.6)
+def gavel(t, vol=1.0): put(sfx, knockw(170) + thud(90, 0.14), t, vol); put(sfx, knockw(340) * 0.4, t + 0.004, vol * 0.6)
 def murmur(t0, t1, vol=0.12):
     n = int((t1 - t0) * SR); x = rng.standard_normal(n); y = np.convolve(x, np.ones(60) / 60, 'same') * 6; tt = np.arange(n) / SR
     y *= (0.6 + 0.4 * np.sin(2 * np.pi * 1.3 * tt) * np.sin(2 * np.pi * 0.37 * tt)) * np.minimum(1, tt / 0.4) * np.minimum(1, (t1 - t0 - tt) / 0.4); put(sfx, y, t0, vol)
 def applause(t0, dur, vol=0.5):
-    for _ in range(int(dur * 60)): tt = t0 + rng.random() * dur; put(sfx, pop(1500 + rng.random() * 1500) * 0.6 + flap() * 0.4, tt, vol * (0.4 + 0.6 * rng.random()) * min(1, (t0 + dur - tt) / 0.6))
+    for _ in range(int(dur * 60)): tt = t0 + rng.random() * dur; put(sfx, np.pad(pop(1500 + rng.random() * 1500), (0, len(flap()) - len(pop()))) * 0.6 + flap() * 0.4, tt, vol * (0.4 + 0.6 * rng.random()) * min(1, (t0 + dur - tt) / 0.6))
 gavel(wt(0, 'court') - 0.05 + 0.55)                                                       # In this town ... goes to court
 steps(0.3, S0(1) - 0.2, 0.42, 0.12); steps(S0(1), wt(1, 'never') - 0.1, 0.42, 0.12)
 for k_ in range(2): gavel(wt(8, 'Order', k_) + 0.18)                                      # Order. Order in my court.
