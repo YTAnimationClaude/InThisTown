@@ -1,5 +1,4 @@
-
-// ---------- thumbnail pose (scene_thumb.js only) ----------
-window.thumb = () => { animate(0); cast = []; ALL.forEach(c => { c.root.visible = false; }); capEl.style.display = 'none';
-  room(); miloSits('shock'); milo.neck.rotation.y = -0.25; stranger(WXC + 3.1, -24.6, IRY, 0.9);
-  cam([WXC - 0.5, 7.1, 6.6, WXC + 1.5, 4.9, -22, 30]); cast.forEach(c => { if (!c.floating) ground(c); }); renderer.render(scene, camera); return 'ok'; };
+// ---------- thumbnail pose (scene_thumb.js only): Mom at the open door, smiling politely at Milo as if at a stranger ----------
+window.thumb = () => { animate(42.4); capEl.style.display = 'none';
+  night({ porch: false }); miloPorch('shock', -12.6, 395.3); milo.root.rotation.y = -0.25; milo.neck.rotation.y = 0; doorOpen(1); momDoor('smile'); mom.neck.rotation.x = 0.12;
+  ZK = 1; cam([396.4, 6.4, -20.5, 392.2, 5.0, -6.6, 33]); renderer.render(scene, camera); return 'ok'; };
