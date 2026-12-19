@@ -33,18 +33,19 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; DREAM = [[-3, 0, 4, 7], [-7, -3, 0, 5], [-5, -1, 2, 7], [-4, 0, 3, 8]]
-bed(0.3, S0(4) - 0.1, 88, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.5)                                                   # the rule: a tiptoe tune
-bed(S0(4), S0(10) - 0.2, 104, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.45)                                              # daytime, the kids' theories
-drone(S0(10), S0(13) - 0.1, (-27, -20, -15), 0.5); bed(S0(10) + 0.2, S0(11) - 0.1, 70, SNEAK, [0, None, 2, None, 1, None, None, None], 0.35, bass=False)
-bed(S0(13), S0(14) - 0.1, 96, SNEAK, [0, None, 1, None, 2, None, 1, None], 0.45)                                  # following them
-drone(S0(14), S0(19) - 0.1, (-24, -17, -12, -5), 0.55); bed(S0(14) + 0.3, S0(19) - 0.3, 60, DREAM, [0, None, None, 2, None, 3, None, None], 0.32, bass=False)   # the hill
-drone(S0(19), wt(25, 'still') - 0.05, (-29, -22, -17), 0.6); bed(S0(21), wt(25, 'still') - 0.2, 72, TENSE, [0, None, None, None, 1, None, None, None], 0.3, bass=False)
-drone(wt(25, 'then'), S0(26) - 0.05, (-30, -23), 0.7)                                                          # every one of them turns
-bed(S0(26), S0(27) - 0.1, 132, TENSE, [0, 1, 2, 1, 0, 1, 3, 1], 0.5)                                              # run
-drone(S0(27), S0(28) - 0.1, (-24, -17, -12), 0.45)
-bed(S0(28), S0(32) - 0.1, 84, HAPPY, [0, None, 2, None, 1, None, 2, None], 0.35, bass=False)                      # morning, behaving
-bed(S0(32), wt(34, 'already') - 0.1, 96, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.4)
-drone(wt(34, 'already'), DUR - 0.2, (-27, -21, -16, -10), 0.65)                                                  # the last image
+bed(0.3, S0(4) - 0.1, 84, SNEAK, [0, 2, 1, 2, 0, 1, 3, 1], 0.5)                                                   # the rule: a tiptoe tune
+drone(S0(4), S0(6) - 0.1, (-27, -20, -15), 0.45); bed(S0(4), S0(6) - 0.2, 70, SNEAK, [0, None, 2, None, 1, None, None, None], 0.3, bass=False)
+bed(S0(6), S0(8) - 0.1, 104, HAPPY, [0, 2, 1, 2, 0, 2, 4, 2], 0.42)                                               # the fort, forgetting the time
+drone(S0(8), S0(109) - 0.1, (-29, -22, -17), 0.5)
+bed(S0(109), S0(10) - 0.1, 112, HAPPY, [0, 2, 4, 2, None, 2, 4, None], 0.3, bass=False)                           # Mochi's art project
+drone(S0(10), S0(13) - 0.1, (-30, -23, -18), 0.65)                                                                # it steps out
+bed(S0(13), S0(14) - 0.1, 128, TENSE, [0, 1, 2, 1, 0, 1, 3, 1], 0.45)
+drone(S0(14), S0(16) - 0.1, (-29, -22), 0.5)                                                                     # counting
+bed(S0(16), S0(19) - 0.1, 136, TENSE, [0, 1, 2, 1, 0, 1, 3, 1], 0.5)                                              # run
+drone(S0(19), S0(21) - 0.1, (-29, -22), 0.5)
+bed(S0(21), S0(23) - 0.1, 140, TENSE, [0, 1, 2, 1, 0, 1, 3, 1], 0.5)
+drone(S0(23), S0(31) - 0.1, (-31, -24, -19), 0.6); bed(S0(24), S0(27) - 0.2, 66, TENSE, [0, None, None, None, 1, None, None, None], 0.28, bass=False)
+drone(S0(31), DUR - 0.2, (-27, -20, -15, -8), 0.45); bed(S0(31) + 0.3, DUR - 0.6, 58, DREAM, [0, None, None, 2, None, 3, None, None], 0.3, bass=False)   # the slow walk away, Grandma, the grain
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -61,25 +62,31 @@ def peel(dur=0.7): return whoosh(dur, 150, 900) * 0.8 + sweep(90, 260, dur) * 0.
 def steps(t0, t1, every=0.71, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
 EL = lambda i: LN[i]['end']
-put(sfx, tick(), wt(1, 'six') - 0.25, 0.4); put(sfx, bong(), wt(1, 'six') - 0.05, 0.5)                          # the clock reaches six
-put(sfx, peel(), wt(1, 'peels') + 0.05, 0.55)
-for k_ in range(3): put(sfx, peel(0.6), S0(2) + 0.04 + k_ * 0.25, 0.3)                                          # everybody's
-put(sfx, peel(0.6), wt(2, 'mailman') + 0.05, 0.4); put(sfx, peel(0.5), wt(2, "mom's"), 0.4)
-put(sfx, whoosh(0.5, 200, 1200), wt(3, 'slip') + 0.9, 0.35)
-put(sfx, thud(120, 0.3), wt(7, 'bowling') + 0.6, 0.35)
-for k_ in range(5): put(sfx, pop(1500 + 180 * k_), wt(7, 'bowling') + 0.72 + 0.05 * k_, 0.25)                  # strike
-for k_ in range(3): put(sfx, pop(2000 + 300 * k_), S0(207) + 0.15 + 0.3 * k_, 0.18)                             # tiptoes
-put(sfx, tick(), wt(11, 'exactly') - 0.1, 0.4); put(sfx, bong(), wt(11, 'exactly') + 0.1, 0.55)
-put(sfx, peel(0.6), wt(11, 'sat'), 0.6); put(sfx, peel(0.8), S0(12) + 0.05, 0.5)
-steps(wt(12, 'walked'), EL(12) + 0.2, 0.5, 0.12, 120)
-steps(S0(14), wt(14, 'under'), 0.55, 0.15)
-steps(S0(18), wt(18, 'Every', 1), 0.4, 0.3, 80)                                                                  # the rehearsal, in step
-put(sfx, chime(392, 1.6), wt(20, 'It', 1), 0.25)
-put(sfx, sweep(600, 300, 0.4), wt(23, 'scratched', 0) - 0.35, 0.25)
-put(sfx, thud(50, 0.8), wt(25, 'still'), 0.6)
-steps(S0(26), EL(26) - 0.3, 0.26, 0.2, 110)
-put(sfx, chime(1568, 0.8), wt(32, 'waved') - 0.1, 0.2)
-put(sfx, sweep(880, 220, 1.2), wt(34, 'already') - 0.1, 0.35); put(sfx, chime(311, 2.2), wt(34, 'already'), 0.4); put(sfx, chime(330, 2.2), wt(34, 'waving'), 0.35)
+def spillfx(t0, dur, n, lo, hi, vol):                                                                            # a handful of small things hitting the road
+    for _ in range(n): put(sfx, pop(rng.uniform(lo, hi)) * rng.uniform(0.4, 1.0), t0 + dur * rng.random() ** 1.6, vol)
+def crack(): n = int(0.25 * SR); t = np.arange(n) / SR; return rng.standard_normal(n) * np.exp(-t / 0.012) + 0.6 * thud(180, 0.25)[:n]
+def rip(dur=0.45): return whoosh(dur, 2500, 7000) * (1 + 0.6 * np.sign(np.sin(np.linspace(0, 90, int(dur * SR)))))
+def counts(i, vol=0.35):
+    for w in LN[i]['words']: put(sfx, tick(), w['s'] - 0.04, vol)
+steps(S0(2), EL(3), 0.95, 0.22, 55)                                                                              # it never runs
+spillfx(wt(4, 'drop') + 0.25, 0.7, 60, 2500, 4500, 0.08); put(sfx, thud(60, 0.4), wt(4, 'stop'), 0.4)
+put(sfx, tick(), wt(4, 'count'), 0.3); put(sfx, tick(), wt(4, 'every'), 0.3); put(sfx, tick(), wt(4, 'single'), 0.3)
+put(sfx, crack(), wt(10, 'snapped') - 0.05, 0.7)
+steps(S0(11), wt(11, 'looked'), 0.9, 0.3, 55)
+put(sfx, whoosh(0.4, 400, 2500), wt(13, 'threw'), 0.35); spillfx(wt(13, 'threw') + 0.55, 0.9, 42, 1200, 2600, 0.12)   # forty-two marbles
+put(sfx, thud(55, 0.5), wt(14, 'stopped'), 0.45); counts(15)
+steps(S0(16), EL(16) + 0.1, 0.17, 0.18, 120); steps(S0(116), EL(116), 0.17, 0.16, 120); steps(S0(17), wt(17, 'bakery') + 0.3, 0.17, 0.16, 120)
+put(sfx, whoosh(0.5, 300, 2000), wt(19, 'threw') + 0.1, 0.35); put(sfx, chime(2093, 0.4), wt(19, 'threw') + 0.75, 0.2); spillfx(wt(19, 'threw') + 0.78, 1.0, 160, 4000, 7000, 0.05)
+counts(20, 0.3)
+steps(S0(21), wt(21, 'found') - 0.2, 0.17, 0.16, 120)
+put(sfx, whoosh(0.35, 800, 4000), S0(22) + 0.1, 0.3); spillfx(S0(22) + 0.4, 0.8, 70, 5000, 8000, 0.06)              # sequins
+put(sfx, thud(50, 0.7), wt(23, 'getting'), 0.5); steps(wt(23, 'up') + 0.3, EL(23) + 0.3, 0.9, 0.25, 55)
+put(sfx, rip(), wt(25, 'ripped'), 0.45); put(sfx, whoosh(0.5, 300, 1800), wt(25, 'threw') + 0.1, 0.3)
+put(sfx, whoosh(0.3, 1500, 4000), wt(26, 'picked'), 0.2)
+put(sfx, thud(45, 0.9), wt(26, 'stopped'), 0.55)
+put(sfx, bong(98, 3.0), wt(30, 'twelve'), 0.45)
+put(sfx, whoosh(0.4, 1200, 3500), wt(31, 'folded') + 0.1, 0.2); steps(wt(31, 'walked'), EL(31), 1.0, 0.2, 55)
+put(sfx, chime(1568, 1.4), wt(36, 'one', 1), 0.15); put(sfx, chime(1318, 2.0), wt(37, 'gone'), 0.18)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope
