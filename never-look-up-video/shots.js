@@ -157,13 +157,13 @@ S(30, (t, d) => { homeWalk(t, HZ + 20, HZ + 22, d); zara.neck.rotation.y = -0.18
 S(31, (t, d) => { homeWalk(t, HZ + 22, HZ + 26, d); face(gran, 'sad'); cu(gran, t, d, { dist: 6.4, yaw: 0.15, up: -1.3, ty: -0.5, push: 0.4 }); });
 S(31, (t, d) => { const z = homeWalk(t, HZ + 26, HZ + 30, d); push([HX + 1, hillY(HX, z + 14) + 6, z + 16, HX, 30, z - 100, 54], [HX + 1, hillY(HX, z + 14) + 5.8, z + 15, HX, 34, z - 100, 54], t, d); HILLFACE({ at: [HX, 230, HZ - 420], look: [HX, 14, HZ + 30], size: 1.3, k: 0.45, pupil: [0, -0.8] }); }, 'long');
 // 32 Zara put her telescope in the attic the very next morning.
-const carry = (c) => { c.root.updateMatrixWorld(true); const arm = c.aL, side = Math.sign(arm.sh.position.x), h = armAt(arm, 0.22, 0.16, 0.3), ry = c.root.rotation.y;
+const carry = (c) => { c.root.updateMatrixWorld(true); const arm = c.aR, side = Math.sign(arm.sh.position.x), h = armAt(arm, 0.22, 0.16, 0.3), ry = c.root.rotation.y;
   const lat = TZ(side * 0.86, 0, 0).applyQuaternion(c.root.quaternion), fwd = TZ(0, 0, 0.4).applyQuaternion(c.root.quaternion), p = h.clone().add(lat).sub(fwd);
   telescope(p.x, p.z, ry, 0, p.y - 3.0); TEL.children.forEach(o => { if (o !== TELTUBE) o.visible = false; }); TEL.updateMatrixWorld(true); };
 
-S(32, (t, d) => { md('day'); hats(false); const k = clamp01(t / d); A(zara, -50, lerp(-10.2, -14.2, k), PI, lerp(0.16, 0.45, k)); walkP(zara, t, 4.5, 0.28); face(zara, 'flat'); carry(zara); push([-43.5, 5.4, -9.0, -50, 3.2, -13.2, 46], [-43.8, 5.3, -9.6, -50, 3.2, -13.6, 46], t, d); });
+S(32, (t, d) => { md('day'); hats(false); const k = clamp01(t / d); A(zara, -50, lerp(-10.2, -14.2, k), PI, lerp(0.16, 0.45, k)); walkP(zara, t, 4.5, 0.28); face(zara, 'flat'); carry(zara); push([-58.5, 7.0, 0.5, -50, 3.6, -13.0, 50], [-58.0, 6.8, -0.5, -50, 3.6, -14.0, 50], t, d); });
 // 132 I'm getting a microscope instead.
-S(132, (t, d) => { md('day'); A(zara, -50.4, -16.6, 0.35, 1.2); face(zara, 'happy'); carry(zara); cu(zara, t, d, { dist: 7.4, yaw: 0.2, push: 0.4 }); });
+S(132, (t, d) => { md('day'); A(zara, -50.4, -16.0, 0.35, 1.2); face(zara, 'happy'); carry(zara); cu(zara, t, d, { dist: 7.4, yaw: 0.2, push: 0.4 }); });
 // 33 And the next night, I didn't look up. I promise I didn't.
 S(33, (t, d) => { streetNight(); stroll(milo, -32, -29, -8.6, t, d, { down: 0.6 }); face(milo, 'flat'); push([-18.5, 4.4, -2.2, -30, 3.0, -8.6, 42], [-18.8, 4.4, -2.5, -29.4, 3.0, -8.6, 42], t, d); });
 S(33, (t, d) => { streetNight(); stroll(milo, -29, -27.5, -8.6, t, d, { down: 0.6 }); face(milo, 'flat'); const h = headP(milo); cam([h.x + 5.5, h.y - 0.8, h.z + 4.5, h.x, h.y - 0.4, h.z, 38]); }, 'promise');
