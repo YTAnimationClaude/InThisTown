@@ -30,17 +30,18 @@ const MW0 = 423, MW1 = 429, MWY0 = 2.6, MWY1 = 7.4, MWC = 426;
   for (const x of [MW0, MW1]) box(0.5, MWY1 - MWY0 + 0.5, 1.2, WHITE, x, (MWY0 + MWY1) / 2, -8.35); box(MW1 - MW0 + 1.0, 0.45, 1.5, WHITE, MWC, MWY0 - 0.05, -8.3); box(MW1 - MW0 + 1.0, 0.45, 1.2, WHITE, MWC, MWY1 + 0.05, -8.35);
   box(0.14, MWY1 - MWY0, 0.16, WHITE, MWC, (MWY0 + MWY1) / 2, -8.45); box(MW1 - MW0, 0.14, 0.16, WHITE, MWC, (MWY0 + MWY1) / 2, -8.45);
   // bed against the right wall, nightlight, a star poster, the door in the back wall
-  rb(6.0, 1.4, 9.0, { fab: 'planks', c: '#f4f1e8', bump: 1.2 }, 433.6, 0.7, 4.2, scene, 0.15); rb(5.6, 0.7, 8.6, { fab: 'fleece', c: '#ffffff' }, 433.6, 1.75, 4.2, scene, 0.25);
-  rb(6.2, 3.4, 0.6, { fab: 'planks', c: '#f4f1e8', bump: 1.2 }, 433.6, 1.7, 8.9, scene, 0.2); rb(2.6, 0.6, 1.4, { fab: 'fleece', c: '#ffd9ec' }, 433.6, 2.38, 7.6, scene, 0.25);
-  rb(1.2, 1.2, 1.2, DARKWOOD, 429.4, 0.6, 8.6, scene, 0.1); cyl(0.4, 0.7, M('#fff3b0', { emissive: '#ffd27a', emissiveIntensity: 1.6 }), 429.4, 1.55, 8.6, scene, 14, 0.25);
+  rb(9.0, 1.4, 6.0, { fab: 'planks', c: '#f4f1e8', bump: 1.2 }, 432.0, 0.7, 4.0, scene, 0.15); rb(8.6, 0.7, 5.6, { fab: 'fleece', c: '#ffffff' }, 432.0, 1.75, 4.0, scene, 0.25);
+  rb(0.6, 3.4, 6.2, { fab: 'planks', c: '#f4f1e8', bump: 1.2 }, 436.75, 1.7, 4.0, scene, 0.2); rb(1.3, 0.6, 2.6, { fab: 'fleece', c: '#ffd9ec' }, 435.6, 2.38, 4.0, scene, 0.25);
+  rb(4.0, 0.25, 5.4, { fab: 'knit', c: '#ff9ec4' }, 429.6, 2.2, 4.0, scene, 0.1);
+  rb(1.2, 1.2, 1.2, DARKWOOD, 436.0, 0.6, 8.6, scene, 0.1); cyl(0.4, 0.7, M('#fff3b0', { emissive: '#ffd27a', emissiveIntensity: 1.6 }), 436.0, 1.55, 8.6, scene, 14, 0.25);
   { const p = canvasTex(256, 320, (g) => { g.fillStyle = '#25305a'; g.fillRect(0, 0, 256, 320); g.fillStyle = '#ffd43b'; for (const [x, y, r] of [[70, 80, 26], [180, 130, 18], [110, 220, 30], [200, 260, 14], [40, 270, 12]]) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -PI / 2 + i * PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(x + cos(a) * rr, y + sin(a) * rr); } g.fill(); } });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.0), new THREE.MeshStandardMaterial({ map: p, roughness: 0.8 })); m.position.set(436.95, 8.4, 3.4); m.rotation.y = -PI / 2; scene.add(m); }
-  box(4.4, 0.15, 3.4, { fab: 'knit', c: '#b39dff' }, 428, 0.09, 2).castShadow = false; }
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.0), new THREE.MeshStandardMaterial({ map: p, roughness: 0.8 })); m.position.set(436.95, 8.4, 4.0); m.rotation.y = -PI / 2; scene.add(m); }
+  box(4.4, 0.15, 3.4, { fab: 'knit', c: '#b39dff' }, 424, 0.09, -2).castShadow = false; }
 const MDOOR = new THREE.Group(); MDOOR.position.set(419.4, 0, 10.1); scene.add(MDOOR); box(4.0, 8.6, 0.3, { fab: 'planks', c: '#ff9ec4', bump: 1.2 }, 2.0, 4.3, 0, MDOOR); rb(0.32, 0.32, 0.32, M('#ffd43b', { metalness: 0.7 }), 3.5, 4.2, -0.3, MDOOR, 0.12);
 for (const s of [-1, 1]) box(0.5, 9.2, 0.7, WHITE, 421.4 + s * 2.3, 4.6, 10.0); box(5.1, 0.5, 0.7, WHITE, 421.4, 9.0, 10.0);
 { const s = label('MOCHI', 2.4, 0.9, { bg: '#fff6e6', fg: '#22c7b8' }); s.position.set(2.0, 6.6, -0.17); s.rotation.y = PI; MDOOR.add(s); }
 const MGLASS = new THREE.Mesh(new THREE.PlaneGeometry(MW1 - MW0, MWY1 - MWY0), GLASS); MGLASS.position.set(MWC, (MWY0 + MWY1) / 2, -8.5); scene.add(MGLASS);
-const mochiLight = new THREE.PointLight('#ffc27a', 0, 26, 1.6); mochiLight.position.set(429.4, 3.2, 7.6); scene.add(mochiLight);
+const mochiLight = new THREE.PointLight('#ffc27a', 0, 26, 1.6); mochiLight.position.set(435.4, 3.4, 7.6); scene.add(mochiLight);
 const roomLight = new THREE.PointLight('#ffd9a8', 0, 60, 1.4); roomLight.position.set(400, 11, 0); scene.add(roomLight);
 
 // ---------- coat hooks by the door and the family picture above them ----------
@@ -93,6 +94,7 @@ box(0.2, 0.2, 5.6, WHITE, 383.4, 1.45, -12.0); box(0.2, 0.2, 5.6, WHITE, 410.6, 
 // porch lamp, right of the door
 const PLAMPM = M('#fff3b0', { emissive: '#ffcf6a', emissiveIntensity: 2.2 });
 box(0.4, 0.9, 0.4, '#2b2d42', 395.6, 7.2, -8.95); rb(0.8, 1.1, 0.8, PLAMPM, 395.6, 6.5, -9.45, scene, 0.12); box(1.0, 0.22, 1.0, '#2b2d42', 395.6, 7.15, -9.45); box(1.0, 0.18, 1.0, '#2b2d42', 395.6, 5.9, -9.45);
+const MOONF = new THREE.PointLight('#b4c4ff', 0, 44, 1.2); MOONF.position.set(396, 10, -22); scene.add(MOONF);   // moonlight fill on the porch at night
 const PLIGHT = new THREE.PointLight('#ffc56a', 0, 34, 1.5); PLIGHT.position.set(395.6, 6.3, -10.4); scene.add(PLIGHT);
 const PGLOW = new THREE.Sprite(GLOW('rgba(255,240,200,0.9)', 'rgba(255,200,110,0.35)')); PGLOW.scale.setScalar(3.4); PGLOW.position.set(395.6, 6.5, -9.9); scene.add(PGLOW);
 function porchLight(on) { PLAMPM.emissiveIntensity = on ? 2.2 : 0.02; PLAMPM.color.set(on ? '#fff3b0' : '#8d8a7a'); PLIGHT.intensity = on ? 60 : 0; PGLOW.visible = !!on; }
@@ -108,6 +110,7 @@ const CHALK = 'MILO'.split('').map((ch, i) => { const t = canvasTex(256, 256, (g
   const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: 1 })); m.rotation.x = -PI / 2; m.position.set(399.5 + i * 3.0, GY + 0.13, -19.0); m.visible = false; scene.add(m); return m; });
 
 // ---------- the street in front of the house (all at GY) ----------
+scene.traverse(m => { if (m.isMesh && m.material === OUTM) m.visible = false; });
 sink(GY, () => { const X = 391.5;
   box(200, 0.3, 90, TX.grass, 400, -0.2, -62); box(200, 0.3, 8.2, TX.grass, 400, -0.15, -12.7);
   box(200, 0.3, 4.6, TX.walk, 400, -0.05, -19.1); box(200, 0.45, 0.5, { fab: 'concrete', c: '#b9bcc6', bump: 1 }, 400, 0.02, -21.7); box(200, 0.12, 12, TX.asphalt, 400, -0.06, -28); for (let x = 303.5; x < 500; x += 8) box(3.4, 0.02, 0.4, '#ffd43b', x, 0.01, -28).castShadow = false;
@@ -228,7 +231,8 @@ milo.root.add(BIKE); zara.root.add(BIKE2); dash.root.add(SCOOT); [milo, zara, da
 const SLIP = [mom.lR, mom.lL].map(l => { const s = at(rbox(1.12, 0.5, 1.3, { fab: 'fleece', c: '#ffb3c7', bump: 2 }, 0.22), 0, -0.12, 0.1); l.ft.add(s); return s; });
 // laces trailing from k1's untied shoes
 const LACES = [k1.lR, k1.lL].map((l, i) => { const g = new THREE.Group(); g.position.set(0.3, -0.05, 0.3); l.ft.add(g); g.add(at(rbox(0.07, 0.05, 1.0, '#ffffff', 0.02), 0, 0, 0.45), at(rbox(0.07, 0.05, 0.8, '#ffffff', 0.02), -0.25, 0, 0.35, 0, 0.5, 0)); return g; });
-function oreset() { curtains(0); POUF.visible = false; SUNM.opacity = 1; SUN1.visible = false; SUNRISE.visible = false; porchLight(true); roomLight.intensity = 0; mochiLight.intensity = 0; tvLight.intensity = 0;
+var ZK = 1.6;   // every camera sits ZK times farther from what it looks at (a shot can set ZK = 1 before its camera call)
+function oreset() { ZK = 1.6; curtains(0); POUF.visible = false; SUNM.opacity = 1; SUN1.visible = false; SUNRISE.visible = false; porchLight(true); roomLight.intensity = 0; mochiLight.intensity = 0; tvLight.intensity = 0;
   CHALK.forEach(m => m.visible = false); CHALKS.visible = false; PADS.forEach(p => p.visible = false); BIKE.visible = BIKE2.visible = SCOOT.visible = false; SLIP.forEach(s => s.visible = false); LACES.forEach(l => l.visible = false); CAP.visible = false;
   COATS.forEach(c => c.visible = true); HOOKS.forEach(h => h.visible = true); famB.material.opacity = 0; famB.visible = false; vB.material.opacity = 0; vsB.material.opacity = 0; VBED.visible = true; VBOX.visible = false;
   inDoor.rotation.y = 0; MDOOR.rotation.y = 0; MDOOR.position.z = 10.1; KNOB.rotation.y = 0; SWING.rotation.x = 0; DSUN.position.y = 14; HSUN.position.y = 34;

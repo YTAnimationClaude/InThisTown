@@ -15,10 +15,10 @@ const wide = (c, t, d, dist = 12, o = {}) => cu(c, t, d, { dist, fov: 46, ty: -1
 const sunFrom = (dx, dy, dz) => sun.position.set(sun.target.position.x + dx, dy, sun.target.position.z + dz);
 const still = (v) => cam(v);
 const push = (a, b, t, d, f = sm) => cam(mixv(a, b, f(t / d)));
-const ROAD = 0.12, DOORX = 391.5, PZ = -11.0;                       // town road top; Milo's front door; where Milo stands on the porch
+const ROAD = 0.12, DOORX = 391.5, PZ = -12.0;                       // town road top; Milo's front door; where Milo stands on the porch
 const flick = (t, t0) => ((t > t0 && t < t0 + 0.08) || (t > t0 + 0.2 && t < t0 + 0.27)) ? 1 : 0;
 // mood + the lights that go with it: room = warm light in the living room seen from outside, porch = the porch lamp
-function md(name, o = {}) { mood(name); roomLight.intensity = o.room ?? 0; porchLight(o.porch ?? false); mochiLight.intensity = o.night ?? 0; tvLight.intensity = o.tv ?? 0; }
+function md(name, o = {}) { mood(name); roomLight.intensity = o.room ?? 0; porchLight(o.porch ?? false); mochiLight.intensity = o.night ?? 0; tvLight.intensity = o.tv ?? 0; MOONF.intensity = o.moon ?? 0; }
 const isOn = (c) => c.root.visible;
 // a run with elbows bent no more than 0.75 rad
 function run(c, t, f = 11, amp = 0.9) { walkP(c, t, f, amp); c.aR.el.rotation.x = c.aL.el.rotation.x = -0.75; c.body.rotation.x = 0.16; c.air = Math.abs(sin(t * f)) * 0.3; }
@@ -49,8 +49,12 @@ const outDoor = (t, d, a = [DOORX + 4.2, 5.4, -19.5, DOORX + 0.2, 4.6, -7.5, 44]
 // over Milo's shoulder, onto Mom in the door
 const ovMilo = (t, d) => push([DOORX - 2.4, 6.3, -17.2, DOORX + 0.6, 5.0, -6.6, 36], [DOORX - 2.2, 6.2, -16.4, DOORX + 0.6, 5.0, -6.6, 36], t, d);
 // from inside the door onto Milo, the street behind him
-const inMilo = (t, d, o = {}) => push([DOORX + 1.6, 5.2, -1.6, DOORX - 0.3, 4.2, PZ, o.fov ?? 34], [DOORX + 1.5, 5.15, -2.6, DOORX - 0.3, 4.2, PZ, o.fov ?? 34], t, d);
-const night = (o = {}) => md('night', { room: 45, ...o });
+const inMilo = (t, d, o = {}) => { ZK = 1; const h = headP(milo); push([h.x + 5.4, h.y + 0.3, h.z + 3.3, h.x, h.y - 0.3, h.z, o.fov ?? 46], [h.x + 5.0, h.y + 0.3, h.z + 3.1, h.x, h.y - 0.3, h.z, (o.fov ?? 46) - 3], t, d); };
+// Milo and Mom at the door, from the right end of the porch
+const sideTwo = (t, d, o = {}) => { ZK = 1; push([399.6, 5.6, -21.4, 392.0, 4.4, -9.2, o.fov ?? 40], [399.2, 5.55, -20.6, 392.0, 4.4, -9.2, (o.fov ?? 40) - 1.5], t, d); };
+// Mom in the door, from the porch beside Milo
+const momCU = (t, d, o = {}) => { ZK = 1; const h = headP(mom); push([h.x + 4.4, h.y + 0.4, h.z - 10.4, h.x, h.y - 0.5, h.z, o.fov ?? 34], [h.x + 4.2, h.y + 0.4, h.z - 9.8, h.x, h.y - 0.5, h.z, (o.fov ?? 34) - 3], t, d); };
+const night = (o = {}) => md('night', { room: 45, moon: 28, ...o });
 // ---------- town ----------
 const HS = { pell: H_PELL, b: H_B };
 
@@ -58,10 +62,9 @@ const HS = { pell: H_PELL, b: H_B };
 S(0, (t, d) => { md('dusk', {}); SUN1.visible = true; SUN1.position.set(-180, 30, -330); SUN1.scale.setScalar(46);
   A(k2, -70 + t * 5.4, 2.4, PI / 2, ROAD); run(k2, t); face(k2, 'shock'); A(k1, -78 + t * 5.6, -2.2, PI / 2, ROAD); run(k1, t + 0.4); face(k1, 'shock');
   push([-30, 4.2, 16, -64, 6.5, -14, 50], [-33, 4.6, 13, -64, 6.5, -14, 50], t, d); });
-S(0, (t, d) => { night({ porch: false }); miloPorch('sad', -10.4, 404); momDoor('flat', 402.4, -5.4); A(mochi, 406.0, -5.0, PI, 0); face(mochi, 'flat');
-  push([405.4, 5.8, -18.6, 404.1, 5.0, -6, 40], [405.1, 5.7, -17.4, 404.1, 5.0, -6, 40], t, d); }, 'family');
+S(0, (t, d) => { night({ porch: false }); doorOpen(1); miloPorch('sad'); momDoor('flat'); A(mochi, 390.2, -4.0, PI, 0); face(mochi, 'flat'); sideTwo(t, d); }, 'family');
 // 1 Every evening, when the sun touches the hills, the whole town runs. Bikes. Scooters. Kids with their shoes untied.
-S(1, (t, d) => { md('dusk'); HSUN.position.y = 46 - t * 2.2; push([770, 9, 26, 790, 30, -200, 42], [770, 9.5, 24, 790, 30, -200, 42], t, d); });
+S(1, (t, d) => { ZK = 1; md('dusk'); HSUN.position.y = 46 - t * 2.2; push([770, 9, 26, 790, 30, -200, 42], [770, 9.5, 24, 790, 30, -200, 42], t, d); });
 S(1, (t, d) => { md('dusk'); SUN1.visible = true; SUN1.position.set(-180, 26, -330);
   for (const [c, x0, z, ph, f] of [[k1, -44, 2.2, 0, 'shock'], [k2, -52, -2.6, 0.5, 'happy'], [mochi, -60, 1.0, 1.1, 'happy'], [t2, -70, -1.4, 0.3, 'flat']]) { A(c, x0 + t * 6, z, PI / 2, ROAD); run(c, t + ph); face(c, f); }
   push([-22, 4.4, 9, -50, 4.2, -2, 48], [-24, 4.2, 8, -50, 4.2, -2, 48], t, d); }, 'town');
@@ -72,7 +75,7 @@ S(1, (t, d) => { md('dusk'); A(dash, -36 + t * 8, -2.2, PI / 2, ROAD + 0.5); das
   for (const l of [dash.lR, dash.lL]) l.ft.rotation.set(-(l.sh.rotation.x + l.el.rotation.x), 0, 0); dash.body.rotation.x = 0.1; aimArm(dash, dash.aR, 1, 0.95, 3.95, 2.15, 0.2); aimArm(dash, dash.aL, -1, -0.95, 3.95, 2.15, 0.2);
   const x = dash.root.position.x; push([x + 5, 3.6, 9.5, x, 3.2, -2.2, 44], [x + 6.5, 3.6, 9.5, x + 1, 3.2, -2.2, 44], t, d); }, 'Scooters');
 S(1, (t, d) => { md('dusk'); A(k1, -44 + t * 5, 0, PI / 2, ROAD); run(k1, t, 10, 0.8); face(k1, 'shock'); LACES.forEach(l => l.visible = true); LACES.forEach((l, i) => l.rotation.y = sin(t * 14 + i * 2) * 0.5);
-  const x = k1.root.position.x; cam([x + 3.2, 1.1, 4.6, x - 0.2, 0.6, 0, 40]); }, 'Kids');
+  const x = k1.root.position.x; ZK = 1; cam([x + 3.6, 1.8, 9.5, x + 0.4, 1.6, 0, 40]); }, 'Kids');
 // 2 Because when the last light goes, every house forgets anyone still outside. Their name. Their face. Their room.
 S(2, (t, d, wt) => { const tg = wt('goes'); md(t < tg ? 'dusk' : 'night'); if (t < tg) { SUN1.visible = true; SUN1.position.set(-180, 26 - 40 * clamp(t / tg), -330); SUN1.scale.setScalar(46); }
   push([-58, 7.2, 22, -50, 5, -18, 50], [-58.5, 7.0, 20, -50, 5, -18, 50], t, d); });
@@ -89,7 +92,7 @@ S(3, (t, d) => { md('dawn'); put(CAP, -40.6, 1.63, -9.2, 0.4); push([-36, 5.6, 4
 S(4, (t, d) => { md('dusk', { porch: true }); const u = clamp(t / 1.5); const z = lerp(-19.5, -12, u), y = z < -17.1 ? GY : z < -16.1 ? STEP2 : z < -15.0 ? STEP1 : 0;
   A(milo, DOORX, z, 0, y); run(milo, t, 11, 0.8); face(milo, 'happy'); push([DOORX + 7, 4.0, -25, DOORX, 2.4, -12, 46], [DOORX + 6.4, 4.1, -24, DOORX, 2.4, -12, 46], t, d); });
 S(4, (t, d) => { md('indusk'); hooks('three'); A(milo, 398.6, -4.6, -2.6, 0); face(milo, 'happy'); A(mom, 401.2, -2.4, -2.3, 0); face(mom, 'smile');
-  push([399.4, 5.4, 2.2, 396.6, 4.6, -7.6, 42], [399.2, 5.3, 1.6, 396.6, 4.6, -7.6, 42], t, d); }, 'Nobody', 1);
+  ZK = 1; push([405.6, 5.8, 4.6, 398.6, 4.6, -5.6, 44], [405.0, 5.7, 3.8, 398.6, 4.6, -5.6, 44], t, d); }, 'Nobody', 1);
 // 5 Until last Friday.
 S(5, (t, d) => { md('dusk'); SUN1.visible = true; SUN1.position.set(-180, 34, -330); const h = HS.b; push([h.x + 9, 6, h.fz + 21, h.x, 7, h.fz, 44], [h.x + 7.6, 6.2, h.fz + 18, h.x, 7, h.fz, 44], t, d); });
 // 6 I was at Dash's house, one level away from beating the game. When I looked up, the sun was already touching the hills.
@@ -98,7 +101,7 @@ function gamers(t, look = 0) { sitOn(milo, DX - 1.0, BEANY, DZ - 1.6, PI / 2, 1.
     c.body.rotation.x = 0.12; p.visible = true; p.position.set(0, 0.55 + sin(t * 9 + s) * 0.03, 1.55); p.rotation.set(-0.5, 0, 0); aimArm(c, c.aR, 1, 0.62, 2.62, 1.55, 0.3); aimArm(c, c.aL, -1, -0.62, 2.62, 1.55, 0.3); }
   face(milo, look > 0.5 ? 'shock' : 'happy'); face(dash, 'smile'); milo.neck.rotation.y = 1.0 * look; }
 S(6, (t, d) => { md('indusk', { tv: 30 }); DSUN.position.y = 20; gamers(t); push([DX - 9, 6.4, DZ + 13, DX + 1, 3.2, DZ + 0.8, 46], [DX - 8, 6.2, DZ + 11.6, DX + 1, 3.2, DZ + 0.8, 46], t, d); });
-S(6, (t, d) => { md('indusk', { tv: 30 }); DSUN.position.y = 20; gamers(t); push([DX - 6, 5.0, DZ + 0.8, DX + 11, 4.4, DZ + 1, 42], [DX - 5, 4.9, DZ + 0.8, DX + 11, 4.4, DZ + 1, 40], t, d); }, 'one');
+S(6, (t, d) => { ZK = 1; md('indusk', { tv: 30 }); DSUN.position.y = 20; gamers(t); push([DX - 6, 5.0, DZ + 0.8, DX + 11, 4.4, DZ + 1, 42], [DX - 5, 4.9, DZ + 0.8, DX + 11, 4.4, DZ + 1, 40], t, d); }, 'one');
 S(6, (t, d) => { md('indusk', { tv: 30 }); DSUN.position.y = 20; gamers(t, ramp(t, 0.1, 0.4)); cu(milo, t, d, { dist: 6.6, yaw: -0.35, push: 0.4 }); }, 'When');
 S(6, (t, d) => { md('indusk', { tv: 30 }); DSUN.position.y = 17 - t * 1.2; gamers(t, 1); push([DX - 2.6, 5.6, DZ + 4, DX + 3, 6.4, DZ - 60, 44], [DX - 2.6, 5.6, DZ + 2.4, DX + 3, 6.4, DZ - 60, 40], t, d); }, 'sun');
 // 7 Go! Go, go, go!
@@ -111,12 +114,12 @@ S(8, (t, d) => { md('dusk'); HSUN.position.y = 28; const x = 748 + t * 4; ride(m
   push([722, 7, 34, 760, 12, 0, 46], [722, 7.4, 32, 762, 12, 0, 46], t, d); }, 'Halfway');
 S(8, (t, d, wt) => { md('dusk'); HSUN.position.y = 27; const ts = wt('snapped'), sn = t > ts; const x = 760 + Math.min(t, ts) * 3 + (sn ? 0.4 * ramp(t, ts, 0.5) : 0);
   ride(milo, BIKE, x, HTOP(x), 0, PI / 2, sn ? ts + 0.25 * ramp(t, ts, 0.4) : t, 9, HA); face(milo, sn ? 'shock' : 'flat'); if (sn) { milo.body.rotation.x = 0.32 + 0.25 * pulse(t, ts, 0.5); const ch = BIKE.userData.chain; ch.position.y = -0.5 * ramp(t, ts, 0.35); ch.rotation.x = 0.5 * ramp(t, ts, 0.35); }
-  const y = HTOP(x); push([x + 1.6, y + 2.2, -6.2, x - 0.4, y + 1.1, 0, 40], [x + 1.4, y + 2.1, -5.6, x - 0.4, y + 1.1, 0, 40], t, d); }, 'chain');
+  const y = HTOP(x); ZK = 1; push([x + 2.6, y + 4.2, -16.5, x, y + 2.6, 0, 40], [x + 2.2, y + 4.1, -15.6, x, y + 2.6, 0, 40], t, d); }, 'chain');
 // 9 So I ran. I could see our porch light. I could see the sun sliding down behind the roofs.
 S(9, (t, d) => { md('dusk', { porch: true }); SUN1.visible = true; SUN1.position.set(400, 14, -230); SUN1.scale.setScalar(40); A(milo, 366 + t * 6.5, -19.2, PI / 2, GY + 0.1); run(milo, t); face(milo, 'shock');
   const x = milo.root.position.x; push([x + 9, 3.4, -27, x, 2.4, -19.2, 44], [x + 10, 3.5, -27.5, x + 1, 2.4, -19.2, 44], t, d); });
-S(9, (t, d) => { md('dusk', { porch: true }); push([372, 3.0, -21, 395.6, 6.2, -9.4, 30], [372.6, 3.0, -21, 395.6, 6.2, -9.4, 27], t, d); }, 'porch');
-S(9, (t, d, wt) => { md('dusk', { porch: true }); SUN1.visible = true; SUN1.position.set(399, 14 - t * 3.2, -230); SUN1.scale.setScalar(40);
+S(9, (t, d) => { ZK = 1; md('dusk', { porch: true }); push([372, 3.0, -21, 395.6, 6.2, -9.4, 30], [372.6, 3.0, -21, 395.6, 6.2, -9.4, 27], t, d); }, 'porch');
+S(9, (t, d, wt) => { ZK = 1; md('dusk', { porch: true }); SUN1.visible = true; SUN1.position.set(399, 72 - 42 * clamp(t / d), -230); SUN1.scale.setScalar(40);
   A(milo, 386 + t * 2.2, -27 + t * 3.4, 0.55, GY); run(milo, t); face(milo, 'shock'); push([DOORX + 2, 6.4, -12.6, 396, 2.6, -40, 46], [DOORX + 2, 6.3, -13.2, 396, 2.6, -40, 46], t, d); }, 'sun');
 // 10 My foot touched the first step. And the last light went out.
 S(10, (t, d) => { md('dusk', { porch: true }); const u = clamp(t / 0.7); A(milo, DOORX, lerp(-19.6, -17.0, u), 0, GY); walkP(milo, t * 1.4, 9, 0.7); if (u >= 1) { milo.lR.sh.rotation.x = -0.55; milo.lR.el.rotation.x = 0.4; milo.lL.sh.rotation.x = 0.25; milo.lL.el.rotation.x = 0.3; }
@@ -126,37 +129,37 @@ S(10, (t, d, wt) => { const to = wt('out'), off = t > to; md(off ? 'night' : 'du
 // 11 I knocked. Mom opened the door, and she smiled at me.
 S(11, (t, d) => { night({ porch: false }); miloPorch('sad', -10.0); knockP(milo, KN(t, [0.25, 0.55, 0.85]));
   push([DOORX + 6.4, 4.8, -15.6, DOORX, 4.4, -8.6, 42], [DOORX + 6.0, 4.7, -14.8, DOORX, 4.4, -8.6, 42], t, d); });
-S(11, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(ramp(t, 0.1, 0.8)); momDoor('smile'); ovMilo(t, d); }, 'Mom');
-S(11, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('happy'); cu(mom, t, d, { dist: 7.0, yaw: -0.25, push: 0.4 }); }, 'smiled');
+S(11, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(ramp(t, 0.1, 0.8)); momDoor('smile'); sideTwo(t, d); }, 'Mom');
+S(11, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('happy'); momCU(t, d); }, 'smiled');
 // 12 Oh! Hi, sweetie. Are you lost?
-S(12, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); mom.neck.rotation.z = 0.12; cu(mom, t, d, { dist: 6.6, yaw: -0.2, push: 0.3 }); });
+S(12, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); mom.neck.rotation.z = 0.12; momCU(t, d); });
 // 13 It was her mailman smile. Polite. Kind. The smile you give a stranger.
 S(13, (t, d) => { night({ porch: false }); miloPorch('shock'); doorOpen(1); momDoor('smile'); inMilo(t, d); });
-S(13, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); mom.neck.rotation.z = 0.12 * sin(t * 1.5); cu(mom, t, d, { dist: 6.2, yaw: -0.15, push: 0.3 }); }, 'Polite');
-S(13, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); push([DOORX - 9, 5.4, -9.6, DOORX + 0.4, 4.6, -8.6, 46], [DOORX - 8.4, 5.3, -9.8, DOORX + 0.4, 4.6, -8.6, 46], t, d); }, 'The');
+S(13, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); mom.neck.rotation.z = 0.12 * sin(t * 1.5); momCU(t, d); }, 'Polite');
+S(13, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); ZK = 1; push([384.4, 5.6, -21.2, 392.0, 4.4, -9.2, 40], [384.8, 5.55, -20.4, 392.0, 4.4, -9.2, 38.5], t, d); }, 'The');
 // 14 Mom, it's me. It's Milo.
-S(14, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); milo.aR.sh.rotation.set(-0.6, 0, 0.1); milo.aR.el.rotation.x = -0.6; inMilo(t, d, { fov: 30 }); });
+S(14, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); milo.aR.sh.rotation.set(-0.6, 0, 0.1); milo.aR.el.rotation.x = -0.6; inMilo(t, d, { fov: 36 }); });
 // 15 Milo? What a nice name. Should I call your parents?
-S(15, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); mom.neck.rotation.z = -0.14; cu(mom, t, d, { dist: 6.8, yaw: -0.25, push: 0.4 }); });
-S(15, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('happy'); mom.aL.sh.rotation.set(-0.4, 0, -0.5); mom.aL.el.rotation.x = -0.5; ovMilo(t, d); }, 'Should');
+S(15, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); mom.neck.rotation.z = -0.14; momCU(t, d); });
+S(15, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('happy'); mom.aL.sh.rotation.set(-0.4, 0, -0.5); mom.aL.el.rotation.x = -0.5; sideTwo(t, d); }, 'Should');
 // 16 Behind her, Mochi peeked out. She looked right at me. Then she hid behind Mom.
-const mochiPeek = (k, f = 'flat') => { A(mochi, lerp(391.8, 390.3, k), -3.0, PI, 0); face(mochi, f); mochi.body.rotation.z = -0.12 * k; return mochi; };
-S(16, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile', 392.6); mochiPeek(ramp(t, 0.5, 0.6)); push([DOORX + 0.6, 4.4, -18, DOORX + 0.4, 3.6, -4, 34], [DOORX + 0.6, 4.3, -16.8, DOORX + 0.4, 3.6, -4, 34], t, d); });
-S(16, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile', 392.6); mochiPeek(1); cu(mochi, t, d, { dist: 7.2, yaw: 0.15, push: 0.5, fov: 34 }); }, 'She');
-S(16, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile', 392.6); mochiPeek(1 - ramp(t, 0.35, 0.5)); push([DOORX + 0.6, 4.3, -16.8, DOORX + 0.4, 3.6, -4, 34], [DOORX + 0.6, 4.3, -16.2, DOORX + 0.4, 3.6, -4, 34], t, d); }, 'Then');
+const mochiPeek = (k, f = 'flat') => { A(mochi, lerp(391.4, 389.9, k), -3.6, PI, 0); face(mochi, f); mochi.body.rotation.z = -0.12 * k; return mochi; };
+S(16, (t, d) => { night({ porch: false }); miloPorch('sad', PZ, DOORX + 1.2); doorOpen(1); momDoor('smile', 393.0); mochiPeek(ramp(t, 0.5, 0.6)); ZK = 1; push([387.0, 5.6, -22.4, 391.4, 4.2, -5.5, 36], [387.2, 5.5, -21.4, 391.4, 4.2, -5.5, 35], t, d); });
+S(16, (t, d) => { night({ porch: false }); miloPorch('sad', PZ, DOORX + 1.2); doorOpen(1); momDoor('smile', 393.0); mochiPeek(1); ZK = 1; const h = headP(mochi); push([h.x, h.y + 0.4, h.z - 14.4, h.x, h.y - 0.3, h.z, 22], [h.x, h.y + 0.4, h.z - 13.6, h.x, h.y - 0.3, h.z, 21], t, d); }, 'She');
+S(16, (t, d) => { night({ porch: false }); miloPorch('sad', PZ, DOORX + 1.2); doorOpen(1); momDoor('smile', 393.0); mochiPeek(1 - ramp(t, 0.35, 0.5)); ZK = 1; push([387.2, 5.5, -21.4, 391.4, 4.2, -5.5, 35], [387.4, 5.45, -20.6, 391.4, 4.2, -5.5, 34], t, d); }, 'Then');
 // 17 And on the wall by the door, there were only two coat hooks. Mine was gone.
 S(17, (t, d) => { md('innight', { room: 30 }); hooks('two'); doorOpen(1); momDoor('smile', 392.6); miloPorch('sad'); push([401.4, 6.2, -0.6, 394.6, 4.6, -7.8, 48], [400.6, 6.0, -1.6, 395.2, 4.6, -7.8, 46], t, d); });
-S(17, (t, d) => { md('innight', { room: 30 }); hooks('two'); push([397.2, 6.6, -3.0, 397.4, 7.0, -7.9, 38], [397.4, 6.8, -3.8, 397.4, 7.2, -7.9, 38], t, d); }, 'Mine');
+S(17, (t, d) => { md('innight', { room: 30 }); hooks('two'); ZK = 1; push([397.6, 7.0, 0.4, 396.8, 6.2, -7.9, 44], [397.4, 6.9, -0.6, 396.8, 6.2, -7.9, 42], t, d); }, 'Mine');
 // 18 Get home safe, okay?
-S(18, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1 - 0.25 * ramp(t, d - 0.5, 0.5)); momDoor('smile'); mom.aR.sh.rotation.set(-0.3, 0, 1.9 + sin(t * 9) * 0.25); mom.aR.el.rotation.set(-0.3, 0, 0); ovMilo(t, d); });
+S(18, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1 - 0.25 * ramp(t, d - 0.5, 0.5)); momDoor('smile'); mom.aR.sh.rotation.set(-0.3, 0, 1.9 + sin(t * 9) * 0.25); mom.aR.el.rotation.set(-0.3, 0, 0); sideTwo(t, d); });
 // 19 The door closed. The lock clicked. I had until sunrise.
-S(19, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(0.75 * (1 - ramp(t, 0.0, 0.5))); if (inDoor.rotation.y < -0.6) momDoor('smile'); push([DOORX - 3.4, 5.6, -17, DOORX + 0.4, 4.6, -8, 40], [DOORX - 3.2, 5.5, -16.4, DOORX + 0.4, 4.6, -8, 40], t, d); });
-S(19, (t, d) => { night({ porch: false }); miloPorch('sad', -10.6); push([DOORX + 2.3, 4.6, -11.6, DOORX + 1.9, 4.4, -8, 34], [DOORX + 2.2, 4.55, -11.2, DOORX + 1.9, 4.4, -8, 32], t, d); }, 'lock');
+S(19, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(0.75 * (1 - ramp(t, 0.0, 0.5))); if (inDoor.rotation.y < -0.6) momDoor('smile'); ZK = 1; push([399.6, 5.6, -21.4, DOORX + 0.6, 4.4, -8.6, 40], [399.2, 5.5, -20.6, DOORX + 0.6, 4.4, -8.6, 39], t, d); });
+S(19, (t, d) => { night({ porch: false }); miloPorch('sad', -10.6); ZK = 1; push([DOORX + 2.3, 4.6, -11.6, DOORX + 1.9, 4.4, -8, 34], [DOORX + 2.2, 4.55, -11.2, DOORX + 1.9, 4.4, -8, 32], t, d); }, 'lock');
 S(19, (t, d) => { night({ porch: false }); miloPorch('sad', -10.8); milo.neck.rotation.x = 0.2; push([DOORX + 6, 15, -30, DOORX, 2.4, -10, 42], [DOORX + 6, 16.5, -32, DOORX, 2.4, -10, 42], t, d); }, 'I');
 // 20 I tried everything. I hummed Mom's pancake song through the mail slot. She turned up the radio.
-S(20, (t, d) => { night({ porch: false }); miloPorch('flat'); milo.neck.rotation.y = 0.35 * sin(t * 1.6); cu(milo, t, d, { dist: 7.2, yaw: -0.3, push: 0.5 }); });
+S(20, (t, d) => { night({ porch: false }); A(milo, DOORX + 1.5, -12.6, PI, 0); face(milo, 'flat'); milo.neck.rotation.y = 0.35 * sin(t * 1.6); cu(milo, t, d, { dist: 7.2, yaw: -0.3, push: 0.5 }); });
 S(20, (t, d) => { night({ porch: false }); A(milo, DOORX + 0.3, -10.2, 0, 0); squat(milo, 0.55); face(milo, 'happy'); milo.neck.rotation.z = 0.15 * sin(t * 4);
-  push([DOORX + 5.6, 3.6, -14.2, DOORX + 0.4, 3.2, -8.6, 38], [DOORX + 5.0, 3.5, -13.6, DOORX + 0.4, 3.2, -8.6, 38], t, d); }, 'hummed');
+  ZK = 1; push([DOORX + 7.4, 4.4, -14.6, DOORX + 0.2, 3.0, -9.2, 42], [DOORX + 6.8, 4.3, -14.0, DOORX + 0.2, 3.0, -9.2, 42], t, d); }, 'hummed');
 S(20, (t, d) => { md('innight', { room: 30 }); A(mom, 412.5, -3.6, PI, 0); face(mom, 'flat'); aimArm(mom, mom.aR, 1, -0.2, 3.4, 2.4, 0.3); KNOB.rotation.y = -1.2 * ramp(t, 0.3, 0.6);
   push([406.6, 5.4, -0.4, 412.6, 3.6, -6.4, 42], [407.4, 5.2, -1.2, 412.6, 3.6, -6.4, 40], t, d); }, 'She');
 // 21 I wrote my name in chalk across the whole sidewalk. Mom pulled the curtains.
@@ -164,8 +167,8 @@ const chalkN = (t, t0, t1) => Math.floor(clamp((t - t0) / (t1 - t0)) * 4.0 + 1e-
 S(21, (t, d) => { night({ porch: false }); const n = chalkN(t, 0.2, d + 1.4); CHALK.forEach((m, i) => m.visible = i < n); const x = 399.5 + Math.min(3, n) * 3.0 + 0.6;
   A(milo, x, -17.6, PI, GY + 0.1); squat(milo); milo.aR.sh.rotation.set(-0.7, 0, 0.15); milo.aR.el.rotation.x = -0.4 + 0.1 * sin(t * 14); CHALKS.visible = true; face(milo, 'flat');
   push([x - 5.5, 3.0, -24.2, x, -0.6, -18.6, 44], [x - 5.0, 3.0, -23.6, x, -0.6, -18.6, 44], t, d); });
-S(21, (t, d) => { night({ porch: false }); CHALK.forEach(m => m.visible = true); A(milo, 412.6, -18.6, -0.4, GY + 0.1); face(milo, 'sad'); milo.neck.rotation.x = -0.4;
-  push([404.4, 22, -9, 404.6, GY, -19.6, 46], [404.4, 23.5, -9.4, 404.6, GY, -19.6, 46], t, d); }, 'whole');
+S(21, (t, d) => { ZK = 1; night({ porch: false }); CHALK.forEach(m => m.visible = true); A(milo, 412.6, -18.6, -0.4, GY + 0.1); face(milo, 'sad'); milo.neck.rotation.x = -0.4;
+  push([404.4, 21, -15.8, 404.2, GY, -19.6, 48], [404.4, 22.5, -15.9, 404.2, GY, -19.6, 48], t, d); }, 'whole');
 S(21, (t, d) => { md('innight', { room: 30 }); CHALK.forEach(m => m.visible = true); A(milo, 404.4, -21.6, 0, GY + 0.1); face(milo, 'sad'); A(mom, WXC, -6.0, PI, 0); face(mom, 'flat');
   const k = ramp(t, 0.25, 1.1); curtains(k); armsUpP(mom, 0.55); mom.aR.sh.rotation.z = lerp(-0.9, -0.25, k); mom.aL.sh.rotation.z = lerp(0.9, 0.25, k);
   push([WXC + 1.2, 6.4, 3.6, WXC, 4.2, -14, 46], [WXC + 1.0, 6.3, 2.8, WXC, 4.2, -14, 46], t, d); }, 'Mom');
@@ -177,23 +180,23 @@ const onSwing = (f = 'sad') => { sitOn(milo, SWX, SWY + 0.15, SWZ + 0.15, PI, 1.
 S(22, (t, d) => { night({ porch: false }); onSwing('sad'); shiver(milo, t); push([SWX + 4.6, 4.6, SWZ - 9, SWX, 3.4, SWZ, 40], [SWX + 4.2, 4.5, SWZ - 8.2, SWX, 3.4, SWZ, 40], t, d); }, 'sat');
 // 23 And I thought about Mochi. When she was little, she was scared of the dark. So we made a knock. Just ours.
 S(23, (t, d) => { night({ porch: false }); onSwing('sad'); shiver(milo, t * 0.3); milo.neck.rotation.x = 0.05; cu(milo, t, d, { dist: 6.2, yaw: 0.2, push: 0.4 }); });
-const bedMochi = (f = 'shock') => { sitOn(mochi, 433.6, 2.1, 2.6, 0, 0.0); face(mochi, f); mochi.aR.sh.rotation.set(-0.3, 0, 0.25); mochi.aL.sh.rotation.set(-0.3, 0, -0.25); return mochi; };
-S(23, (t, d) => { md('flash', { night: 40 }); bedMochi('shock'); mochi.neck.rotation.y = 0.3 * sin(t * 2); push([427.6, 6.4, -2.8, 433.6, 3.6, 3.6, 44], [428.2, 6.2, -2.0, 433.6, 3.6, 3.6, 44], t, d); }, 'When');
-S(23, (t, d) => { md('flash', { night: 40 }); bedMochi('shock'); mochi.neck.rotation.y = -0.7; MDOOR.position.z = 10.1 + 0.05 * KN(t, [0.15, 0.4]);
-  push([430.6, 5.6, -3.4, 421.6, 4.6, 9.6, 46], [430.2, 5.5, -2.8, 421.6, 4.6, 9.6, 46], t, d); }, 'So');
-S(23, (t, d) => { md('flash', { night: 40 }); bedMochi('happy'); mochi.neck.rotation.y = -0.5; cu(mochi, t, d, { dist: 6.6, yaw: -0.4, push: 0.4 }); }, 'Just');
+const bedMochi = (f = 'shock') => { sitOn(mochi, 434.0, 2.1, 4.0, -PI / 2, 0.0); face(mochi, f); mochi.aR.sh.rotation.set(-0.3, 0, 0.25); mochi.aL.sh.rotation.set(-0.3, 0, -0.25); return mochi; };
+S(23, (t, d) => { md('flash', { night: 40 }); bedMochi('shock'); mochi.neck.rotation.y = 0.3 * sin(t * 2); ZK = 1; push([423.6, 6.6, -4.6, 432.4, 3.4, 4.0, 44], [424.2, 6.4, -4.0, 432.4, 3.4, 4.0, 44], t, d); }, 'When');
+S(23, (t, d) => { ZK = 1; md('flash', { night: 40 }); bedMochi('shock'); mochi.neck.rotation.y = -0.7; MDOOR.position.z = 10.1 + 0.05 * KN(t, [0.15, 0.4]);
+  ZK = 1; push([430.6, 5.6, -3.4, 421.6, 4.6, 9.6, 46], [430.2, 5.5, -2.8, 421.6, 4.6, 9.6, 46], t, d); }, 'So');
+S(23, (t, d) => { md('flash', { night: 40 }); bedMochi('happy'); mochi.neck.rotation.y = -0.3; ZK = 1; const h = headP(mochi); push([h.x - 7.4, h.y + 0.4, h.z - 2.4, h.x, h.y - 0.4, h.z, 38], [h.x - 6.8, h.y + 0.4, h.z - 2.2, h.x, h.y - 0.4, h.z, 36], t, d); }, 'Just');
 // 24 One. Then two fast. Then one. It meant, it's me. You're safe.
 S(24, (t, d, wt) => { md('flash', { night: 40 }); bedMochi('happy'); mochi.neck.rotation.y = -0.6; const ks = [wt('One'), wt('two'), wt('two') + 0.2, wt('one', 1)]; MDOOR.position.z = 10.1 + 0.06 * KN(t, ks, 0.13);
-  push([423.4, 5.0, 3.4, 421.6, 4.4, 10, 40], [423.2, 4.9, 4.0, 421.6, 4.4, 10, 38], t, d); });
-S(24, (t, d) => { md('flash', { night: 40 }); bedMochi('happy'); mochi.neck.rotation.y = -0.4; cu(mochi, t, d, { dist: 6.0, yaw: -0.3, push: 0.3 }); }, 'It');
+  ZK = 1; push([423.4, 5.0, 3.4, 421.6, 4.4, 10, 40], [423.2, 4.9, 4.0, 421.6, 4.4, 10, 38], t, d); });
+S(24, (t, d) => { md('flash', { night: 40 }); bedMochi('happy'); mochi.neck.rotation.y = -0.2; ZK = 1; const h = headP(mochi); push([h.x - 7.0, h.y + 0.3, h.z + 1.6, h.x, h.y - 0.4, h.z, 38], [h.x - 6.6, h.y + 0.3, h.z + 1.5, h.x, h.y - 0.4, h.z, 36], t, d); }, 'It');
 // 25 The sky was going grey. I crept along the house to her window.
-S(25, (t, d) => { md('grey', { room: 0 }); push([400, 6, -46, 410, 20, -8, 52], [400, 6.6, -45, 410, 21.5, -8, 52], t, d); });
+S(25, (t, d) => { ZK = 1; md('grey', { room: 0 }); push([404, 4.5, -50, 406, 10, -10, 50], [404, 4.8, -48.5, 406, 10.4, -10, 50], t, d); });
 S(25, (t, d) => { md('grey'); A(milo, 414 + t * 2.4, -10.6, PI / 2, GY); walkP(milo, t, 6, 0.4); milo.body.rotation.x = 0.28; face(milo, 'flat');
-  const x = milo.root.position.x; push([x + 3, 3.8, -20.5, x + 3, 2.6, -9, 44], [x + 4, 3.8, -20.5, x + 4, 2.6, -9, 44], t, d); }, 'crept');
+  const x = milo.root.position.x; ZK = 1; push([x + 1.0, 4.6, -25, x + 1.0, 3.0, -10.6, 40], [x + 1.6, 4.6, -24.6, x + 1.6, 3.0, -10.6, 40], t, d); }, 'crept');
 // 26 And I knocked. One. Two fast. One.
 const atMochiWin = (k, f = 'flat') => { A(milo, MWC - 0.6, -10.25, 0, GY); face(milo, f); knockP(milo, k, -2.15); milo.neck.rotation.x = -0.3; return milo; };
-S(26, (t, d, wt) => { md('grey'); const ks = [wt('One'), wt('Two'), wt('Two') + 0.2, wt('One', 1)]; atMochiWin(KN(t, ks, 0.13)); sitOn(mochi, 433.6, 2.1, 2.6, 0, 0.0); face(mochi, 'sleep'); mochiLight.intensity = 12;
-  push([MWC + 2.6, 3.0, -15.6, MWC - 0.2, 3.6, -8.4, 40], [MWC + 2.3, 3.0, -15.0, MWC - 0.2, 3.6, -8.4, 40], t, d); });
+S(26, (t, d, wt) => { md('grey'); const ks = [wt('One'), wt('Two'), wt('Two') + 0.2, wt('One', 1)]; atMochiWin(KN(t, ks, 0.13)); sitOn(mochi, 434.0, 2.1, 4.0, -PI / 2, 0.0); face(mochi, 'sleep'); mochiLight.intensity = 12;
+  ZK = 1; push([MWC + 7.0, 4.6, -17.0, MWC - 0.4, 4.0, -8.8, 40], [MWC + 6.6, 4.55, -16.4, MWC - 0.4, 4.0, -8.8, 40], t, d); });
 // 27 Nothing.
 S(27, (t, d) => { md('ingrey'); atMochiWin(0, 'sad'); milo.aR.sh.rotation.set(0, 0, 0.1); milo.aR.el.rotation.set(0, 0, 0); push([MWC - 0.4, 4.2, -3.0, MWC - 0.6, 3.2, -10.2, 32], [MWC - 0.4, 4.1, -3.6, MWC - 0.6, 3.2, -10.2, 32], t, d); });
 // 28 Then, from the other side of the glass, a tiny fist knocked back.
@@ -202,15 +205,15 @@ S(28, (t, d, wt) => { md('ingrey'); atMochiWin(0, 'sad'); milo.aR.sh.rotation.se
   push([MWC + 3.2, 6.0, 0.6, MWC - 0.2, 3.4, -9.4, 44], [MWC + 2.8, 5.8, -0.2, MWC - 0.2, 3.4, -9.4, 42], t, d); });
 // 29 Milo?
 S(29, (t, d) => { md('grey'); atMochiWin(0, 'happy'); milo.aR.sh.rotation.set(0, 0, 0.1); milo.aR.el.rotation.set(0, 0, 0); A(mochi, MWC + 0.2, -6.45, PI, 0); face(mochi, 'shock');
-  push([MWC - 1.0, 3.6, -14.4, MWC + 0.2, 4.8, -6.4, 32], [MWC - 0.9, 3.7, -13.6, MWC + 0.2, 4.8, -6.4, 30], t, d); });
+  ZK = 1; push([MWC + 4.5, 4.0, -17.5, MWC + 0.2, 4.6, -6.4, 30], [MWC + 4.3, 4.0, -16.8, MWC + 0.2, 4.6, -6.4, 28], t, d); });
 // 30 The sun came up over the hills. The porch light flicked on. And Mom came running out in her slippers.
-S(30, (t, d) => { md('dawn'); SUNRISE.visible = true; SUNRISE.position.set(360, -6 + t * 6.5, -230); push([404, 3.0, -14, 372, 6, -60, 48], [404, 3.2, -14.6, 372, 7, -60, 48], t, d); });
+S(30, (t, d) => { ZK = 1; md('dawn'); SUNRISE.visible = true; SUNRISE.position.set(360, 8 + t * 7, -230); push([404, 16, -14, 380, 14, -120, 48], [404, 16.4, -14.6, 380, 14.6, -120, 48], t, d); });
 S(30, (t, d, wt) => { const t0 = 0.25; md('dawn', { porch: t > t0 && !flick(t, t0) }); push([398.4, 6.2, -14.4, 395.6, 6.4, -9.4, 32], [398.1, 6.2, -13.6, 395.6, 6.4, -9.4, 30], t, d); }, 'porch');
 S(30, (t, d) => { md('dawn', { porch: true }); doorOpen(ramp(t, 0, 0.35)); const z = lerp(-6.6, -9.6, clamp((t - 0.2) / 1.0)); A(mom, DOORX + 0.5, z, PI, 0); run(mom, t, 10, 0.7); face(mom, 'shock'); SLIP.forEach(s => s.visible = true);
   A(milo, DOORX, -13.6, 0, 0); face(milo, 'happy'); push([DOORX - 6, 2.4, -16.6, DOORX + 0.5, 1.6, -8.6, 44], [DOORX - 5.6, 2.5, -16, DOORX + 0.5, 1.8, -8.6, 44], t, d); }, 'And');
 // 31 Milo! Where have you been all night?
 S(31, (t, d) => { md('dawn', { porch: true }); doorOpen(1); A(mom, DOORX + 0.5, -9.8, PI, 0); face(mom, 'happy'); SLIP.forEach(s => s.visible = true); reachP(mom, 0.6); A(milo, DOORX, -13.6, 0, 0); face(milo, 'happy');
-  cu(mom, t, d, { dist: 7.4, yaw: 0.35, push: 0.5 }); });
+  ZK = 1; const h = headP(mom); push([h.x + 5.5, h.y + 0.4, h.z - 8.0, h.x, h.y - 0.4, h.z, 36], [h.x + 5.2, h.y + 0.4, h.z - 7.4, h.x, h.y - 0.4, h.z, 34], t, d); });
 // 32 She hugged me so hard my feet left the porch.
 S(32, (t, d, wt) => { md('dawn', { porch: true }); doorOpen(1); SLIP.forEach(s => s.visible = true); const up = ramp(t, wt('left') - 0.2, 0.5); A(mom, DOORX + 0.5, -10.2, PI, 0); face(mom, 'happy'); mom.body.rotation.x = -0.12 * up;
   Fl(milo, DOORX + 0.5, 2.55 + 1.0 * up, -12.15, 0, 0, 0); face(milo, 'happy'); milo.aR.sh.rotation.set(-0.3, 0, 1.1); milo.aL.sh.rotation.set(-0.3, 0, -1.1); for (const l of [milo.lR, milo.lL]) { l.sh.rotation.x = 0.15 * up; l.el.rotation.x = 0.5 * up; }
@@ -223,11 +226,11 @@ S(33, (t, d, wt) => { md('inday'); hooks('all'); const ks = [[0, 396.8], [wt("Mo
 // 34 And a fourth hook. Right next to Mom's. With a big grey coat on it.
 S(34, (t, d, wt) => { md('inday'); hooks('all'); const x = lerp(HOOKX[3], HOOKX[0], sm(clamp(t / 1.2))); const p = ramp(t, wt('grey') - 0.3, 1.4); cam([x + 0.6, 5.0 - 0.6 * p, -2.6 + 1.4 * p, x, 4.4 - 0.4 * p, -7.8, 36]); });
 // 35 I asked Mom whose it was. She looked at it for a long time.
-S(35, (t, d) => { md('inday'); hooks('all'); A(milo, 398.4, -4.6, -2.7, 0); face(milo, 'flat'); milo.neck.rotation.x = -0.2; A(mom, 395.0, -3.6, PI + 0.2, 0); face(mom, 'flat');
-  push([401.6, 5.8, 3.8, 396.2, 4.4, -6.6, 46], [401.2, 5.7, 3.0, 396.2, 4.4, -6.6, 46], t, d); });
-S(35, (t, d) => { md('inday'); hooks('all'); A(mom, 395.0, -3.6, PI + 0.2, 0); face(mom, 'flat'); mom.neck.rotation.x = 0.1; cu(mom, t, d, { dist: 6.4, yaw: -0.5, push: 0.5 }); }, 'She');
+S(35, (t, d) => { md('inday'); hooks('all'); A(milo, 400.2, -1.0, -2.3, 0); face(milo, 'flat'); A(mom, 395.4, -3.9, PI + 0.2, 0); face(mom, 'flat');
+  ZK = 1; push([387.6, 5.6, -4.2, 398.0, 4.4, -2.4, 46], [388.0, 5.55, -4.0, 398.0, 4.4, -2.4, 45], t, d); });
+S(35, (t, d) => { md('inday'); hooks('all'); A(milo, 400.2, -1.0, -2.3, 0); face(milo, 'flat'); A(mom, 395.4, -3.9, PI + 0.2, 0); face(mom, 'flat'); mom.neck.rotation.x = 0.1; ZK = 1; push([391.0, 5.0, -7.3, 395.4, 4.4, -3.9, 50], [391.2, 5.0, -7.2, 395.4, 4.4, -3.9, 48], t, d); }, 'She');
 // 36 I don't know, sweetie. It's always been there.
-S(36, (t, d) => { md('inday'); hooks('all'); A(mom, 395.0, -3.6, PI + 0.6, 0); face(mom, 'sad'); mom.neck.rotation.z = 0.1; cu(mom, t, d, { dist: 6.6, yaw: 0.0, push: 0.4 }); });
+S(36, (t, d) => { md('inday'); hooks('all'); A(mom, 395.4, -3.9, 0.5, 0); face(mom, 'sad'); mom.neck.rotation.z = 0.1; ZK = 1; const h = headP(mom); push([h.x + 4.6, h.y + 0.3, h.z + 8.0, h.x, h.y - 0.4, h.z, 36], [h.x + 4.3, h.y + 0.3, h.z + 7.4, h.x, h.y - 0.4, h.z, 34], t, d); });
 // 37 But every evening now, she leaves the porch light on a little longer. Just in case.
 S(37, (t, d) => { md('dusk', { porch: true, room: 30 }); A(mom, WXC, -6.2, PI, 0); face(mom, 'flat'); SUN1.visible = true; SUN1.position.set(399, 8, -230);
   push([WXC - 3, 5.4, -17.6, WXC - 1, 5.0, -6, 38], [WXC - 3, 5.6, -19.6, WXC - 1, 5.2, -6, 40], t, d); });
@@ -281,3 +284,5 @@ window.collisionsAt = (t) => { animate(t); return fullCollisions(); };
 window.faceIssuesAt = (t) => { animate(t); return cast.filter(c => Object.values(c.faces).filter(f => f.visible).length !== 1).map(c => c.o.name); };
 window.renderAt(0);
 window.__ready = true;
+window.__dbg = (s) => eval(s);
+const _cam0 = cam; cam = (v) => { const k = ZK; _cam0([v[3] + (v[0] - v[3]) * k, v[4] + (v[1] - v[4]) * k, v[5] + (v[2] - v[5]) * k, v[3], v[4], v[5], v[6] || 46]); };
