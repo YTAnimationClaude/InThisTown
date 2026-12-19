@@ -9,4 +9,4 @@
 **Pinned comment** (paste in YouTube Studio; the hub cannot pin):
 If the thing from the woods was right behind YOU, what would you throw down for it to count? 🍚 Marbles, sprinkles, sequins... tell us what you'd trust 👇
 
-**Voice:** (filled in after the one generation)
+**Voice:** generated once on 2026-12-19 by the automatic build (the pipeline's consent): 40 lines, 2147 characters (eleven_multilingual_v2). Doubts, kept and not regenerated: line 22 "One more street" may be heard as "streak"; line 28 "It counted again" is quick and may be heard as "I count it again". Stutter check passed.
