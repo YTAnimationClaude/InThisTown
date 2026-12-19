@@ -130,7 +130,7 @@ S(23, (t, d) => { HD(0.8); boy('sad'); stand(milo, 726.6, -0.4, BOYLOOK, 'shock'
 S(23, (t, d) => { HD(0.8); boy('sad'); push([733.6, 2.6, -0.4, 731.4, 0.9, -5.4, 40], [733.4, 2.4, -0.9, 731.4, 0.9, -5.4, 40], t, d); }, 'sneakers');
 S(23, (t, d) => { HD(0.8); boy('sad'); const h = headP(oldboy); push([h.x + 0.6, h.y - 0.4, h.z + 5.4, h.x, h.y - 0.9, h.z, 40], [h.x + 0.5, h.y - 0.4, h.z + 4.8, h.x, h.y - 0.9, h.z, 40], t, d); }, 'sweater');
 // 24 He didn't say a word. He just held up his empty hands. Like me.
-S(24, (t, d, w) => { HD(0.8); boy('sad', ramp(t, w('held') - 0.1, 0.6)); const h = headP(oldboy); push([h.x + 0.6, h.y + 0.6, h.z + 8.2, h.x, h.y - 1.5, h.z + 0.8, 44], [h.x + 0.5, h.y + 0.5, h.z + 7.4, h.x, h.y - 1.5, h.z + 0.8, 44], t, d); });
+S(24, (t, d, w) => { HD(0.8); boy('sad', ramp(t, w('held') - 0.1, 0.6)); const h = headP(oldboy); push([h.x + 0.6, h.y + 0.4, h.z + 10.4, h.x, h.y - 0.9, h.z + 0.8, 54], [h.x + 0.5, h.y + 0.3, h.z + 9.8, h.x, h.y - 0.9, h.z + 0.8, 54], t, d); });
 S(24, (t, d) => { HD(0.8); boy('sad', 1); const c = stand(milo, 726.6, -0.4, BOYLOOK, 'sad'); emptyHands(c, ramp(t, 0, 0.4)); c.neck.rotation.x = 0.35; cu(c, t, d, { dist: 7.6, yaw: 0.3, push: 0.4, ty: -1.9, up: 1.6, fov: 42 }); }, 'Like');
 // 25 Then I heard footsteps behind me. Slow, grown-up footsteps.
 const pellComes = (t, x0 = 703.0, v = 1.6) => { const x = x0 + t * v, p = stand(t1, x, -0.6, PI / 2, 'flat'); walkP(p, t, 3.2, 0.3); return p; };

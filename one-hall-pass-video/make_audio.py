@@ -33,15 +33,14 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']; EL = lambda i: LN[i]['end']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; HERO = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]]
-bed(0.3, S0(8) - 0.1, 96, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.42)                                                  # photo day, every day
-drone(S0(8), S0(13) - 0.1, (-27, -20, -15), 0.5); bed(S0(8) + 0.3, S0(13) - 0.3, 62, TENSE, [0, None, None, 2, None, 1, None, None], 0.3, bass=False)   # Thursday: a gap where Dash stands
-bed(S0(13), S0(21) - 0.2, 108, SNEAK, [0, 2, 1, 2, 0, 2, 4, 2], 0.44)                                              # guarding Dash all day
-drone(S0(21), S0(25) - 0.1, (-24, -17, -12), 0.42); bed(S0(21) + 0.3, S0(25) - 0.3, 66, SNEAK, [0, None, 2, None, 1, None, None, None], 0.26, bass=False)   # the sleepover
-bed(S0(25), S0(30) - 0.1, 92, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.38)                                    # the morning, the camera
-drone(S0(30), S0(33) - 0.4, (-24, -17, -12, -5), 0.4)                                                              # say cheese
-bed(S0(33), S0(35) - 0.1, 80, HERO, [0, None, 2, None, 4, None, 2, None], 0.32)                                     # that's when we got it
-bed(S0(35), S0(39) - 0.1, 100, SNEAK, [0, 1, 2, 1, 0, 1, 3, 1], 0.4)                                               # the thumb photo
-bed(S0(39), DUR - 0.6, 96, HAPPY, [0, 2, 4, 2, 0, 2, 4, 2], 0.36)                                                  # the safest spot
+bed(0.3, S0(7) - 0.1, 96, HAPPY, [0, 2, 1, 2, 0, 1, 3, 1], 0.4)                                                  # the one pass, Dash's sleeve
+drone(S0(7), S0(12) - 0.1, (-27, -20, -15), 0.45); bed(S0(7) + 0.3, S0(12) - 0.3, 62, TENSE, [0, None, None, 2, None, 1, None, None], 0.3, bass=False)   # what happens to a kid who leaves
+bed(S0(12), S0(18) - 0.2, 100, SNEAK, [0, 2, 1, 2, 0, 2, 4, 2], 0.4)                                              # the crying in the hallway, the walk out
+drone(S0(18), S0(25) - 0.1, (-29, -22, -17), 0.5); bed(S0(18) + 0.3, S0(25) - 0.3, 58, TENSE, [0, None, None, None, 2, None, None, None], 0.24, bass=False)   # the hallway loops
+drone(S0(25), S0(29) - 0.1, (-31, -24, -19, -12), 0.5)                                                             # footsteps, Pell's old pass
+bed(S0(29), S0(30) - 0.1, 80, HERO, [0, None, 2, None, 4, None, 2, None], 0.34)                                     # held up high, the next door
+bed(S0(30), S0(35) - 0.1, 84, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.32)                                    # back in class, the sandwich
+drone(S0(35), DUR - 0.2, (-27, -20, -15), 0.4)                                                                     # Dash, listening
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -57,32 +56,21 @@ def steps(t0, t1, every=0.5, vol=0.22, f=95):
     for tt in np.arange(t0, t1, every): put(sfx, thud(f, 0.16), tt, vol)
 def shutter(t0, vol=0.6):   # camera click: a sharp tick, the mirror, a second tick; the flash whine after
     put(sfx, tick(), t0, vol); put(sfx, thud(240, 0.06), t0 + 0.01, vol * 0.6); put(sfx, tick(), t0 + 0.07, vol * 0.8); put(sfx, sweep(3200, 5200, 0.35), t0 + 0.05, vol * 0.12)
-put(sfx, chime(988, 0.8), wt(0, 'class'), 0.35)                                                # the school bell
-shutter(wt(1, 'Click') + 0.05)                                                                 # the photographer's flash (shot 'Click', flash at +0.1)
-put(sfx, whoosh(0.4, 600, 3000), wt(2, 'wall') - 0.1, 0.25)                                     # the photo goes up
-put(sfx, pop(1400), S0(6) + 0.05, 0.45)                                                        # Got it! (the tooth comes out)
-put(sfx, pop(700), wt(7, 'bandage'), 0.2); put(sfx, pop(900), wt(7, 'tooth'), 0.2)
-put(sfx, whoosh(0.4, 600, 3000), wt(8, 'photo') - 0.1, 0.25)
-put(sfx, thud(55, 0.6), wt(10, 'gap') + 0.05, 0.35)                                            # the gap
-steps(S0(14) - 0.06, EL(14), 0.36, 0.18)                                                        # around the puddles
-steps(S0(15) - 0.06, EL(16), 0.55, 0.2, 80)                                                     # down the stairs, step by step
-put(sfx, sweep(900, 600, 0.6), wt(18, 'Blow') + 0.1, 0.18)                                      # blowing on the soup
-# the big kids' ball: a slap at every catch, in each of the three yard shots (their ball clock is shot time + 0, 3 and 6 s)
-YS = [(S0(19) - 0.06, 0.0), (wt(19, 'Zara') - 0.05, 3.0), (S0(20) - 0.06, 6.0)]
-for j_, (s_, off) in enumerate(YS):
-    e_ = YS[j_ + 1][0] if j_ + 1 < len(YS) else S0(21) - 0.06
-    for k_ in range(12):
-        tt = s_ + k_ / 0.55 - off
-        if s_ <= tt < e_: put(sfx, thud(150, 0.12), tt, 0.25)
-put(sfx, tick(), S0(22) - 0.1, 0.4)                                                            # Grandma's torch clicks on
-steps(S0(25) - 0.06, wt(25, 'Mochi'), 0.62, 0.14)                                               # tiptoeing to school
-put(sfx, whoosh(0.5, 500, 2400), wt(30, 'gave') , 0.25)                                         # the camera changes hands
-shutter(S0(32) - 0.06 + 0.12)                                                                  # Click.
-put(sfx, sweep(500, 1600, 0.5), wt(33, 'He') , 0.15)                                            # the penny drops
-put(sfx, whoosh(0.4, 600, 3000), wt(35, 'photo') - 0.1, 0.25)
-put(sfx, sweep(260, 120, 0.7), wt(36, 'thumb'), 0.25)                                           # the giant thumb
-shutter(DUR - 0.55)                                                                            # Monday: Dash takes it again
-put(sfx, chime(784, 1.2), DUR - 0.5, 0.25)
+put(sfx, chime(988, 0.8), wt(0, 'school'), 0.35)                                               # the school bell, on the hallway shot
+put(sfx, thud(120, 0.25), wt(3, 'gone'), 0.4)                                                  # USED: the stamp on Pip's pass
+put(sfx, pop(700), wt(5, 'lunchbox'), 0.2)                                                     # the lunchbox lid
+steps(wt(16, 'walked') - 0.05, EL(16) + 0.2, 0.42, 0.18)                                        # out the door
+put(sfx, tick(), wt(18, 'clicked'), 0.5); put(sfx, thud(240, 0.07), wt(18, 'clicked') + 0.02, 0.35)   # the door clicks shut
+steps(S0(19) - 0.06, wt(22, 'ran') - 0.1, 0.52, 0.16)                                           # walking the hallway, lap after lap
+steps(wt(22, 'ran'), wt(22, 'Next') - 0.1, 0.24, 0.2)                                            # running
+put(sfx, sweep(220, 150, 1.2), wt(22, 'dimmer'), 0.18)                                          # the lights sag
+put(sfx, thud(55, 0.7), wt(23, 'saw') + 0.05, 0.35)                                             # the boy
+steps(S0(25) + 0.2, EL(25) + 0.6, 0.98, 0.3, 65)                                                 # slow, grown-up footsteps
+put(sfx, whoosh(0.5, 400, 2200), wt(29, 'held'), 0.2)                                           # the pass held up
+put(sfx, chime(784, 1.0), wt(29, 'classroom'), 0.25)                                            # the next door: their classroom
+put(sfx, whoosh(0.3, 900, 3500), wt(32, 'Page'), 0.18)                                          # page forty-two
+put(sfx, pop(500), wt(34, 'sandwich'), 0.18)                                                    # the sandwich on his desk
+put(sfx, sweep(260, 120, 0.9), wt(35, 'Listening'), 0.22)                                       # listening
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope

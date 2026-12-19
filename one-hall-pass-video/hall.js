@@ -115,7 +115,7 @@ const oldboy = townie('oldboy', { skin: '#f0caa0', shirt: { fab: 'knit', c: '#8a
 oldboy.root.rotation.order = 'YXZ'; ALL.push(oldboy);
 // sitting on the floor against the lockers, knees up, facing +z
 function boyAt(f = 'sad', hands = 0, x = 731.4) { const c = oldboy; Fl(c, x, 1.32, -6.45, 0, 0, 0); for (const l of [c.lR, c.lL]) { l.sh.rotation.x = -1.7; l.el.rotation.x = 1.62; } c.lR.sh.rotation.z = 0.1; c.lL.sh.rotation.z = -0.1;
-  for (const [l, s] of [[c.aR, 1], [c.aL, -1]]) { l.sh.rotation.set(lerp(-0.55, -1.25, hands), 0, s * lerp(0.42, 0.28, hands)); l.el.rotation.set(lerp(-0.6, -0.55, hands), 0, 0); } face(c, f); return c; }
+  for (const [l, s] of [[c.aR, 1], [c.aL, -1]]) { l.sh.rotation.set(lerp(-0.55, -1.75, hands), 0, s * lerp(0.42, -0.04, hands)); l.el.rotation.set(lerp(-0.6, -0.7, hands), 0, 0); } face(c, f); return c; }
 // ---------- the hallway dims, lap after lap (k 0 = normal, 1 = nearly dark, fog closing in) ----------
 const HALLFOG = new THREE.Color('#120f16');
 function hallDim(k) { HLM.emissiveIntensity = 0.9 * (1 - 0.8 * k); HCM.emissiveIntensity = 0.55 * (1 - 0.85 * k); fillL.intensity *= 1 - 0.7 * k; hemi.intensity *= 1 - 0.6 * k; sun.intensity *= 1 - 0.55 * k;
