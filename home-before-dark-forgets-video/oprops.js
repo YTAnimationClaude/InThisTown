@@ -102,22 +102,22 @@ function porchLight(on) { PLAMPM.emissiveIntensity = on ? 2.2 : 0.02; PLAMPM.col
 const SWX = 385.9, SWZ = -10.6, SWY = 1.55;
 const SWING = new THREE.Group(); SWING.position.set(SWX, 11.0, SWZ); scene.add(SWING);
 { const S = { fab: 'planks', c: '#c98a4b', bump: 1.4 }, ROPE = '#d8c7a0'; const seat = new THREE.Group(); seat.position.y = SWY - 11.0; SWING.add(seat); SWING.userData.seat = seat;
-  seat.add(at(rbox(4.4, 0.3, 1.6, S, 0.08), 0, 0, 0), at(rbox(4.4, 1.6, 0.25, S, 0.08), 0, 0.95, 0.85, -0.15), at(rbox(0.25, 0.9, 1.5, S, 0.06), -2.1, 0.55, 0.05), at(rbox(0.25, 0.9, 1.5, S, 0.06), 2.1, 0.55, 0.05));
-  for (const s of [-1, 1]) cyl(0.07, 11.0 - SWY - 0.15, ROPE, s * 2.0, (11.0 - SWY + 0.15) / 2, 0, seat, 6); }
+  seat.add(at(rbox(5.6, 0.3, 1.3, S, 0.08), 0, 0, 0.15), at(rbox(5.6, 1.6, 0.25, S, 0.08), 0, 0.95, 0.85, -0.15), at(rbox(0.25, 0.9, 1.3, S, 0.06), -2.7, 0.55, 0.15), at(rbox(0.25, 0.9, 1.3, S, 0.06), 2.7, 0.55, 0.15));
+  for (const s of [-1, 1]) cyl(0.07, 11.0 - SWY - 0.15, ROPE, s * 2.7, (11.0 - SWY + 0.15) / 2, 0, seat, 6); }
 // the chalk name on the sidewalk, written letter by letter
 const CHALK = 'MILO'.split('').map((ch, i) => { const t = canvasTex(256, 256, (g) => { g.clearRect(0, 0, 256, 256); g.font = '900 230px Cap, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,255,255,0.92)'; g.fillText(ch, 128, 138);
     g.globalCompositeOperation = 'destination-out'; const r = rng(30 + i); for (let k = 0; k < 900; k++) { g.fillStyle = `rgba(0,0,0,${0.3 + r() * 0.5})`; g.fillRect(r() * 256, r() * 256, 2 + r() * 3, 1 + r() * 2); } });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: 1 })); m.rotation.x = -PI / 2; m.position.set(399.5 + i * 3.0, GY + 0.13, -19.0); m.visible = false; scene.add(m); return m; });
 
 // ---------- the street in front of the house (all at GY) ----------
-scene.traverse(m => { if (m.isMesh && m.material === OUTM) m.visible = false; });
+{ const gone = []; scene.traverse(m => { if (m.isMesh && m.material === OUTM) gone.push(m); }); gone.forEach(m => m.parent.remove(m)); }   // the old black backdrop: removed, also from the colliders
 sink(GY, () => { const X = 391.5;
   box(200, 0.3, 90, TX.grass, 400, -0.2, -62); box(200, 0.3, 8.2, TX.grass, 400, -0.15, -12.7);
   box(200, 0.3, 4.6, TX.walk, 400, -0.05, -19.1); box(200, 0.45, 0.5, { fab: 'concrete', c: '#b9bcc6', bump: 1 }, 400, 0.02, -21.7); box(200, 0.12, 12, TX.asphalt, 400, -0.06, -28); for (let x = 303.5; x < 500; x += 8) box(3.4, 0.02, 0.4, '#ffd43b', x, 0.01, -28).castShadow = false;
   for (const z of [-22.6, -33.4]) box(200, 0.02, 0.25, '#f1f1f1', 400, 0.01, z).castShadow = false;
   box(200, 0.45, 0.5, { fab: 'concrete', c: '#b9bcc6', bump: 1 }, 400, 0.02, -34.3); box(200, 0.3, 4.2, TX.walk, 400, -0.05, -36.7);
   for (let k = 0; k < 2; k++) rb(2.4, 0.16, 1.1, { fab: 'concrete', c: '#c9c2b2' }, 391.5 + (k % 2 ? 0.25 : -0.25), 0.08, -17.6 - k * 0.1, scene, 0.06);
-  mailbox(398.8, -17.6, '#ff8a1f'); lamp(X + 30, -20.4); lamp(X - 16, -20.4); lamp(X + 22, -36.0); lamp(X - 26, -36.0);
+  mailbox(416.5, -17.6, '#ff8a1f'); lamp(X + 30, -20.4); lamp(X - 16, -20.4); lamp(X + 22, -36.0); lamp(X - 26, -36.0);
   bush(381.5, -10.4, 1.0); bush(413.8, -10.0, 0.9, '#2a8a52'); bush(431.5, -10.2, 1.1); bush(437.5, -10.0, 0.9, '#2a8a52'); flowers(418.5, -9.9, 5, ['#ff5d8f', '#ffffff', '#ffd43b']);
   for (const [hx, wall, roof, door, sg] of [[X - 21, '#e9d8a6', '#5b4a8a', '#3f7d5a', 'WELCOME'], [X + 12.5, '#9fc5e8', '#4a5568', '#f4f1e8', 'HOME\nSWEET HOME'], [X + 44, '#d9c2ef', '#7443e0', '#ffd43b', 'WELCOME'], [X - 54, '#ffd6a5', '#8a3b2b', '#2a74f0', 'HOME BY\nDARK']]) { const g = new THREE.Group(); g.position.set(hx, 0, -52); scene.add(g);
     box(18, 10, 12, { fab: 'planks', c: wall, bump: 1.5 }, 0, 5, 0, g); for (const s of [-1, 1]) { const r = box(12, 0.5, 14, { fab: 'roof', c: roof, bump: 2.2 }, s * 5, 12.9, 0, g); r.rotation.z = -s * 0.6; }
