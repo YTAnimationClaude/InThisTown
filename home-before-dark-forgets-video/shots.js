@@ -123,7 +123,7 @@ S(9, (t, d, wt) => { ZK = 1; md('dusk', { porch: true }); SUN1.visible = true; S
   A(milo, 386 + t * 2.2, -27 + t * 3.4, 0.55, GY + 0.1); run(milo, t); face(milo, 'shock'); push([DOORX + 2, 6.4, -12.6, 396, 2.6, -40, 46], [DOORX + 2, 6.3, -13.2, 396, 2.6, -40, 46], t, d); }, 'sun');
 // 10 My foot touched the first step. And the last light went out.
 S(10, (t, d) => { md('dusk', { porch: true }); const u = clamp(t / 0.7); A(milo, DOORX, lerp(-20.6, -18.8, u), 0, -1.68); walkP(milo, t * 1.4, 9, 0.7); if (u >= 1) { legIK(milo.lR, 2.0, 0, 0.55, 1.9); milo.lL.sh.rotation.x = 0.15; milo.lL.el.rotation.x = 0.1; }
-  face(milo, 'shock'); cam([DOORX + 3.2, -0.5, -20.2, DOORX + 0.2, -1.0, -16.6, 40]); });
+  face(milo, 'shock'); ZK = 1; cam([DOORX + 8.6, 2.4, -22.4, DOORX, 1.0, -18.0, 40]); });
 S(10, (t, d, wt) => { const to = wt('out'), off = t > to; md(off ? 'night' : 'dusk', { porch: !off && !flick(t, to - 0.35), room: off ? 45 : 0 }); if (!off) { SUN1.visible = true; SUN1.position.set(399, 6 - 6 * clamp(t / to), -230); }
   A(milo, DOORX, -16.85, 0, STEP2 + 0.02); face(milo, off ? 'shock' : 'sad'); milo.neck.rotation.x = -0.15; push([DOORX - 9, 4.0, -26, DOORX + 0.8, 3.4, -11, 44], [DOORX - 8.4, 3.9, -25, DOORX + 0.8, 3.4, -11, 44], t, d); }, 'And');
 // 11 I knocked. Mom opened the door, and she smiled at me.
@@ -154,7 +154,7 @@ S(17, (t, d) => { md('innight', { room: 30 }); hooks('two'); ZK = 1; push([397.6
 S(18, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(1); momDoor('smile'); mom.aR.sh.rotation.set(-2.1, 0, 0.2 + sin(t * 9) * 0.1); mom.aR.el.rotation.set(-0.45, 0, 0); sideTwo(t, d); });
 // 19 The door closed. The lock clicked. I had until sunrise.
 S(19, (t, d) => { night({ porch: false }); miloPorch('sad'); doorOpen(0.75 * (1 - ramp(t, 0.0, 0.5))); ZK = 1; push([399.6, 5.6, -21.4, DOORX + 0.6, 4.4, -8.6, 40], [399.2, 5.5, -20.6, DOORX + 0.6, 4.4, -8.6, 39], t, d); });
-S(19, (t, d) => { night({ porch: false }); miloPorch('sad', -10.6); ZK = 1; push([395.4, 5.0, -18.0, 391.5, 4.2, -8.2, 34], [395.1, 4.95, -17.2, 391.5, 4.2, -8.2, 32], t, d); }, 'lock');
+S(19, (t, d) => { night({ porch: false }); miloPorch('sad', -11.6, 390.8); ZK = 1; push([398.0, 5.0, -16.0, 391.8, 4.2, -8.2, 30], [397.7, 4.95, -15.4, 391.8, 4.2, -8.2, 29], t, d); }, 'lock');
 S(19, (t, d) => { night({ porch: false }); miloPorch('sad', -10.8); milo.neck.rotation.x = 0.2; push([DOORX + 6, 15, -30, DOORX, 2.4, -10, 42], [DOORX + 6, 16.5, -32, DOORX, 2.4, -10, 42], t, d); }, 'I');
 // 20 I tried everything. I hummed Mom's pancake song through the mail slot. She turned up the radio.
 S(20, (t, d) => { night({ porch: false }); A(milo, DOORX + 1.5, -12.6, PI, 0); face(milo, 'flat'); milo.neck.rotation.y = 0.35 * sin(t * 1.6); cu(milo, t, d, { dist: 7.2, yaw: -0.3, push: 0.5 }); });
@@ -190,7 +190,7 @@ S(24, (t, d, wt) => { md('flash', { night: 40 }); bedMochi('happy'); mochi.neck.
   ZK = 1; push([423.4, 5.0, 3.4, 421.6, 4.4, 10, 40], [423.2, 4.9, 4.0, 421.6, 4.4, 10, 38], t, d); });
 S(24, (t, d) => { md('flash', { night: 40 }); bedMochi('happy'); mochi.neck.rotation.y = -0.2; ZK = 1; const h = headP(mochi); push([h.x - 7.0, h.y + 0.3, h.z + 1.6, h.x, h.y - 0.4, h.z, 38], [h.x - 6.6, h.y + 0.3, h.z + 1.5, h.x, h.y - 0.4, h.z, 36], t, d); }, 'It');
 // 25 The sky was going grey. I crept along the house to her window.
-S(25, (t, d) => { ZK = 1; md('grey', { room: 0 }); push([404, 4.5, -50, 406, 15, -10, 50], [404, 4.8, -48.5, 406, 15.6, -10, 50], t, d); });
+S(25, (t, d) => { ZK = 1; md('grey', { room: 0 }); push([398, 5.0, -21, 396, 15, -120, 50], [398, 5.2, -21.6, 396, 15.6, -120, 50], t, d); });
 S(25, (t, d) => { md('grey'); A(milo, 414 + t * 2.4, -13.1, PI / 2, GY); walkP(milo, t, 6, 0.4); milo.body.rotation.x = 0.28; face(milo, 'flat');
   const x = milo.root.position.x; ZK = 1; push([x + 1.0, 4.6, -26, x + 1.0, 3.0, -12.0, 40], [x + 1.6, 4.6, -25.6, x + 1.6, 3.0, -12.0, 40], t, d); }, 'crept');
 // 26 And I knocked. One. Two fast. One.
@@ -198,7 +198,7 @@ const atMochiWin = (k, f = 'flat') => { A(milo, MWC - 0.6, -10.5, 0, GY); face(m
 S(26, (t, d, wt) => { md('grey'); const ks = [wt('One'), wt('Two'), wt('Two') + 0.2, wt('One', 1)]; atMochiWin(KN(t, ks, 0.13)); sitOn(mochi, 434.0, 2.1, 4.0, -PI / 2, 0.0); face(mochi, 'sleep'); mochiLight.intensity = 12;
   ZK = 1; push([MWC + 7.0, 4.6, -17.0, MWC - 0.4, 4.0, -8.8, 40], [MWC + 6.6, 4.55, -16.4, MWC - 0.4, 4.0, -8.8, 40], t, d); });
 // 27 Nothing.
-S(27, (t, d) => { md('ingrey'); atMochiWin(0, 'sad'); milo.aR.sh.rotation.set(0, 0, 0.1); milo.aR.el.rotation.set(0, 0, 0); push([MWC - 0.4, 4.2, -3.0, MWC - 0.6, 3.2, -10.2, 32], [MWC - 0.4, 4.1, -3.6, MWC - 0.6, 3.2, -10.2, 32], t, d); });
+S(27, (t, d) => { md('ingrey'); atMochiWin(0, 'sad'); milo.aR.sh.rotation.set(0, 0, 0.1); milo.aR.el.rotation.set(0, 0, 0); push([MWC - 1.4, 4.2, -3.0, MWC - 0.6, 3.2, -10.2, 32], [MWC - 1.4, 4.1, -3.6, MWC - 0.6, 3.2, -10.2, 32], t, d); });
 // 28 Then, from the other side of the glass, a tiny fist knocked back.
 S(28, (t, d, wt) => { md('ingrey'); atMochiWin(0, 'sad'); milo.aR.sh.rotation.set(0, 0, 0.1); milo.aR.el.rotation.set(0, 0, 0); const tk = wt('knocked'), ks = [tk, tk + 0.26, tk + 0.42, tk + 0.7];
   A(mochi, MWC + 0.2, -6.45, PI, 0); face(mochi, 'flat'); const k = KN(t, ks, 0.13); mochi.aR.sh.rotation.set(-1.62 - 0.06 * k, 0, 0.05); mochi.aR.el.rotation.set(-0.12, 0, 0); mochi.root.position.z = -6.45 - 0.12 * k;
@@ -235,7 +235,7 @@ S(36, (t, d) => { md('inday'); hooks('all'); A(mom, 395.4, -3.9, 0.5, 0); face(m
 S(37, (t, d) => { md('dusk', { porch: true, room: 30 }); A(mom, WXC, -6.2, PI, 0); face(mom, 'flat'); SUN1.visible = true; SUN1.position.set(399, 8, -230);
   push([WXC - 3, 5.4, -17.6, WXC - 1, 5.0, -6, 38], [WXC - 3, 5.6, -19.6, WXC - 1, 5.2, -6, 40], t, d); });
 S(37, (t, d) => { md('night', { porch: true, room: 30 }); A(mom, WXC, -6.2, PI, 0); face(mom, 'flat'); CURT.forEach(m => m.visible = true);
-  push([DOORX + 5, 6.0, -36, DOORX + 5, 4.6, -10, 46], [DOORX + 5, 6.6, -42, DOORX + 5, 5.0, -10, 46], t, d); }, 'Just');
+  ZK = 1; const cx = (WXC + DOORX) / 2 + 0.6; push([cx, 5.6, -36, cx, 4.6, -10, 46], [cx, 6.4, -41.5, cx, 5.0, -10, 46], t, d); }, 'Just');
 
 shots.sort((a, b) => a.t - b.t); shots[0].t = 0;
 

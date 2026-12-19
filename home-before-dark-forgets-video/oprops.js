@@ -14,6 +14,7 @@ inDoor.position.x = 389.3; inDoor.scale.x = 4.4 / 4.8;
 const WX0 = 398.5, WX1 = 409.5, WY0 = 3.3, WY1 = 9.3, WXC = 404;
 for (const x of [WX0, WX1]) box(0.6, WY1 - WY0 + 0.6, 1.3, WHITE, x, (WY0 + WY1) / 2, -8.35); box(WX1 - WX0 + 1.4, 0.5, 1.7, WHITE, WXC, WY0 - 0.05, -8.3); box(WX1 - WX0 + 1.0, 0.6, 1.3, WHITE, WXC, WY1 + 0.1, -8.35);
 { const g = new THREE.Mesh(new THREE.PlaneGeometry(WX1 - WX0, WY1 - WY0), GLASS); g.position.set(WXC, (WY0 + WY1) / 2, -8.42); g.rotation.y = PI; scene.add(g); box(0.14, WY1 - WY0, 0.2, WHITE, WXC, (WY0 + WY1) / 2, -8.42); }
+box(30.6, 23, 0.6, { fab: 'stripes', c: '#7fa79b', c2: '#76a094', n: 1, ratio: 0.5 }, 401, 11.5, 28.3);   // the living room's back wall (seen through the front window)
 const ROD = cyl(0.12, 13.4, '#5a3a22', WXC, WY1 + 1.0, -7.5, scene, 10); ROD.rotation.z = PI / 2;
 const CURT = [-1, 1].map(s => { const m = rb(1, 6.9, 0.28, { fab: 'stripes', c: '#c8553d', c2: '#b84a34', n: 6 }, 0, WY1 + 0.9 - 3.45, -7.48, scene, 0.1); m.userData.s = s; return m; });
 function curtains(k) { for (const m of CURT) { const w = lerp(1.5, 5.7, k); m.scale.x = w; m.position.x = WXC + m.userData.s * (6.2 - w / 2); } }   // k: 0 open .. 1 closed
@@ -55,7 +56,7 @@ function coat(col, w, h, o = {}) { const g = new THREE.Group(); const C = { fab:
   if (o.buttons) for (let i = 0; i < 3; i++) g.add(at(rbox(0.13, 0.13, 0.06, '#1b1b22', 0.04), 0, -0.9 - i * h * 0.26, 0.31));
   return g; }
 const HOOKS = HOOKX.map((x) => { const g = new THREE.Group(); g.position.set(x, HOOKY, -7.75); scene.add(g); g.add(at(rbox(0.16, 0.5, 0.16, BRASS, 0.05), 0, 0.05, 0.1), at(rbox(0.16, 0.16, 0.42, BRASS, 0.05), 0, -0.18, 0.24)); return g; });
-const COATS = [coat('#6b6f78', 1.05, 3.6, { buttons: true }), coat('#2bb5a6', 0.95, 2.7), coat('#ff9ec4', 0.75, 1.9, { hood: true }), coat('#ff8a1f', 0.85, 2.3, { hood: true })];
+const COATS = [coat('#a4aab4', 1.05, 3.6, { buttons: true }), coat('#2bb5a6', 0.95, 2.7), coat('#ff9ec4', 0.75, 1.9, { hood: true }), coat('#ff8a1f', 0.85, 2.3, { hood: true })];
 COATS.forEach((c, i) => { c.position.set(HOOKX[i], HOOKY - 0.05, HOOKZ); scene.add(c); });
 // the family picture: Mom, Milo and Mochi (and the same picture without Milo)
 function famTex(withMilo) { return canvasTex(384, 288, (g) => { g.fillStyle = '#fdf6e3'; g.fillRect(0, 0, 384, 288); g.fillStyle = '#bfe3f7'; g.fillRect(14, 14, 356, 180); g.fillStyle = '#7cc47f'; g.fillRect(14, 194, 356, 80);
