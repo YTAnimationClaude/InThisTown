@@ -99,7 +99,7 @@ S(1, (t, d) => { md('snowdusk'); snowy(0.8); shadowHalf = 60; push([-70, 7, 3.5,
 S(1, (t, d) => { md('snowdusk'); snowy(0.8); push([TH.x + 3.4, 2.3, TH.z + 21.6, TH.x, 1.0, TH.z + 16, 44], [TH.x + 3.0, 2.2, TH.z + 21.0, TH.x, 1.0, TH.z + 16, 44], t, d); }, 'trees');
 S(1, (t, d) => { inLiving(); A(mochi, 396.5, 2.4, -0.6, 0); face(mochi, 'sad'); mochi.neck.rotation.x = 0.25; push([392.0, 6.2, 13.0, 398.0, 2.0, -2.0, 50], [392.6, 6.0, 12.2, 398.0, 2.0, -2.0, 50], t, d); }, 'presents');
 S(1, (t, d) => { inLiving(); push([410.2, 6.3, 3.4, 415.8, 5.0, 3.2, 48], [410.6, 6.3, 3.3, 415.8, 5.0, 3.2, 48], t, d); }, 'December');
-S(1, (t, d) => { md('snow'); snowy(1); shadowHalf = 40; bags(true); const x = 56 + t * 2.4; walker(k1, x, NZ + 1.0, PI / 2, t, 0, 'flat'); walker(k2, x - 3.4, NZ + 1.0, PI / 2, t, 1.3, 'flat'); walker(dash, x - 6.8, NZ + 1.0, PI / 2, t, 0.6, 'flat'); walker(zara, x - 10.2, NZ + 0.8, PI / 2, t, 2.0, 'flat');
+S(1, (t, d) => { md('snow'); snowy(1); shadowHalf = 40; bags(true); const x = 54.8 + t * 2.4; walker(k1, x, NZ + 1.0, PI / 2, t, 0, 'flat'); walker(k2, x - 3.4, NZ + 1.0, PI / 2, t, 1.3, 'flat'); walker(dash, x - 6.8, NZ + 1.0, PI / 2, t, 0.6, 'flat'); walker(zara, x - 10.2, NZ + 0.8, PI / 2, t, 2.0, 'flat');
   push([x - 15, 4.4, -1.5, x + 4, 3.2, -9.5, 50], [x - 14.4, 4.3, -1.7, x + 4.6, 3.2, -9.5, 50], t, d); }, 'school');
 // 2 And if you ask a grown-up why, they go quiet. Every single one of them.
 S(2, (t, d) => { md('snow'); snowy(0.8); A(milo, -12.0, NZ + 0.3, -PI / 2 + 0.2, SW); face(milo, 'smile'); milo.neck.rotation.x = -0.18; A(t1, -15.0, NZ - 0.2, PI / 2 - 0.2, SW); face(t1, 'smile'); t1.neck.rotation.x = 0.15; orb(V3(-13.5, 3.8, NZ), -0.25, 0.1, 13, 12, 46, t, d); });
@@ -134,7 +134,7 @@ S(7, (t, d) => { cellar(0.4); A(zara, 636.0, 2.0, PI + 0.2 - 0.5 * sg(t, 0, d), 
 S(7, (t, d) => { cellar(0.4); FBEAM.intensity = 0; push([638.0, 4.6, 2.6, 643.6, 3.4, -7.2, 46], [638.4, 4.5, 2.2, 643.6, 3.4, -7.2, 46], t, d); }, 'talk');
 // 8 Milo. Come and look at this.
 const zaraAtBox = (t, look = 0) => { A(zara, 643.4, -0.4, PI + 0.15, 0); face(zara, 'talk'); zara.body.rotation.x = 0.25; zara.neck.rotation.y = look; flashIn(zara, zara.aR, armP(zara, zara.aR, 1.3, 0.55, -1.2), V3(643.2, 0.6, -2.6), 1); };
-S(8, (t, d) => { cellar(0.5); zaraAtBox(t, -0.28 * (1 - ramp(t, d * 0.6, 0.4))); motes(V3(643.2, 1.6, -2.4), t); cu(zara, t, d, { dist: 8.6, yaw: -0.35, push: 0.5, ty: -0.8, up: 0.6 }); });
+S(8, (t, d) => { cellar(0.5); zaraAtBox(t, -0.2 * (1 - ramp(t, d * 0.6, 0.4))); motes(V3(643.2, 1.6, -2.4), t); cu(zara, t, d, { dist: 8.6, yaw: -0.35, push: 0.5, ty: -0.8, up: 0.6 }); });
 // 9 In a box under fifty years of dust, she had found two things.
 S(9, (t, d) => { cellar(0.5); zaraAtBox(t); face(zara, 'flat'); motes(V3(643.2, 1.4, -2.6), t, 1.8); FCONE.visible = false; FBEAM.intensity = 22; inBox(); push([643.0, 5.4, -5.6, 643.2, 0.7, -2.6, 46], [643.0, 5.1, -5.3, 643.2, 0.7, -2.6, 44], t, d); });
 // 10 A sleigh bell. And half of an old newspaper, with the headline torn away.
