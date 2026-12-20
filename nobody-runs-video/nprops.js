@@ -75,3 +75,5 @@ function nreset() { GATE.rotation.y = 0; HEDGEB.rotation.z = 0; HEDGEB.position.
   PACK.visible = true; MPACK.visible = false; MLACE.visible = false; DLEAVES.visible = DLEAVES2.visible = false; TICKET.visible = false; ST.root.scale.setScalar(1); }
 // Milo's mailbox moves a step east, clear of the gate path where Dash comes out
 { const bb = new THREE.Box3(), c = new THREE.Vector3(), mv = []; scene.traverse(m => { if (!m.isMesh || m.parent !== scene) return; bb.setFromObject(m); if (bb.isEmpty()) return; bb.getCenter(c); if (c.x > -20.4 && c.x < -18.8 && c.z > -12.1 && c.z < -9.7 && bb.max.y < 4.5) mv.push(m); }); mv.forEach(m => { m.position.x += 2.5; m.updateMatrixWorld(true); }); }
+// the beam under Milo's porch roof goes up into the roof, so Milo walks under it with room to spare
+{ const bb = new THREE.Box3(), mv = []; scene.updateMatrixWorld(true); scene.traverse(m => { if (!m.isMesh) return; bb.setFromObject(m); if (bb.min.x > -30.6 && bb.max.x < -17.4 && bb.min.y > 7.2 && bb.max.y < 7.8 && bb.min.z > -16.6 && bb.max.z < -16.2) mv.push(m); }); mv.forEach(m => { m.position.y += 0.45; m.updateMatrixWorld(true); }); }

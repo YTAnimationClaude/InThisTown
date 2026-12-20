@@ -70,10 +70,11 @@ def noise(dur, k=6): n = int(dur * SR); x = rng.standard_normal(n); return x - n
 def bleep(f, dur=0.09): n = int(dur * SR); t = np.arange(n) / SR; return np.sign(np.sin(2 * np.pi * f * t)) * 0.4 * np.minimum(1, (dur - t) / 0.01)
 def hum(f=50, dur=1.0): n = int(dur * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * 3 * f * t)) * np.minimum(1, t / 0.2) * np.minimum(1, (dur - t) / 0.3)
 def sniff(dur=0.28): n = int(dur * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); y = x - np.convolve(x, np.ones(3) / 3, 'same'); return y * np.sin(np.pi * t / dur) ** 2 * (0.4 + 0.6 * t / dur)
-def stomp(): return thud(42, 0.7) + 0.4 * thud(70, 0.3)                                       # the thing's foot
+def mixs(a, b): n = max(len(a), len(b)); return np.pad(a, (0, n - len(a))) + np.pad(b, (0, n - len(b)))
+def stomp(): return mixs(thud(42, 0.7), 0.4 * thud(70, 0.3))                                       # the thing's foot
 def bark(): n = int(0.16 * SR); t = np.arange(n) / SR; f = 520 * (1 - 0.4 * t / 0.16); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sign(np.sin(ph)) * 0.4 + 0.3 * rng.standard_normal(n)) * np.sin(np.pi * t / 0.16)
 def leaves(dur): n = int(dur * SR); t = np.arange(n) / SR; return noise(dur, 2) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 7 * t))) * np.sin(np.pi * t / dur)
-def crack(): return 0.9 * tick() + 0.6 * noise(0.12, 1) * np.exp(-np.arange(int(0.12 * SR)) / SR / 0.03)
+def crack(): return mixs(0.9 * tick(), 0.6 * noise(0.12, 1) * np.exp(-np.arange(int(0.12 * SR)) / SR / 0.03))
 def heart(t0, t1, every=0.8):
     for tt in np.arange(t0, t1, every): put(sfx, thud(48, 0.2), tt, 0.3); put(sfx, thud(48, 0.2), tt + 0.18, 0.2)
 put(sfx, thud(60, 0.6), wt(0, 'runs'), 0.45)                                                  # the rule lands

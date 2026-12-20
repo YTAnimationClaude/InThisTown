@@ -37,7 +37,7 @@ const thingUp = (x, z, ry, o = {}) => stick(x, 0, z, ry, o);
 // ---------- the walk home: one path from where Milo slowed down to his gate ----------
 const T18 = WT(18, 'walked'), T24 = WT(24, 'gate'), WSP = 0.95;
 // a slow, steady walk along the road (z = -1.2) that reaches Mister Pell's mailbox as line 23 begins; line 23's shots are a montage, each cut jumps ahead
-const SEGS = [[WT(23, 'Past') - 0.05, -70.4], [WT(23, 'blue') - 0.05, -54.5], [WT(23, 'shoelace') - 0.05, -42], [WT(23, 'stop') - 0.05, -35]];
+const SEGS = [[WT(23, 'Past') - 0.05, -70.4], [WT(23, 'blue') - 0.05, -56], [WT(23, 'shoelace') - 0.05, -42], [WT(23, 'stop') - 0.05, -35]];
 function walkX(T) { if (T < SEGS[0][0]) return -70.4 - WSP * (SEGS[0][0] - T); let k = 0; while (k < SEGS.length - 1 && T >= SEGS[k + 1][0]) k++; return SEGS[k][1] + WSP * (T - SEGS[k][0]); }
 // Milo on the road at absolute time T; the thing D behind him, bent over him
 function miloWalk(T, f = 'flat') { const x = walkX(T); A(milo, x, -1.2, E, ROAD); stiffWalk(milo, T, 3.0, 0.25); face(milo, f); return [x, -1.2, E]; }
@@ -136,7 +136,7 @@ S(13, (t, d) => { town('eve'); thingUp(-90.5, -4.2, E - 0.2, { head: [-0.45, -0.
 S(14, (t, d) => { town('eve'); const x = -70 + t * 6.5; A(dash, x, -0.6, E, ROAD); run(dash, t + 0.4); face(dash, 'shock'); lookBack(dash, 0.8); A(milo, x - 3.6, -3.4, E, ROAD); run(milo, t); face(milo, 'shock');
   const h = headP(dash); cam([h.x + 5.2, h.y + 0.2, h.z + 3.2, h.x - 1, h.y - 0.6, h.z - 0.5, 40]); });
 // 15 Dash shot ahead of me. And the thing came after us, in huge, thumping steps.
-S(15, (t, d) => { town('eve'); const x = -66 + t * 6.5; A(milo, x, -3.4, E, ROAD); run(milo, t); face(milo, 'shock'); A(dash, x + 1 + t * 5, 0.8, E, ROAD); run(dash, t * 1.4 + 0.4); face(dash, 'shock');
+S(15, (t, d) => { town('eve'); const x = -66 + t * 6.5; A(milo, x, -3.4, E, ROAD); run(milo, t); face(milo, 'shock'); A(dash, x + 1 + t * 5, 1.3, E, ROAD); run(dash, t * 1.4 + 0.4); face(dash, 'shock');
   cam([x + 1.5, 4.6, 9.6, x + 4, 3.8, -2, 48]); });
 const thingRun = (x, z, t, f = 5.2) => thingUp(x, z, E, { walk: t * f, stride: 1, bend: 0.25, head: [-0.1, 0, 0], armR: [0.05 + sin(t * f + PI) * 0.5, 0.12, -0.4], armL: [0.05 + sin(t * f) * 0.5, -0.12, -0.4] });
 S(15, (t, d, wt) => { town('eve'); const x = -94 + t * 7; thingRun(x, -1.6, t); const sp = PI / 5.2; thumps(t, [0.1, 0.1 + sp, 0.1 + 2 * sp, 0.1 + 3 * sp, 0.1 + 4 * sp]);
@@ -180,12 +180,12 @@ const gateK = (T) => sm(clamp((T - T24) / 0.7));
 function miloYard(T) { // from the gate up the path, the steps and onto the porch
   const T2 = WT(24, 'path'), T3 = WT(24, 'steps'), T4 = WT(25, 'door'); let z;
   if (T < T2) z = -8.6 - 1.0 * clamp((T - T24) / (T2 - T24)); else if (T < T4) z = lerp(-9.6, -18.4, clamp((T - T2) / (T4 - T2))); else z = -18.4;
-  A(milo, MX - 0.6, z, N, Math.max(yardY(z + 1.2), yardY(z - 1.35))); if (T < T4) stiffWalk(milo, T, 4.6, 0.34); face(milo, 'flat'); MLACE.visible = true; MLACE.rotation.y = 0.4 * sin(T * 9); return z; }
+  A(milo, MX - 0.6, z, N, Math.max(yardY(z + 1.2), yardY(z - 1.35))); if (T < T4) stiffWalk(milo, T, 4.6, z < -15.2 ? 0.12 : 0.34); face(milo, 'flat'); MLACE.visible = true; MLACE.rotation.y = 0.4 * sin(T * 9); return z; }
 const thingGate = (T, o = {}) => thingBent(MX - 0.4, -2.6, N, { bend: 0.6, head: [0.4, 0, 0], stride: 0, crouch: 0.05, ...o });
 S(24, (t, d) => { town('eve'); const T = _T; A(milo, MX - 0.6, -8.6 - 0.6 * gateK(T), N, WALK); face(milo, 'flat'); GATE.rotation.y = 1.75 * gateK(T); aimArm(milo, milo.aR, 1, 1.3, 2.4, 2.6, 0.2); thingGate(T);
   ZK = 1; push([MX + 5.0, 4.2, -15.2, MX - 0.4, 4.2, -8, 48], [MX + 4.8, 4.2, -14.8, MX - 0.4, 4.2, -8, 48], t, d); });
 S(24, (t, d) => { town('eve'); const T = _T; GATE.rotation.y = 1.75; miloYard(T); thingGate(T); ZK = 1; push([MX + 7, 6.0, -3.0, MX - 0.6, 3.0, -13, 48], [MX + 6.6, 6.0, -3.4, MX - 0.6, 3.0, -13, 48], t, d); }, 'path');
-S(24, (t, d) => { town('eve'); const T = _T; GATE.rotation.y = 1.75; const z = miloYard(T); ZK = 1; cam([MX + 7.6, 4.4, z + 2.6, MX - 0.6, 3.6, z - 0.4, 46]); }, 'steps');
+S(24, (t, d) => { town('eve'); const T = _T; GATE.rotation.y = 1.75; const z = miloYard(T); ZK = 1; cam([MX + 4.8, 4.6, z + 6.6, MX - 0.6, 2.8, z - 0.4, 50]); }, 'steps');
 // 25 At the door, I finally turned around.
 S(25, (t, d) => { town('eve'); GATE.rotation.y = 1.75; A(milo, MX - 0.4, -17.4, N + PI * sm(clamp((t - 0.7) / 0.9)), 1.2); face(milo, 'flat'); thingGate(_T);
   push([MX + 4.6, 5.0, -12.0, MX, 4.4, -18.6, 40], [MX + 4.3, 5.0, -12.4, MX, 4.4, -18.6, 39], t, d); });
