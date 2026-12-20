@@ -211,9 +211,9 @@ SK(24, (t, d, wt) => { const lf = 0.42 * sm(clamp((t - wt('lifted') + 0.1) / 0.5
 SK(25, (t, d) => { woods(t, { lift: 0.42 }); A(gran, KX - 8.5, -9.0, 0.6, 0); face(gran, 'granny'); lantern(true, 0.5); A(milo, MYSPOT.x, MYSPOT.z - 0.85, -0.6, 0); face(milo, 'sad'); neck(false); cuK(gran, t, d, { yaw: 0.2 }); });
 // 26 She reached up, and my key dropped into her hand, like an apple.
 SK(26, (t, d, wt) => { const td = wt('dropped'); const lf = 0.42 * (1 - sm(clamp((t - 0.1) / 0.6))) - 0.06 * sm(clamp((t - 0.5) / 0.4));
-  A(gran, MYSPOT.x, MYSPOT.z, PI, 0); face(gran, 'granny'); lantern(true, 0.3); lookUp(gran, 0.4); const k = ramp(t, 0.15, 0.6); gran.aR.sh.rotation.set(-2.3 * k, 0, 0.2 * k); gran.aR.el.rotation.set(-0.3 * k, 0, 0);
+  A(gran, MYSPOT.x, MYSPOT.z - 0.35, PI, 0); face(gran, 'granny'); lantern(true, 0.3); lookUp(gran, 0.4); const k = ramp(t, 0.15, 0.6); gran.aR.sh.rotation.set(-2.3 * k, 0, 0.2 * k); gran.aR.el.rotation.set(-0.3 * k, 0, 0);
   A(milo, MYSPOT.x + 4.6, MYSPOT.z - 2.0, -0.9, 0); face(milo, 'shock'); neck(false); lookUp(milo, 0.3);
-  let my = null; if (t > td) { gran.root.updateMatrixWorld(true); const hp = handPt(gran); MYH.updateWorldMatrix(true, false); const top = V3(0, 0, 0).applyMatrix4(MYH.matrixWorld).add(V3(0, -MYH.userData.L, 0)); const f = sm(clamp((t - td) / 0.28)); my = top.clone().lerp(hp, f); MYKEY.userData.held = f > 0.25; } if (k > 0.85) MYKEY.userData.held = true;
+  let my = null; if (t > td) { gran.root.updateMatrixWorld(true); const hp = handPt(gran); MYH.updateWorldMatrix(true, false); const top = V3(0, 0, 0).applyMatrix4(MYH.matrixWorld).add(V3(0, -MYH.userData.L, 0)); const f = sm(clamp((t - td) / 0.28)); my = top.clone().lerp(hp, f); MYKEY.userData.held = f > 0.25; } if (k > 0.5) MYKEY.userData.held = true;
   woods(t, { lift: lf, my }); if (my) MYKEY.rotation.set(0, 2.05, 0);
   upCam(MYSPOT.x - 1.2, MYSPOT.z, t, d); });
 // keys that already fell are held: Milo's in Grandma's right hand
@@ -263,7 +263,7 @@ SK(36, (t, d) => { kmd('inday'); doorOpen(0.9); granWall('granny'); const h = he
 SK(37, (t, d) => { woods(t, { tree: 70 }); OLDKEY.visible = false; OLDH.visible = false; MYKEY.visible = false; MYH.visible = false; A(milo, MYSPOT.x - 1.4, MYSPOT.z - 2.0, PI - 0.15, 0); face(milo, 'happy'); neck(true);
   aimArm(milo, milo.aR, 1, 1.3, 3.7, 1.5, 0.4); milo.root.updateMatrixWorld(true); const p = FIST(milo, milo.aR);
   LIST.visible = true; LIST.position.copy(p).add(V3(0.15 * sin(PI - 0.15), 0.25, 0.15 * cos(PI - 0.15))); LIST.rotation.set(0, PI - 0.15, 0); const hy = LIST.position.y; LIST.children[0].scale.y = (hy - 0.02) / 3.0; LIST.children[0].position.y = -(hy - 0.02) / 2; LIST.userData.b.position.y = -(hy - 0.04);
-  push([MYSPOT.x + 0.9, 3.5, MYSPOT.z - 14.4, MYSPOT.x - 1.2, 5.0, MYSPOT.z - 1, 44], [MYSPOT.x + 0.8, 3.6, MYSPOT.z - 13.6, MYSPOT.x - 1.2, 5.2, MYSPOT.z - 1, 44], t, d); });
+  push([MYSPOT.x + 0.3, 3.5, MYSPOT.z - 14.4, MYSPOT.x - 2.1, 5.0, MYSPOT.z - 1, 44], [MYSPOT.x + 0.2, 3.6, MYSPOT.z - 13.6, MYSPOT.x - 2.1, 5.2, MYSPOT.z - 1, 44], t, d); });
 // 38 Mister Pell's car is for sale.
 SK(38, (t, d) => { kmd('day'); SALE.visible = true; A(t1, CARX + 0.2, -43.6, 0, GY + 0.1); face(t1, 'happy'); t1.aR.sh.rotation.set(-0.2, 0, 2.5 + 0.25 * sin(t * 6)); t1.aR.el.rotation.set(-0.3, 0, 0);
   push([CARX - 6.0, GY + 8.8, -16.5, CARX - 0.6, GY + 3.6, -38, 46], [CARX - 5.8, GY + 8.8, -17.6, CARX - 0.6, GY + 3.6, -38, 44], t, d); });
