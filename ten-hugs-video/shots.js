@@ -83,7 +83,7 @@ S(15, (t, d) => { hallRoom(); push([615, 8.5, 6, 615, 8.4, -10, 50], [615, 8.5, 
 S(16, (t, d) => { md('fog'); scene.fog.near = 6; run(milo, -30 + t * 9.5, ZS, t); cam([-24 + t * 9.5, 5.4, 15, -22 + t * 9.5, 4, ZS, 48]); });
 S(16, (t, d) => { md('fog'); scene.fog.near = 6; run(milo, -6 + t * 9.5, ZS, t); cam([-2 + t * 9.5, 4.8, 13, 2 + t * 9.5, 4, ZS, 50]); }, 'Past', 0);
 S(16, (t, d) => { md('fog'); scene.fog.near = 6; run(milo, 56 + t * 9.5, ZS, t); cam([56 + t * 9.5 - 12, 4.6, 12, 64 + t * 9.5, 4, ZS, 50]); }, 'Past', 1);
-S(16, (t, d) => { md('fog'); const k = sm(t / d); const z = lerp(-13, -41, k); A(milo, 56, z, PI, ROAD); runP(milo, t, 11); face(milo, 'shock'); cam([53, 5.4, z + 14, 56, 4, z - 6, 48]); }, 'river');
+S(16, (t, d) => { md('fog'); const k = sm(t / d); const z = lerp(-13, -39.5, k); A(milo, 56, z, PI, ROAD); runP(milo, t, 11); face(milo, 'shock'); cam([53, 5.4, z + 14, 56, 4, z - 6, 48]); }, 'river');
 S(16, (t, d) => { md('fog'); scene.fog.near = 1.5; A(milo, 56, -44, PI, DECKY); face(milo, 'shock'); milo.aL.sh.rotation.set(-1.0, 0, -0.1); milo.aL.el.rotation.set(-0.9, 0, 0); marks(milo, 1); handCam(milo, t, d, { dist: 3.4 }); }, 'hands');
 // 17 I heard her before I saw her.
 S(17, (t, d) => { md('fog'); scene.fog.near = 2; A(milo, 56, -43.6, PI, DECKY); face(milo, 'shock'); milo.neck.rotation.y = 0.45; cu(milo, t, d, { dist: 6.8, yaw: 0.9 }); });
