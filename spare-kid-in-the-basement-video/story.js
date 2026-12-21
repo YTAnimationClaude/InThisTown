@@ -69,8 +69,8 @@ S(8, (t, d) => { inWoods(); const z = -50 - t * 3.2; A(milo, LX, z, PI, 0.4); wa
 // 9 Not a path. Not a bird. Just trees, going on forever, and something behind me that stopped whenever I stopped.
 const MZ9 = -84;
 S(9, (t, d) => { inWoods(); const z = MZ9 - t * 2.0; A(milo, LX, z, PI, 0.4); walkP(milo, t, 6, 0.4); face(milo, 'sad'); cam([LX - 2.4, 4.6, z + 8.8, LX, 4.0, z - 4, 50]); }, 'Not');
-S(9, (t, d) => { inWoods(); A(milo, LX, MZ9, 0, 0.4); face(milo, 'shock'); A(spare, LX, MZ9 + 15, PI, 0.4); face(spare, 'smile'); cam([LX + 0.9, 5.4, MZ9 - 4.6, LX, 4.4, MZ9 + 10, 36]); }, 'behind');
-S(9, (t, d) => { inWoods(); A(milo, LX, MZ9, 0, 0.4); face(milo, 'shock'); A(spare, LX, MZ9 + 9, PI, 0.4); face(spare, 'smile'); cam([LX - 0.9, 5.4, MZ9 - 4.2, LX, 4.4, MZ9 + 8, 34]); }, 'stopped');
+S(9, (t, d) => { inWoods(); A(milo, LX, MZ9, 0, 0.4); face(milo, 'shock'); A(spare, LX, MZ9 + 11, PI, 0.4); face(spare, 'smile'); cam([LX + 1.6, 6.4, MZ9 - 10, LX, 4.4, MZ9 + 8, 36]); }, 'behind');
+S(9, (t, d) => { inWoods(); A(milo, LX, MZ9, 0, 0.4); face(milo, 'shock'); A(spare, LX, MZ9 + 6, PI, 0.4); face(spare, 'smile'); cam([LX - 1.4, 6.4, MZ9 - 9.5, LX, 4.4, MZ9 + 6, 34]); }, 'stopped');
 // 10 It was dark by the time I got home. I crept straight into bed.
 S(10, (t, d) => { inWoods(1); const z = -4 + t * 2.4; A(milo, LX, z, 0, 0.4); walkP(milo, t, 3.8, 0.3); face(milo, 'flat'); cam([LX - 3.0, 4.4, z + 13, LX, 4.0, z, 44]); });
 S(10, (t, d) => { darkRoom(); inBed('blink'); const h = headP(milo); push([h.x + 1.6, h.y + 3.8, h.z + 4.6, h.x, h.y, h.z, 36], [h.x + 1.4, h.y + 3.5, h.z + 4.1, h.x, h.y, h.z, 36], t, d); }, 'bed');
@@ -90,7 +90,7 @@ S(14, (t, d) => { kitchen(); spareEats(t, 'smile'); momStands('smile'); milo2(MI
 // 15 No. It's mine.
 S(15, (t, d) => { kitchen(); spareStill('flat'); spare.neck.rotation.y = -0.15; cu(spare, t, d, { dist: 6.0, yaw: 0.25, push: 0.5, ty: -0.2, fov: 32 }); });
 // 16 Oh dear. Which one of you is mine?
-S(16, (t, d) => { kitchen(); momStands('sad'); mom.neck.rotation.y = sin(t * 2.2) * 0.35; cu(mom, t, d, { dist: 7.4, yaw: 0.0, push: 0.5, ty: -0.2, fov: 34 }); });
+S(16, (t, d) => { kitchen(); momStands('sad'); mom.neck.rotation.y = sin(t * 2.2) * 0.35; cu(mom, t, d, { dist: 7.4, yaw: -1.0, up: 0.8, push: 0.5, ty: -0.3, fov: 34 }); });
 S(16, (t, d) => { kitchen(); momStands('sad'); mom.neck.rotation.y = sin(t * 2.2) * 0.35; spareStill('smile'); milo2(MILOK[0] + 1.6, MILOK[1] - 1.6, PI / 2 - 0.2, 'sad'); push([KX - 4, 8.0, 16, KX - 4, 4.6, 0, 52], [KX - 4, 7.6, 15, KX - 4, 4.6, 0, 50], t, d); }, 'one');
 // 17 I am Milo! My birthday is in March! My hamster is Biscuit!
 S(17, (t, d) => { kitchen(); milo2(MILOK[0] + 1.6, MILOK[1] - 1.4, PI / 2 - 0.15, 'talk'); spare.root.visible = false; spareStill('smile'); armsUpP(milo, 0.5 + 0.2 * sin(t * 9), 0); cu(milo, t, d, { dist: 6.8, yaw: 0.2, push: 0.5, ty: -0.2, fov: 36 }); });
@@ -100,15 +100,15 @@ S(18, (t, d) => { kitchen(); spareStill('smile'); spare.neck.rotation.y = 0.1 * 
 S(19, (t, d) => { kitchen(); milo2(MILOK[0] + 1.6, MILOK[1] - 1.4, PI / 2 - 0.15, 'shock'); cu(milo, t, d, { dist: 6.0, yaw: 0.2, push: 0.5, ty: -0.2, fov: 34 }); });
 S(19, (t, d) => { kitchen(); spareStill('smile'); milo2(KX - 10.0, 4.4, PI / 2 + 0.2, 'shock'); push([KX - 9.5, 7.4, 14, KX - 7.8, 4.6, 3.0, 40], [KX - 9.0, 7.2, 13.2, KX - 7.8, 4.6, 3.0, 40], t, d); }, 'embarrassing');
 // 20 Well. I honestly can't tell.
-S(20, (t, d) => { kitchen(); momStands('sad'); const k = ramp(t, 0.1, 0.3); for (const [l, s] of [[mom.aR, 1], [mom.aL, -1]]) { l.sh.rotation.set(-0.5 * k, 0, s * (0.2 + 0.9 * k)); l.el.rotation.set(-0.6 * k, 0, 0); } cu(mom, t, d, { dist: 8.0, yaw: 0.0, push: 0.6, ty: -0.5, fov: 40 }); });
+S(20, (t, d) => { kitchen(); momStands('sad'); const k = ramp(t, 0.1, 0.3); for (const [l, s] of [[mom.aR, 1], [mom.aL, -1]]) { l.sh.rotation.set(-0.5 * k, 0, s * (0.2 + 0.9 * k)); l.el.rotation.set(-0.6 * k, 0, 0); } cu(mom, t, d, { dist: 8.0, yaw: -1.15, up: 0.4, push: 0.6, ty: -0.3, fov: 40 }); });
 // 22 Milo? Can I have your crust?
 const MKX = KX + 1.6, MKZ = 7.6;
 const crustHand = () => { milo2(MKX, MKZ, PI / 2, 'flat'); const H = V3(MKX + 2.7, 3.7, MKZ - 1.2); reach(milo, milo.aR, H, undefined, [1.2, -0.5, 0.0]); holdAt(CRUST_M, handW(milo, milo.aR), V3(1, 0, 0), V3(0, 1, 0), 1.5, 0.35); };
 const mochiAsk = (f = 'happy') => { A(mochi, MKX + 4.6, MKZ, -PI / 2, 0); face(mochi, f); mochi.body.userData.tail.visible = false; };
 S(22, (t, d) => { kitchen(); mochiSits('happy'); spareStill('smile'); cu(mochi, t, d, { dist: 6.4, yaw: -0.2, push: 0.4, ty: -0.2, fov: 32 }); });
-S(22, (t, d) => { kitchen(); spareStill('smile'); crustHand(); mochiAsk('happy'); push([KX + 3.6, 6.4, 17, KX + 3.4, 4.0, MKZ, 44], [KX + 3.6, 6.0, 15.6, KX + 3.4, 4.0, MKZ, 40], t, d); }, 'crust');
+S(22, (t, d) => { kitchen(); spareStill('smile'); crustHand(); mochiAsk('happy'); push([KX + 3.2, 7.6, 28, KX + 3.2, 4.6, MKZ, 38], [KX + 3.2, 7.2, 26, KX + 3.2, 4.6, MKZ, 36], t, d); }, 'crust');
 // 23 I held it out before she even finished asking. I've handed Mochi my toast crust every day since she was two.
-S(23, (t, d) => { kitchen(); spareStill('smile'); crustHand(); mochiAsk('happy'); mochi.aR.sh.rotation.set(-1.3, 0, 0.1); push([KX + 3.6, 5.6, 14.6, KX + 3.6, 4.2, MKZ, 40], [KX + 3.6, 5.4, 13.6, KX + 3.6, 4.2, MKZ, 36], t, d); });
+S(23, (t, d) => { kitchen(); spareStill('smile'); crustHand(); mochiAsk('happy'); mochi.aR.sh.rotation.set(-1.3, 0, 0.1); push([KX + 3.2, 7.2, 25, KX + 3.2, 4.8, MKZ, 34], [KX + 3.2, 7.0, 23, KX + 3.2, 4.8, MKZ, 30], t, d); });
 S(23, (t, d) => { kitchen(); spareStill('smile'); crustHand(); mochiAsk('happy'); push([KX - 4, 7.4, 17, KX - 3, 4.4, 4.4, 50], [KX - 3.4, 7.2, 16.4, KX - 3, 4.4, 4.4, 50], t, d); }, 'since');
 // 24 The spare looked at his crust. He looked at Mochi. And then he ate it himself.
 const CRUSTP = V3(KX - 3.2, TBY + 0.2, 2.9);
@@ -117,7 +117,7 @@ S(24, (t, d) => { kitchen(); crustOnPlate(); seatAt(spare, SL[0], SL[1], PI / 2,
 S(24, (t, d) => { kitchen(); spareStill('flat'); spare.neck.rotation.y = 0.5 * sg(t, 0.2, 0.7) - 0.5 * sg(t, 0.8, 1.4); push([KX - 9.5, 6.8, 6.6, KX - 6.8, 5.2, 1.6, 40], [KX - 9.0, 6.6, 6.2, KX - 6.8, 5.2, 1.6, 38], t, d); }, 'looked');
 S(24, (t, d) => { kitchen(); spareStill('smile'); spare.neck.rotation.x = 0.1 * pulse(t, 0.3, 0.5); cu(spare, t, d, { dist: 6.0, yaw: 0.3, push: 0.4, ty: -0.2, fov: 30 }); }, 'himself');
 // 25 That's the real one.
-S(25, (t, d) => { kitchen(); mochiSits('happy'); const k = ramp(t, 0.05, 0.2); mochi.aR.sh.rotation.set(-2.0 * k, 0, 0.5 * k); mochi.aR.el.rotation.set(-0.5 + 0.4 * k, 0, 0); mochi.neck.rotation.y = 0.3 * k; cu(mochi, t, d, { dist: 6.0, yaw: -0.3, push: 0.5, ty: -0.2, fov: 32 }); });
+S(25, (t, d) => { kitchen(); mochiSits('happy'); const k = ramp(t, 0.05, 0.2); mochi.aR.sh.rotation.set(-0.1 - 1.9 * Math.pow(k, 0.6), 0, 0.5 * k); mochi.aR.el.rotation.set(-0.5 + 0.4 * Math.pow(k, 0.6), 0, 0); mochi.neck.rotation.y = 0.3 * k; cu(mochi, t, d, { dist: 6.0, yaw: -0.3, push: 0.5, ty: -0.2, fov: 32 }); });
 // 26 The spare smiled. He pushed in his chair, and walked back down the basement stairs without a word.
 const WPATH = [[KX - 10.4, 1.6], [KX - 10.4, -4.6], [KX - 6.0, -6.4], [KX - 6.0, -9.6]];
 const spareWalk = (k) => { const L = [0, 0, 0]; let tot = 0; for (let i = 0; i < 3; i++) { L[i] = Math.hypot(WPATH[i + 1][0] - WPATH[i][0], WPATH[i + 1][1] - WPATH[i][1]); tot += L[i]; } let m = k * tot, i = 0; while (i < 2 && m > L[i]) { m -= L[i]; i++; } const f = Math.min(1, m / L[i]);

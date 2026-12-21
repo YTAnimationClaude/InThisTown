@@ -21,8 +21,8 @@ MOODS.bedin = { ...MOODS.night, hs: '#6f8fe0', hg: '#141a2c', hi: 1.0, sc: '#a9c
   for (const [x, z, h] of [[-15, 5, 2.6], [-15, 8.4, 1.8], [-12, 7.6, 2.2]]) box(3, h, 3, { fab: 'planks', c: '#b98b5a', bump: 1.4 }, BX + x, h / 2, z);
   const cord = cyl(0.06, 3.2, '#111', BX, 12.7, -1.5, scene, 6); const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 12), M('#fff6c8', { emissive: '#ffe08a', emissiveIntensity: 1.6 })); bulb.position.set(BX, 10.8, -1.5); scene.add(bulb); }
 const BULB_L = new THREE.PointLight('#ffd9a0', 0, 80, 1.3); BULB_L.position.set(BX, 10.2, -1.0); scene.add(BULB_L);
-function stool(x, z, label) { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); cyl(1.35, 0.4, M(WOOD), 0, 2.4, 0, g, 40);
-  for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + 0.5; cyl(0.2, 2.3, M(DARKWOOD), Math.cos(a) * 0.8, 1.15, Math.sin(a) * 0.8, g, 10); }
+function stool(x, z, label) { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); cyl(1.35, 0.4, M('#8a5a34'), 0, 2.4, 0, g, 40);
+  for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + 0.5; cyl(0.2, 2.3, M('#5a3a22'), Math.cos(a) * 0.8, 1.15, Math.sin(a) * 0.8, g, 10); }
   if (label) { const s = sign(label, 2.4, 0.95, { fg: '#2a2a40' }); s.position.set(0, 1.55, 1.5); g.add(s); } return g; }
 const STOOL_S = stool(BX - 6, -3.6, 'MILO'), STOOL_MO = stool(BX, -3.6, 'MOCHI'), STOOL_MOM = stool(BX + 6, -3.6, 'MOM'), STOOL_Z = stool(BX + 6, -3.6, 'ZARA');
 const STOOLX = [STOOL_MO, STOOL_MOM, STOOL_Z]; STOOLX.forEach(s => { s.visible = false; }); DYNP.push(...STOOLX);
@@ -42,7 +42,7 @@ const STOOLX = [STOOL_MO, STOOL_MOM, STOOL_Z]; STOOLX.forEach(s => { s.visible =
 const KDOOR = new THREE.Group(); KDOOR.position.set(KX - 9.0, 0, -8.0); scene.add(KDOOR); box(6.0, 9.4, 0.36, { fab: 'planks', c: '#7a4a2a', bump: 1.2 }, 3.0, 4.7, 0, KDOOR); rb(0.34, 0.34, 0.34, M('#ffd43b', { metalness: 0.7, roughness: 0.3 }), 5.4, 4.5, 0.3, KDOOR, 0.14); DYNP.push(KDOOR);
 // table (long side along z), chairs on its left (x-), right (x+) and back (z-)
 const TBY = 4.0;   // table top height
-{ box(10.4, 0.4, 5.6, { fab: 'planks', c: '#b98b5a', bump: 1.4 }, KX, TBY - 0.2, 1.6); for (const [dx, dz] of [[-4.9, -2.5], [4.9, -2.5], [-4.9, 2.5], [4.9, 2.5]]) cyl(0.3, TBY - 0.4, M(DARKWOOD), KX + dx, (TBY - 0.4) / 2, 1.6 + dz, scene, 12); }
+{ box(10.4, 0.4, 5.6, { fab: 'planks', c: '#b98b5a', bump: 1.4 }, KX, TBY - 0.2, 1.6); for (const [dx, dz] of [[-4.9, -2.5], [4.9, -2.5], [-4.9, 2.5], [4.9, 2.5]]) cyl(0.3, TBY - 0.4, M('#5a3a22'), KX + dx, (TBY - 0.4) / 2, 1.6 + dz, scene, 12); }
 function chair(x, z, ry, col = '#c2803f') { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g); const m = { fab: 'planks', c: col, bump: 1.2 }; box(2.8, 0.3, 2.8, m, 0, 2.3, 0, g); box(2.8, 2.7, 0.3, m, 0, 3.8, -1.3, g);
   for (const [dx, dz] of [[-1.2, -1.2], [1.2, -1.2], [-1.2, 1.2], [1.2, 1.2]]) box(0.3, 2.2, 0.3, DARKWOOD, dx, 1.1, dz, g); return g; }
 const CH_L = chair(KX - 6.8, 1.6, PI / 2), CH_R = chair(KX + 6.8, 1.6, -PI / 2, '#5a8fd6'), CH_B = chair(KX, -4.6, 0, '#d9483b');
