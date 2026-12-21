@@ -134,7 +134,7 @@ SK(9, (t, d) => { hillLit(); ghDoor(0); ghTop(true); townLights(0); push([1330, 
 SK(10, (t, d) => { kmd('day'); snowAt(t, DOORX + 3, -16, 30); push([DOORX + 9.0, 6.0, -19.5, DOORX + 3.2, 0.8, -12.4, 44], [DOORX + 7.4, 5.4, -18.2, DOORX + 3.2, 0.8, -12.4, 36], t, d); });
 SK(10, (t, d, wt) => { kmd('day'); snowAt(t, DOORX, -16, 30); A(milo, DOORX, -11.6, PI + 0.3, PORCH); face(milo, t > wt('gone') ? 'shock' : 'sad'); milo.neck.rotation.set(0.35, -0.2, 0); cuK(milo, t, d, { yaw: 0.1, dist: 10, up: 0.8, fov: 38 }); }, 'hat');
 // 11 Milo! She is out on the pond!
-SK(11, (t, d) => { kmd('day'); snowAt(t, DOORX - 4, -26, 40); const u = clamp(t / 1.3); const z = lerp(-37, -22, u); A(zara, DOORX - 5.4, z, 0, GY + 0.14); run(zara, t); face(zara, 'shock'); push([DOORX - 1.5, 4.6, -12.5, DOORX - 5.4, 3.2, -26, 46], [DOORX - 1.5, 4.7, -12.5, DOORX - 5.4, 3.2, -25, 46], t, d); });
+SK(11, (t, d) => { kmd('day'); snowAt(t, DOORX - 4, -26, 40); const u = clamp(t / 1.3); const z = lerp(-37, -22, u); A(zara, DOORX - 5.4, z, 0, GY + 0.14); run(zara, t, 11, 0.75); face(zara, 'shock'); push([DOORX - 1.5, 4.6, -12.5, DOORX - 5.4, 3.2, -26, 46], [DOORX - 1.5, 4.7, -12.5, DOORX - 5.4, 3.2, -25, 46], t, d); });
 SK(11, (t, d) => { kmd('day'); snowAt(t, DOORX - 5, -26, 30); A(zara, DOORX - 5.4, -22, PI + 0.2, GY + 0.14); face(zara, 'shock'); zara.aR.sh.rotation.set(-1.5, 0, 0.4); cuK(zara, t, d, { yaw: -0.2, dist: 10, fov: 34 }); }, 'pond');
 // 12 The sign said it in red. No running. No shouting. Never on the ice.
 SK(12, (t, d) => { kmd('day'); snowAt(t, PX - 3, PDZ + PR + 6, 30); push([PX + 8, 5.4, PDZ + PR + 25, PX + 8, 4.4, PDZ + PR + 3, 50], [PX + 8, 5.2, PDZ + PR + 20, PX + 8, 4.4, PDZ + PR + 3, 48], t, d); });
@@ -196,7 +196,7 @@ SK(28, (t, d) => { kmd('dusk'); const k = clamp(t / d); townLights(k); A(milo, 1
 SK(29, (t, d) => { hillLit(); snowAt(t, 1470, 0, 50, 20); townLights(1); const x = climb(mom, 1426, 1486, 0, t, d + 1, PI / 2, 4); face(mom, 'flat'); handCard(mom, 3, 'flat'); push([1500, HY + 3.4, 12, x, HILLPT(x) + 2.5, 0, 42], [1500, HY + 3.4, 11, x + 2, HILLPT(x) + 2.5, 0, 42], t, d); });
 SK(29, (t, d) => { hillLit(); snowAt(t, 1494, 0, 40, 20); A(mom, 1494, 0, PI / 2, HILLPT(1494)); walkP(mom, t, 4, 0.4); face(mom, 'flat'); handCard(mom, 3, 'flat'); cuK(mom, t, d, { yaw: 0.9, dist: 11, fov: 34 }); }, 'card');
 // 30 I ran a red light. I shouted at the officer. I stood on the pond. You are not doing this alone.
-SK(30, (t, d) => { hillLit(); A(mom, 1510, 1.4, PI / 2 + 0.5, HY + 0.05); face(mom, 'sad'); A(milo, 1514, -2.4, PI / 2 - 0.9, HY + 0.05); face(milo, 'shock'); cuK(mom, t, d, { yaw: 0.2, dist: 10, fov: 34 }); });
+SK(30, (t, d) => { hillLit(); A(mom, 1510, 1.4, PI / 2 + 0.5, HY + 0.05); face(mom, 'sad'); A(milo, 1514, -2.4, PI / 2 - 0.9, HY + 0.05); face(milo, "shock"); milo.root.visible = false; cuK(mom, t, d, { yaw: 0.2, dist: 10, fov: 34 }); });
 // 31 She sat beside me, and I gave her half my bread.
 const doorStep = (f = 'happy') => { sitOn(milo, 1511.8, HY + 1.6, -2.7, PI / 2 + 0.2, 1.45); face(milo, f); sitOn(mom, 1511.8, HY + 1.6, 2.7, PI / 2 - 0.2, 1.45); face(mom, f); ghDoor(1, 0.8); BENCH.visible = true; };
 SK(31, (t, d) => { hillLit(); doorStep('happy'); push([1503, HY + 4.4, 12, 1514, HY + 2.6, 0, 44], [1504, HY + 4.4, 11, 1514, HY + 2.6, 0, 42], t, d); });
