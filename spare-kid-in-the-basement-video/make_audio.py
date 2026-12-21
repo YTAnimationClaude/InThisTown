@@ -33,17 +33,14 @@ def drone(t0, t1, semis, vol):
     for sm_ in semis: put(music, note(NOTE(sm_), t1 - t0, 'pad'), t0, vol)
 S0 = lambda i: LN[i]['start']
 HAPPY = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]]; SNEAK = [[-3, 0, 4], [-3, 0, 4], [-5, -1, 2], [-4, 0, 3]]; TENSE = [[-3, 0, 4], [-3, 0, 4], [-5, -2, 2], [-6, -3, 1]]; HERO = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]]
-bed(0.3, S0(3) - 0.1, 84, SNEAK, [0, 1, 2, 1, 0, 1, 3, 1], 0.36)                                                     # one scream for your whole life
-bed(S0(3), S0(8) - 0.1, 100, HAPPY, [0, 2, 1, 2, 0, 1, 4, 1], 0.4)                                                   # Dash and the spider
-drone(S0(8), S0(11) - 0.1, (-24, -17, -12, -5), 0.4); bed(S0(8) + 0.3, S0(11) - 0.2, 66, HERO, [2, None, None, 3, None, 2, None, None], 0.22, bass=False)   # save it for something that matters
-bed(S0(11), S0(13) - 0.15, 92, SNEAK, [0, None, 2, None, 1, None, 3, None], 0.32, bass=False)                       # the rabbit and the old mill
-bed(S0(14), S0(19) - 0.1, 62, TENSE, [2, None, None, 3, None, 2, None, None], 0.26, bass=False); drone(S0(14), S0(19) - 0.1, (-27, -20, -15), 0.35)   # down in the dark
-drone(S0(19), S0(20) - 0.05, (-24, -17, -12, -8), 0.5)                                                                # the biggest breath
-bed(S0(21) + 0.2, S0(28) - 0.1, 104, HERO, [0, 2, 1, 2, 0, 2, 4, 2], 0.4)                                            # the whole town comes running
-bed(S0(28), wt(28, 'bedtime') - 0.1, 96, HAPPY, [0, None, 2, None, 4, None, 2, None], 0.34)                          # a hero
-drone(S0(29) - 0.3, S0(34) - 0.1, (-29, -22, -17, -16), 0.42)                                                        # something at the window
-drone(S0(34), S0(36) - 0.1, (-24, -17, -12), 0.4); bed(S0(35) + 0.2, S0(36) - 0.2, 58, HERO, [2, None, None, 3, None, 2, None, None], 0.2, bass=False)   # Mom
-drone(S0(36), DUR - 0.2, (-29, -22, -17, -16), 0.42); bed(S0(37), DUR - 1.4, 54, TENSE, [2, None, None, None, 3, None, None, None], 0.18, bass=False)
+bed(0.3, S0(4) - 0.1, 76, SNEAK, [0, 1, 2, 1, 0, 1, 3, 1], 0.34)                                                    # the spare in the basement
+bed(S0(4), S0(7) - 0.1, 98, HAPPY, [0, 2, 1, 2, 0, 1, 4, 1], 0.36)                                                    # every house has one
+drone(S0(7), S0(11) - 0.1, (-27, -20, -15), 0.4); bed(S0(8), S0(11) - 0.2, 64, TENSE, [2, None, None, 3, None, 2, None, None], 0.22, bass=False)   # the woods
+bed(S0(11), S0(14) - 0.1, 100, HAPPY, [0, 2, 1, 2, 0, 1, 4, 1], 0.32)                                                 # pancakes
+drone(S0(14), S0(20) - 0.1, (-26, -19, -14, -7), 0.38)                                                                  # which one is mine
+bed(S0(22), S0(26) - 0.1, 90, SNEAK, [0, None, 2, None, 1, None, 3, None], 0.3, bass=False)                           # the crust
+drone(S0(28) - 0.2, S0(32) - 0.1, (-29, -22, -17, -16), 0.42)                                                           # the third stool
+bed(S0(32), S0(34) - 0.1, 70, HERO, [2, None, None, 3, None, 2, None, None], 0.2, bass=False); drone(S0(32), DUR - 0.3, (-24, -17, -12), 0.34)   # Mom
 # --- sound effects ---
 def whoosh(dur=0.35, lo=500, hi=4000):
     n = int(dur * SR); x = rng.standard_normal(n); t = np.arange(n) / SR; f = lo + (hi - lo) * np.sin(np.pi * t / dur) ** 2
@@ -102,56 +99,37 @@ def crack():
     th = thud(55, 0.8); y[:len(th)] += th * 0.8
     return y
 def breath(dur=1.0): n = int(dur * SR); x = rng.standard_normal(n); y = np.convolve(x, np.ones(30) / 30, 'same') * 4; t = np.arange(n) / SR; return y * np.sin(np.pi * t / dur) ** 2
-# the rule
-put(sfx, pop(880), SH(0, 'one') + 0.25, 0.3)
-put(sfx, whoosh(0.9, 300, 2400), S0(1) + 0.05, 0.35); put(sfx, whoosh(0.9, 250, 1800), SH(1, 'hears') + 0.2, 0.25)
-steps(SH(1, 'everybody'), S0(2) - 0.1, 0.16, 0.2, 110)
-# Dash and the spider
-put(sfx, whoosh(0.8, 500, 3000), SH(3) + 0.1, 0.35); put(sfx, sweep(1100, 1500, 0.9), SH(3) + 0.1, 0.12)
-for k_ in range(6): put(sfx, tick(), SH(3, 'really') + 0.15 + k_ * 0.09, 0.15)                                             # tiny spider legs
-steps(S0(5), SH(5, 'Grandma'), 0.16, 0.2, 110); steps(SH(5, 'Grandma'), S0(6) - 0.1, 0.31, 0.16, 70)                       # running; slippers shuffle
-put(sfx, breath(0.7), wt(7, 'air') - 0.1, 0.35)
-put(sfx, chime(988, 1.2), wt(9, 'matters') + 0.1, 0.22)
-# the rabbit, the mill
-steps(S0(11) + 0.1, S0(12) - 0.1, 0.36, 0.12, 120)
-for tt in np.arange(SH(12, 'floor') + 0.2, SH(12, 'Except'), 0.9): put(sfx, creak(0.5, 300), tt, 0.18)
-steps(SH(12, 'Except') + 0.1, S0(13) - 0.15, 0.36, 0.12, 120)
-put(sfx, crack(), SH(13) + 0.85, 0.85)                                                         # Milo turns at 0.9 s into the shot
-put(sfx, rain(1.2) * 0.4, wt(14, 'fallen'), 0.25)                                               # dust and splinters
-for tt in np.arange(S0(14) + 0.5, S0(16), 2.3): put(sfx, thud(140, 0.12) * 0.3, tt, 0.25)       # drips in the pit
-steps(S0(16), wt(16, 'first'), 0.18, 0.18, 110)
-put(sfx, creak(0.7, 260), wt(17, 'lay') + 0.1, 0.25)
-for k_, tt in enumerate(np.arange(S0(18) + 0.2, S0(19) - 0.2, 0.55)): put(sfx, creak(0.45, 240 - k_ * 12), tt, 0.25 + 0.05 * k_)
-put(sfx, breath(1.4), wt(19, 'breath') - 0.2, 0.5)
-# the scream: its echo rolls over the field (a delayed, softened copy of the voice line)
-echo_t0, echo_t1 = S0(20), LN[20]['end']
-put(sfx, thud(45, 1.2), S0(20) + 0.02, 0.6); put(sfx, whoosh(1.6, 200, 1600), S0(20) + 0.3, 0.4)
-put(sfx, whoosh(1.4, 250, 2000), S0(21) + 0.1, 0.3); put(sfx, whoosh(1.4, 200, 1600), SH(21, 'rooftops') + 0.1, 0.25)
-steps(SH(21, 'whole'), S0(23), 0.12, 0.22, 110)
-# the rescue
-put(sfx, clank(), wt(23, 'ladder') + 0.1, 0.45); put(sfx, clank(), wt(23, 'ladder') + 0.45, 0.3)
-put(sfx, rustle(0.5), wt(23, 'rope') - 0.05, 0.45)
-for tt in np.arange(SH(23, 'Mom') + 0.3, S0(24) - 0.1, 0.55): put(sfx, knockw(300), tt, 0.25)
-for tt in np.arange(S0(24) + 0.2, SH(24, 'Muddy') - 0.1, 0.5): put(sfx, knockw(320), tt, 0.25)
-put(sfx, chime(1319, 1.0), wt(25, 'rabbit') + 0.1, 0.25)
-r_ = np.random.default_rng(8)
-for tt in np.arange(S0(26), S0(27) - 0.2, 0.035): put(sfx, clap1(), tt + r_.random() * 0.03, 0.18 * min(1, (S0(27) - tt) / 1.2))
-put(sfx, chime(1047, 1.4), wt(28, 'hero') + 0.1, 0.25)
-# night
-crickets(S0(29) - 0.4, DUR - 0.3, 0.06)
-taps(SH(29, 'tapped'), SH(30), 2.6, 0.55)
-taps(SH(33), SH(34), 1.2, 0.35)                                                                   # it keeps tapping while I understand
-put(sfx, breath(0.9), wt(32, 'air') - 0.1, 0.4)
-tD = SH(34, 'door'); put(sfx, creak(1.0, 210), tD + 0.1, 0.45); put(sfx, knockw(200), tD + 0.02, 0.2)   # the door swings in the first half of the shot
-for tt in np.arange(S0(35) + 0.1, SH(35, "didn't") - 0.1, 0.62): put(sfx, thud(85, 0.14), tt, 0.12)  # Mom's soft steps
-put(sfx, rustle(0.6), SH(35, 'lay') + 0.3, 0.3)
-taps(SH(36, 'taps'), SH(37), 1.4, 0.45)
-taps(SH(37), SH(37, 'hold'), 1.0, 0.35); taps(SH(37, 'quiet'), DUR - 0.3, 0.8, 0.3)
+# the rule, the basement
+put(sfx, pop(880), SH(0, 'spare') + 0.2, 0.3)
+put(sfx, creak(0.7, 300), S0(2) + 0.1, 0.25)
+put(sfx, whoosh(0.5, 400, 2400), S0(3) - 0.05, 0.2)
+put(sfx, glass(), SH(4, 'jam') + 0.15, 0.2)
+# the woods
+steps(S0(8) + 0.3, S0(11) - 0.4, 0.62, 0.2, 80)
+for tt in np.arange(SH(9, 'something') + 0.2, S0(10) - 0.3, 1.1): put(sfx, rustle(0.35), tt, 0.22)
+crickets(S0(10), S0(11), 0.12)
+# the breakfast table
+put(sfx, tick(), SH(11, 'pancakes') + 0.3, 0.2)
+for tt in np.arange(S0(12) + 0.3, S0(14) - 0.4, 0.9): put(sfx, tick(), tt, 0.1)
+put(sfx, pop(520), SH(14, 'chair') + 0.05, 0.35)
+put(sfx, glass(), wt(13, 'pouring') + 0.1, 0.25)
+put(sfx, buzz(0.22, 90), S0(19) + 0.3, 0.12)
+# the crust
+put(sfx, whoosh(0.4, 600, 2600), wt(22, 'crust') + 0.1, 0.2)
+put(sfx, rustle(0.4), S0(24) + 0.4, 0.3)
+put(sfx, creak(0.45, 330), wt(26, 'pushed') + 0.15, 0.3)
+steps(wt(26, 'walked') + 0.2, S0(27) - 0.1, 0.6, 0.22, 80)
+# the basement at night
+put(sfx, creak(1.0, 210), S0(28) + 0.3, 0.4)
+steps(S0(28) + 1.2, S0(29) - 0.2, 0.7, 0.2, 90)
+put(sfx, chime(660, 1.4), wt(30, 'MOM') - 0.05, 0.18)
+steps(wt(31, 'upstairs') + 0.1, S0(32) - 0.1, 0.6, 0.2, 90)
+for tt in np.arange(S0(32) + 0.4, wt(32, 'crust') - 0.2, 0.5): put(sfx, tick(), tt, 0.12)
+put(sfx, tick(), wt(32, 'put') + 0.1, 0.4)
+put(sfx, rustle(0.5), S0(34) + 0.3, 0.25)
 voice, _ = sf.read('audio/voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 if voice.ndim > 1: voice = voice.mean(axis=1)
-seg = voice[int(echo_t0 * SR):int(echo_t1 * SR)].copy(); seg = np.convolve(seg, np.ones(12) / 12, 'same')
 echo = np.zeros(N)
-for k_, (dl, g) in enumerate([(0.38, 0.32), (0.8, 0.2), (1.3, 0.12), (1.9, 0.07)]): i0 = int((echo_t0 + dl) * SR); echo[i0:i0 + len(seg)] += seg[:max(0, N - i0)] * g
 # duck music/sfx under the voice
 e = np.abs(voice); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, 'same'); e = np.maximum.accumulate(e[::-1] * 0 + e)  # smoothed envelope
 duck = 1 - 0.6 * np.clip(e / 0.05, 0, 1); duck = np.convolve(duck, np.ones(int(0.15 * SR)) / int(0.15 * SR), 'same')
